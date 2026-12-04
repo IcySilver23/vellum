@@ -4,6 +4,10 @@ import {
   type CatalogMeta,
   type CatalogSearchFilters,
 } from '@/domain/catalogDataset';
+import {
+  buildCharacterPages,
+  type CharacterPageSummary,
+} from '@/domain/characters';
 import type {
   Edition,
   InventoryEntry,
@@ -16,6 +20,13 @@ import { currentCatalog } from '@/repositories/catalogStore';
 export type { CatalogSearchFilters };
 
 const NO_PRINTINGS: Printing[] = [];
+
+interface CharacterPageCache {
+  catalog: Catalog;
+  pages: CharacterPageSummary[];
+}
+
+let characterPageCache: CharacterPageCache | null = null;
 
 function catalog(): Catalog | null {
   return currentCatalog();
@@ -84,6 +95,17 @@ export interface CharacterProfile extends CharacterRef {
   printings: Printing[];
 }
 
+/** One cached index for the active catalog; a publish or rollback swaps it. */
+export function allCharacterPages(): CharacterPageSummary[] {
+  const active = catalog();
+  if (!active) return [];
+  if (characterPageCache?.catalog === active) return characterPageCache.pages;
+
+  const pages = buildCharacterPages(active);
+  characterPageCache = { catalog: active, pages };
+  return pages;
+}
+
 /** The character pages a card links to. A character record wins. */
 export function characterRefsFor(printing: Printing): CharacterRef[] {
   const active = catalog();
@@ -99,39 +121,23 @@ export function characterRefsFor(printing: Printing): CharacterRef[] {
 }
 
 /**
- * One character page. The shipping catalog has no character rows, so its card
- * identities are the character pages; a character record still takes precedence.
+ * One character page. The index builder resolves character records before
+ * identities, so this page and the index cannot disagree about membership.
  */
 export function characterProfile(characterId: string): CharacterProfile | undefined {
-  const active = catalog();
-  if (!active) return undefined;
+  const page = allCharacterPages().find((candidate) => candidate.id === characterId);
+  if (!page) return undefined;
 
-  const character = active.characterById.get(characterId);
-  if (character) {
-    const identityIds = new Set(
-      active.identities
-        .filter((identity) => identity.characterIds.includes(character.id))
-        .map((identity) => identity.id),
-    );
-    return {
-      id: character.id,
-      name: character.name,
-      aliases: character.aliases,
-      printings: active.printings.filter((printing) =>
-        identityIds.has(printing.identityId),
-      ),
-    };
-  }
+  const printings = page.printingIds.flatMap((printingId) => {
+    const printing = findPrinting(printingId);
+    return printing ? [printing] : [];
+  });
 
-  const identity = active.identityById.get(characterId);
-  if (!identity) return undefined;
   return {
-    id: identity.id,
-    name: identity.name,
-    aliases: identity.aliases,
-    printings: active.printings.filter(
-      (printing) => printing.identityId === identity.id,
-    ),
+    id: page.id,
+    name: page.name,
+    aliases: page.aliases,
+    printings,
   };
 }
 
