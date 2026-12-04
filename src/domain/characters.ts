@@ -43,6 +43,14 @@ interface CharacterTargets {
   pageIds: string[];
 }
 
+/** An imported name can be a stringified object; never show that as a title. */
+function displayName(name: string): string {
+  const trimmed = name.trim();
+  return trimmed.length === 0 || /^\[object \w+\]$/i.test(trimmed)
+    ? 'Unknown character'
+    : trimmed;
+}
+
 function pageFrom(
   id: string,
   name: string,
@@ -50,7 +58,7 @@ function pageFrom(
 ): MutableCharacterPage {
   return {
     id,
-    name,
+    name: displayName(name),
     aliases: [...aliases],
     printingIds: [],
     setIds: [],

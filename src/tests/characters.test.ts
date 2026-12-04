@@ -99,6 +99,15 @@ describe('character pages', () => {
     expect(new Set(linkedIds).size).toBe(printings.length);
   });
 
+  it('never renders a stringified object as a character title', () => {
+    expect(
+      allCharacterPages().some((page) => page.name === '[object Object]'),
+    ).toBe(false);
+    expect(
+      allCharacterPages().some((page) => page.name === 'Unknown character'),
+    ).toBe(true);
+  });
+
   it('uses the same page membership as characterProfile', () => {
     const page = allCharacterPages().find((candidate) => candidate.printingIds.length > 1);
     expect(page).toBeDefined();
