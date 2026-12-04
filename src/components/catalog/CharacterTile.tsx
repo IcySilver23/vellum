@@ -1,4 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
 import { Artwork } from '@/components/catalog/Artwork';
 import { cardArtSource } from '@/domain/artwork';
@@ -13,9 +19,38 @@ interface CharacterTileProps {
   onOpen(): void;
 }
 
+/** Width of one of the two columns, and the small progress line's height. */
+export const CHARACTER_GRID_ITEM_FRACTION = 0.48;
+export const CHARACTER_PROGRESS_LINE_HEIGHT = 13;
+
+export function characterNameHeight(fontScale: number): number {
+  return Math.ceil((typography.tile.lineHeight ?? 20) * 2 * fontScale);
+}
+
+/** Row pitch for the two-column grid, including its bottom margin. */
+export function characterRowPitch(contentWidth: number, fontScale: number): number {
+  const tileWidth = contentWidth * CHARACTER_GRID_ITEM_FRACTION;
+  const artHeight = tileWidth * (7 / 5);
+  const metaHeight = (typography.meta.lineHeight ?? 17) * fontScale;
+  const progressHeight = Math.max(4, CHARACTER_PROGRESS_LINE_HEIGHT * fontScale);
+  return (
+    artHeight +
+    spacing.xxs +
+    characterNameHeight(fontScale) +
+    metaHeight +
+    spacing.xxs +
+    progressHeight +
+    spacing.lg
+  );
+}
+
 /** Whole-card character entry: artwork, unique printing count and progress. */
 export function CharacterTile({ page, progress, onOpen }: CharacterTileProps) {
   const { colors } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  // Every row needs the same height for the alphabet jump, even when a name
+  // fits on one line at large system text.
+  const nameHeight = characterNameHeight(fontScale);
   const progressLabel =
     progress.total === 0
       ? 'No printings'
@@ -36,7 +71,13 @@ export function CharacterTile({ page, progress, onOpen }: CharacterTileProps) {
         style={styles.art}
       />
 
-      <Text numberOfLines={2} style={[typography.tile, styles.name, { color: colors.text }]}>
+      <Text
+        numberOfLines={2}
+        style={[
+          typography.tile,
+          { color: colors.text, minHeight: nameHeight },
+        ]}
+      >
         {page.name}
       </Text>
       <Text numberOfLines={1} style={[typography.meta, { color: colors.textMuted }]}>
@@ -88,9 +129,6 @@ const styles = StyleSheet.create({
   art: {
     marginBottom: spacing.xxs,
   },
-  name: {
-    minHeight: 40,
-  },
   progressRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -110,6 +148,6 @@ const styles = StyleSheet.create({
   progressText: {
     fontVariant: ['tabular-nums'],
     fontSize: 10.5,
-    lineHeight: 13,
+    lineHeight: CHARACTER_PROGRESS_LINE_HEIGHT,
   },
 });

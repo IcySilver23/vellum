@@ -36,7 +36,12 @@ jest.mock('@/repositories/deviceStorage', () => ({
 
 jest.mock('@/components/catalog/CharacterTile', () => {
   const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  const actual =
+    jest.requireActual<typeof import('@/components/catalog/CharacterTile')>(
+      '@/components/catalog/CharacterTile',
+    );
   return {
+    ...actual,
     CharacterTile: ({ page }: { page: { name: string } }) => <Text>{page.name}</Text>,
   };
 });
@@ -103,6 +108,23 @@ describe('characters route', () => {
     await fireEvent.press(screen.getByText('Reset filters'));
     expect(screen.getByText('7 of 7 characters')).toBeTruthy();
     expect(screen.getByTestId('character-search').props.value).toBe('');
+  });
+
+  it('uses compact header copy and jumps by initial', async () => {
+    await renderCharactersRoute();
+
+    expect(screen.getByText('7 characters')).toBeTruthy();
+    expect(screen.getByTestId('character-search').props.placeholder).toBe(
+      'Name or alias',
+    );
+    expect(screen.getByTestId('alphabet-jump').props.accessibilityLabel).toBe(
+      'Jump to character initial',
+    );
+    expect(screen.getByTestId('alphabet-T')).toBeTruthy();
+    expect(screen.queryByTestId('alphabet-X')).toBeNull();
+
+    await fireEvent.press(screen.getByTestId('character-sort'));
+    expect(screen.queryByTestId('alphabet-jump')).toBeNull();
   });
 
   it('filters by owned and missing pages and toggles the sort', async () => {

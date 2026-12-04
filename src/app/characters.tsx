@@ -1,9 +1,21 @@
 import { router } from 'expo-router';
 import { ArrowUpDown, SearchX } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import {
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
-import { CharacterTile } from '@/components/catalog/CharacterTile';
+import {
+  CHARACTER_GRID_ITEM_FRACTION,
+  characterRowPitch,
+  CharacterTile,
+} from '@/components/catalog/CharacterTile';
 import { DetailHeader } from '@/components/layout/Headers';
 import { useScreenContentStyle } from '@/components/layout/Screen';
 import { Chip } from '@/components/ui/Chip';
@@ -13,15 +25,23 @@ import {
   characterMatchesQuery,
   characterProgress,
   sortCharacterPages,
+  type CharacterPageSummary,
   type CharacterSort,
 } from '@/domain/characters';
 import { countLabel } from '@/domain/format';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { allCharacterPages } from '@/repositories/catalogRepository';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, spacing, typography } from '@/theme/tokens';
+import { layout, radius, spacing, typography } from '@/theme/tokens';
 
 type CharacterOwnership = 'all' | 'owned' | 'missing';
+
+const GRID_COLUMNS = 2;
+
+function initialFor(name: string): string {
+  const initial = name.trim().charAt(0).toUpperCase();
+  return initial >= 'A' && initial <= 'Z' ? initial : '#';
+}
 
 export default function CharactersScreen() {
   const { colors } = useTheme();
@@ -30,7 +50,12 @@ export default function CharactersScreen() {
   const [ownership, setOwnership] = useState<CharacterOwnership>('all');
   const [sort, setSort] = useState<CharacterSort>('name');
   const contentStyle = useScreenContentStyle(true);
+  const { width: windowWidth, fontScale } = useWindowDimensions();
   const pages = useMemo(() => allCharacterPages(), []);
+  const listRef = useRef<FlatList<CharacterPageSummary>>(null);
+  const contentWidth =
+    Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
+  const pitch = characterRowPitch(contentWidth, fontScale);
 
   const progressByPage = useMemo(
     () =>
@@ -49,14 +74,6 @@ export default function CharactersScreen() {
     }
     return { all: pages.length, owned, missing };
   }, [pages.length, progressByPage]);
-
-  const totalPrintings = useMemo(() => {
-    const printingIds = new Set<string>();
-    for (const page of pages) {
-      for (const printingId of page.printingIds) printingIds.add(printingId);
-    }
-    return printingIds.size;
-  }, [pages]);
 
   const visible = useMemo(() => {
     const filtered = pages.filter((page) => {
@@ -78,19 +95,57 @@ export default function CharactersScreen() {
 
   const nextSort = () => setSort((current) => (current === 'name' ? 'printings' : 'name'));
 
+  const letters = useMemo(() => {
+    const available = new Set<string>();
+    for (const page of visible) available.add(initialFor(page.name));
+    return [...available].sort((a, b) => a.localeCompare(b));
+  }, [visible]);
+  const showAlphabet = sort === 'name' && letters.length > 1;
+
+  /** Jump to the first row whose first page starts with the chosen letter. */
+  const jumpToLetter = (letter: string) => {
+    const index = visible.findIndex((page) => initialFor(page.name) === letter);
+    if (index < 0) return;
+    listRef.current?.scrollToIndex({
+      index: Math.floor(index / GRID_COLUMNS),
+      viewPosition: 0,
+      animated: false,
+    });
+  };
+
   const header = (
     <View style={styles.header}>
       <DetailHeader
         title="Characters"
-        subtitle={`${countLabel(pages.length, 'character')} · ${countLabel(totalPrintings, 'printing')}`}
+        subtitle={countLabel(pages.length, 'character')}
       />
       <SearchField
         value={query}
         onChangeText={setQuery}
-        placeholder="Search characters by name or alias"
+        placeholder="Name or alias"
         accessibilityLabel="Search characters by name or alias"
         testID="character-search"
       />
+
+      {showAlphabet ? (
+        <ScrollView
+          testID="alphabet-jump"
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          accessibilityLabel="Jump to character initial"
+          contentContainerStyle={styles.alphabet}
+        >
+          {letters.map((letter) => (
+            <Chip
+              key={letter}
+              label={letter}
+              accessibilityLabel={`Jump to ${letter}`}
+              testID={`alphabet-${letter}`}
+              onPress={() => jumpToLetter(letter)}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
 
       <View
         role="group"
@@ -157,13 +212,19 @@ export default function CharactersScreen() {
 
   return (
     <FlatList
+      ref={listRef}
       style={[styles.fill, { backgroundColor: colors.background }]}
       contentContainerStyle={contentStyle}
       data={visible}
       extraData={state.inventory}
       keyExtractor={(page) => page.id}
-      numColumns={2}
+      numColumns={GRID_COLUMNS}
       columnWrapperStyle={styles.gridRow}
+      getItemLayout={(_data, index) => ({
+        length: pitch,
+        offset: pitch * index,
+        index,
+      })}
       ListHeaderComponent={header}
       ListEmptyComponent={
         pages.length === 0 ? (
@@ -188,7 +249,7 @@ export default function CharactersScreen() {
         const progress = progressByPage.get(item.id);
         if (!progress) return null;
         return (
-          <View style={styles.gridItem}>
+          <View style={{ width: contentWidth * CHARACTER_GRID_ITEM_FRACTION }}>
             <CharacterTile
               page={item}
               progress={progress}
@@ -216,6 +277,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     marginBottom: spacing.md,
   },
+  alphabet: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+    paddingRight: spacing.sm,
+  },
   counts: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -240,8 +306,5 @@ const styles = StyleSheet.create({
   gridRow: {
     justifyContent: 'space-between',
     marginBottom: spacing.lg,
-  },
-  gridItem: {
-    width: '48%',
   },
 });
