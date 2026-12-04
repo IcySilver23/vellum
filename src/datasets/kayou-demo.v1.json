@@ -1,0 +1,122 @@
+{
+  "datasetId": "kayou-demo",
+  "datasetVersion": 1,
+  "revision": 1,
+  "provenance": "demo",
+  "source": {
+    "id": "demo-fixture",
+    "url": null,
+    "accessedAt": null,
+    "licenseNotes": "Hand-written scaffolding derived from kayou_kit/demo-data.json. Not a verified Kayou release list: codes, set counts, dates and rarities are placeholders, and no artwork may be bundled."
+  },
+  "records": {
+    "franchises": [
+      { "id": "mlp", "name": "My Little Pony" }
+    ],
+    "editions": [
+      {
+        "id": "demo-edition-1",
+        "franchiseId": "mlp",
+        "name": "Demo edition",
+        "subtitle": "Synthetic sample release",
+        "description": "A sample edition built from the demo fixture. It is not a real Kayou edition, wave list or card count."
+      }
+    ],
+    "sets": [
+      {
+        "id": "demo-set-1",
+        "editionId": "demo-edition-1",
+        "name": "Moon-inspired demo",
+        "waveLabel": "Demo wave",
+        "region": "Demo",
+        "language": "en",
+        "releaseDate": null,
+        "datePrecision": "none",
+        "status": "demo"
+      },
+      {
+        "id": "demo-set-2",
+        "editionId": "demo-edition-1",
+        "name": "Rainbow-inspired demo",
+        "waveLabel": "Demo wave",
+        "region": "Demo",
+        "language": "zh",
+        "releaseDate": null,
+        "datePrecision": "none",
+        "status": "demo"
+      }
+    ],
+    "rarities": [
+      {
+        "id": "rarity-r",
+        "code": "R",
+        "label": "Rare",
+        "description": "Demo rarity code. Codes are not comparable across real sets until verified against a source.",
+        "scopeId": "demo-edition-1"
+      },
+      {
+        "id": "rarity-sr",
+        "code": "SR",
+        "label": "Super rare",
+        "description": "Demo rarity code. Pull rates are not published for these fixtures.",
+        "scopeId": "demo-edition-1"
+      },
+      {
+        "id": "rarity-ssr",
+        "code": "SSR",
+        "label": "Super super rare",
+        "description": "Demo rarity code. Included only to test rarity filtering and labelling.",
+        "scopeId": "demo-edition-1"
+      },
+      {
+        "id": "rarity-demo",
+        "code": "DEMO",
+        "label": "Demo printing",
+        "description": "Placeholder code used only by the fixture so unmatched rarities stay visible.",
+        "scopeId": "demo-edition-1"
+      }
+    ],
+    "characters": [
+      { "id": "ch-twilight", "franchiseId": "mlp", "name": "Twilight Sparkle", "aliases": ["Twilight"] },
+      { "id": "ch-fluttershy", "franchiseId": "mlp", "name": "Fluttershy", "aliases": [] },
+      { "id": "ch-pinkie", "franchiseId": "mlp", "name": "Pinkie Pie", "aliases": ["Pinkie"] },
+      { "id": "ch-rainbow", "franchiseId": "mlp", "name": "Rainbow Dash", "aliases": ["Dash"] },
+      { "id": "ch-rarity", "franchiseId": "mlp", "name": "Rarity", "aliases": [] },
+      { "id": "ch-applejack", "franchiseId": "mlp", "name": "Applejack", "aliases": ["AJ"] },
+      { "id": "ch-luna", "franchiseId": "mlp", "name": "Princess Luna", "aliases": ["Luna"] }
+    ],
+    "identities": [
+      { "id": "identity-twilight", "franchiseId": "mlp", "name": "Twilight Sparkle", "aliases": ["Twilight"], "characterIds": ["ch-twilight"] },
+      { "id": "identity-fluttershy", "franchiseId": "mlp", "name": "Fluttershy", "aliases": [], "characterIds": ["ch-fluttershy"] },
+      { "id": "identity-pinkie", "franchiseId": "mlp", "name": "Pinkie Pie", "aliases": ["Pinkie"], "characterIds": ["ch-pinkie"] },
+      { "id": "identity-rainbow", "franchiseId": "mlp", "name": "Rainbow Dash", "aliases": ["Dash"], "characterIds": ["ch-rainbow"] },
+      { "id": "identity-rarity", "franchiseId": "mlp", "name": "Rarity", "aliases": [], "characterIds": ["ch-rarity"] },
+      { "id": "identity-applejack", "franchiseId": "mlp", "name": "Applejack", "aliases": ["AJ"], "characterIds": ["ch-applejack"] },
+      { "id": "identity-luna", "franchiseId": "mlp", "name": "Princess Luna", "aliases": ["Luna"], "characterIds": ["ch-luna"] }
+    ],
+    "printings": [
+      { "id": "d1", "identityId": "identity-twilight", "setId": "demo-set-1", "code": "DEMO-001", "rarityId": "rarity-r", "language": "en", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d2", "identityId": "identity-fluttershy", "setId": "demo-set-1", "code": "DEMO-002", "rarityId": "rarity-sr", "language": "en", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d3", "identityId": "identity-pinkie", "setId": "demo-set-1", "code": "DEMO-003", "rarityId": "rarity-ssr", "language": "en", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d3-foil", "identityId": "identity-pinkie", "setId": "demo-set-1", "code": "DEMO-003F", "rarityId": "rarity-ssr", "language": "en", "finish": "foil", "variantLabel": "Foil", "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d4", "identityId": "identity-rainbow", "setId": "demo-set-1", "code": "DEMO-004", "rarityId": "rarity-r", "language": "en", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d5", "identityId": "identity-rarity", "setId": "demo-set-1", "code": "DEMO-005", "rarityId": "rarity-sr", "language": "en", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d6", "identityId": "identity-applejack", "setId": "demo-set-1", "code": "DEMO-006", "rarityId": "rarity-r", "language": "en", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d7", "identityId": "identity-luna", "setId": "demo-set-2", "code": "DEMO-007", "rarityId": "rarity-demo", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d1-zh", "identityId": "identity-twilight", "setId": "demo-set-2", "code": "DEMO-101", "rarityId": "rarity-r", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d2-zh", "identityId": "identity-fluttershy", "setId": "demo-set-2", "code": "DEMO-102", "rarityId": "rarity-sr", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d3-zh", "identityId": "identity-pinkie", "setId": "demo-set-2", "code": "DEMO-103", "rarityId": "rarity-ssr", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d4-zh", "identityId": "identity-rainbow", "setId": "demo-set-2", "code": "DEMO-104", "rarityId": "rarity-r", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d5-zh", "identityId": "identity-rarity", "setId": "demo-set-2", "code": "DEMO-105", "rarityId": "rarity-sr", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" },
+      { "id": "d6-zh", "identityId": "identity-applejack", "setId": "demo-set-2", "code": "DEMO-106", "rarityId": "rarity-r", "language": "zh", "finish": "standard", "variantLabel": null, "frontImage": null, "backImage": null, "sourceId": "demo-fixture" }
+    ],
+    "demoSeed": {
+      "inventory": [
+        { "printingId": "d1", "quantity": 1 },
+        { "printingId": "d3", "quantity": 2 },
+        { "printingId": "d5", "quantity": 1 }
+      ],
+      "wishlist": ["d2", "d7"]
+    }
+  }
+}

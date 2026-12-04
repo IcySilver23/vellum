@@ -1,0 +1,21 @@
+{
+  "datasetId": "kayou-mlp-cn",
+  "datasetVersion": 1,
+  "revision": 1,
+  "provenance": "synthetic",
+  "source": {
+    "id": "kayou-mlp-cn-pending",
+    "url": null,
+    "accessedAt": null,
+    "licenseNotes": "Placeholder for the Chinese My Little Pony sets and printings. No row is bundled yet: the set list and per-set counts are transcribed from Shimmer's public Chinese My Little Pony list (shimmer.cards, checked 2026-12-03), not from KAYOU's pages, and release months and card backs are still to be answered. They stay out of this dataset until Shimmer's and KAYOU's written permission is recorded here. The empty envelope imports as a valid catalog, so the app can list it and show zero Chinese rows without inventing any."
+  },
+  "records": {
+    "franchises": [],
+    "editions": [],
+    "sets": [],
+    "rarities": [],
+    "characters": [],
+    "identities": [],
+    "printings": []
+  }
+}

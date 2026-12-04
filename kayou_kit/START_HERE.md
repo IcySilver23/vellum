@@ -1,0 +1,7 @@
+# Kayou Collector App — Freebuff handoff
+Working title: CardAtlas (not cleared for trademark or store availability). Mobile-first, iOS and Android. Shimmer is the primary functional reference; MLP is the launch franchise, Winx and others later. This package is a proposed specification, not a verified card catalog or a production implementation.
+
+## Instructions for Freebuff
+Read every file before coding. Open `references/preview.html` in a browser for original layout concepts and `references/links.md` for external inspiration. Follow `01_PRODUCT.md`, `02_DESIGN.md`, `03_SCREENS.md`, `04_DATA.md`, `05_ENGINEERING.md`, and `06_ROADMAP_QA.md`. Start with Phase 0 and Phase 1 only; stop for visual review. Do not scrape, invent card data, integrate live prices, or implement social payments yet. Use the mock JSON as a fixture, not as a factual catalog. Use permitted authentic artwork when supplied; otherwise use clearly labeled neutral placeholders. Do not use generated pony/card artwork as a substitute. All reference links are starting points, not verified current screenshots or licensed assets.
+
+Deliver a runnable Expo project, setup instructions, screenshots of both themes, and a list of known limitations. Keep code modular and preserve working behavior between iterations. Do not take over the user's mouse; use terminal/build commands where possible. Do not claim a feature works without testing it.

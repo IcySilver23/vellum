@@ -1,0 +1,41 @@
+{
+  "datasetId": "pricecharting-sets",
+  "datasetVersion": 1,
+  "revision": 1,
+  "provenance": "published",
+  "source": {
+    "id": "pricecharting-consoles",
+    "url": "https://www.pricecharting.com/search-products?q=kayou+my+little+pony&type=prices",
+    "accessedAt": "2026-12-03",
+    "licenseNotes": "Each guide names the PriceCharting console page it was matched to on 2026-12-03, together with the console id the search page publishes. A console is matched to a bundled set by comparing its card rows with that set's identities: 119 of 130 shared rows for Series 1, 146 of 149 for Series 3 and 148 of 150 for Series 4, the rest differing in spelling or in which parallel a row describes. PriceCharting publishes one current value per card row, not historic sales, and lists no price for every printing. This dataset stores no price at all: the app reads the page at runtime, keeps the result on the device for a day, and shows the day it was read. Sets with no row here have no PriceCharting guide, so they get no estimate."
+  },
+  "guides": [
+    {
+      "setId": "mlp-moon-1",
+      "consoleId": "G100497",
+      "slug": "2025-kayou-my-little-pony-friendship-eternal-moon-edition",
+      "name": "2025 Kayou My Little Pony Friendship Eternal: Moon Edition",
+      "checkedAt": "2026-12-03",
+      "nameMatches": 119,
+      "nameChecked": 130
+    },
+    {
+      "setId": "mlp-moon-3",
+      "consoleId": "G102581",
+      "slug": "2026-kayou-my-little-pony-friendship-eternal-moon-edition-series-3",
+      "name": "2026 Kayou My Little Pony Friendship Eternal Moon Edition Series 3",
+      "checkedAt": "2026-12-03",
+      "nameMatches": 146,
+      "nameChecked": 149
+    },
+    {
+      "setId": "mlp-moon-4",
+      "consoleId": "G102582",
+      "slug": "2026-kayou-my-little-pony-friendship-eternal-moon-edition-series-4",
+      "name": "2026 Kayou My Little Pony Friendship Eternal Moon Edition Series 4",
+      "checkedAt": "2026-12-03",
+      "nameMatches": 148,
+      "nameChecked": 150
+    }
+  ]
+}

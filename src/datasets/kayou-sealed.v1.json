@@ -1,0 +1,456 @@
+{
+  "datasetId": "kayou-sealed",
+  "datasetVersion": 2,
+  "revision": 1,
+  "provenance": "published",
+  "source": {
+    "id": "kayou-product-pages",
+    "url": "https://www.kayouofficial.com/en-US/ip-collections?ipId=ip-v6aaw7y3",
+    "accessedAt": "2026-12-03",
+    "licenseNotes": "Product names, model numbers, versions, regions and packing specs are transcribed from KAYOU's own My Little Pony series pages on kayouofficial.com, checked 2026-12-03; each row links the page it came from. The product photo on a row is that page's own packaging image, bundled at thumbnail size for personal use and credited to the page. A listing is a shop's own price for its own product, checked the same day with the shop named; three rows are KAYOU's official store, one is Best Buy, and a shop price is not sold history and not a quote. No pack odds are bundled, and the Promo Cards set has no series page, so it has no sealed product here."
+  },
+  "products": [
+    {
+      "id": "sealed-mlp-moon-1",
+      "setId": "mlp-moon-1",
+      "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-001A-NA",
+      "model": "MLP-KP-YH-HY-001A-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "8 cards per pack / 24 packs per box / 8 boxes per carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-7zzyc8zq",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-Series 1",
+        "amount": 76.99,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "out-of-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-moon-edition-series-1"
+      }
+    },
+    {
+      "id": "sealed-mlp-moon-2",
+      "setId": "mlp-moon-2",
+      "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-002A-NA",
+      "model": "MLP-KP-YH-HY-002A-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "8 cards/pack; 20 packs/box; 24 boxes/carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-wusnjcxp",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-002A",
+        "amount": 39.26,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-moon-edition-002a"
+      }
+    },
+    {
+      "id": "sealed-mlp-moon-3",
+      "setId": "mlp-moon-3",
+      "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-003-NA",
+      "model": "MLP-KP-YYYH-HY-003NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "8 cards/pack, 24 packs per box, 8 boxes per carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-5r09mbdf",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "Kayou My Little Pony Friendship Eternal Colletible Cards Booster Box (12 Packs) Moon Edition 3",
+        "amount": 60.91,
+        "currency": "USD",
+        "seller": "Best Buy",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://www.bestbuy.com/product/kayou-my-little-pony-friendship-eternal-colletible-cards-booster-box-12-packs-moon-edition-3/CZSRTVK66Y"
+      }
+    },
+    {
+      "id": "sealed-mlp-moon-4",
+      "setId": "mlp-moon-4",
+      "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-004-NA",
+      "model": "MLP-KP-HY-004A-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "1/Carton = 16/Box 1/Box = 12Pack 1/Pack = 8/Card",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-0m4ou242",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Moon Edition-004",
+        "amount": 39.99,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-moon-edition-004"
+      }
+    },
+    {
+      "id": "sealed-mlp-fun-moments-1",
+      "setId": "mlp-fun-moments-1",
+      "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-001A-NA",
+      "model": "MLP-KP-YH-QY-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 cards/pack; 12 packs/box; 24 boxes/carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-uwn0xy7l",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-001",
+        "amount": 19.58,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-fun-moments-edition-001"
+      }
+    },
+    {
+      "id": "sealed-mlp-fun-moments-2",
+      "setId": "mlp-fun-moments-2",
+      "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-002A-NA",
+      "model": "MLP-KP-YH-QY-002A-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "8 cards/pack; 20 packs/box; 24 boxes/carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-bkh5xfg6",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-fun-moments-3",
+      "setId": "mlp-fun-moments-3",
+      "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-003A-NA",
+      "model": "MLP-KP-YYYH-QY-003A-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "7 cards per pack, 20 packs per box, 24 boxes per carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-rpfua4fi",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-Series 3",
+        "amount": 32.63,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-fun-moments-edition-series-3"
+      }
+    },
+    {
+      "id": "sealed-mlp-fun-moments-4",
+      "setId": "mlp-fun-moments-4",
+      "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-004-NA",
+      "model": "MLP-KP-YYYH-QY-004-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "1/Carton = 24/Box 1/Box = 20/Pack 1/Pack = 7/Card",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-7nthr0lb",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Fun Moments Edition-004",
+        "amount": 9.99,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-fun-moments-edition-004"
+      }
+    },
+    {
+      "id": "sealed-mlp-rainbow-1",
+      "setId": "mlp-rainbow-1",
+      "name": "My Little Pony-Friendship Eternal Cards-Rainbow Edition-001-NA",
+      "model": "MLP-KP-YH-CH-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "5 cards/pack, 20 packs/box, 24 boxes/carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-mjrrqnhj",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Rainbow Edition-001",
+        "amount": 32.63,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "out-of-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-rainbow-edition-001"
+      }
+    },
+    {
+      "id": "sealed-mlp-rainbow-2",
+      "setId": "mlp-rainbow-2",
+      "name": "My Little Pony-Friendship Eternal Cards-Rainbow Edition-002A-NA",
+      "model": "MLP-KP-YH-CH-002A-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "5 Cards/Pack, 20 Packs/Box, 48 Boxes/Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-6j45wgxd",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Rainbow Edition-002",
+        "amount": 31.84,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "out-of-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-rainbow-edition-002"
+      }
+    },
+    {
+      "id": "sealed-mlp-star-1",
+      "setId": "mlp-star-1",
+      "name": "My Little Pony-Friendship Eternal Cards-Star Edition-001A-NA",
+      "model": "MLP-KP-YYYH-FX-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "3 cards per mini box, 16 mini boxes per box, 24 boxes per carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-nogr2a7b",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Friendship Eternal Cards-Star Edition-001",
+        "amount": 99.99,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-friendship-eternal-cards-star-edition-001"
+      }
+    },
+    {
+      "id": "sealed-mlp-booster-fantasy-wonderland",
+      "setId": "mlp-booster-fantasy-wonderland",
+      "name": "My Little Pony Trading Card Game-Fantasy Wonderlands-001-NA",
+      "model": "MLP-KP-HXQJ-001-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "5 cards/pack, 20 packs/box, 32 boxes/carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-2nicsllo",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony Trading Card Game-Fantasy Wonderlands-001",
+        "amount": 49.03,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-trading-card-game-fantasy-wonderlands-001"
+      }
+    },
+    {
+      "id": "sealed-mlp-booster-discord",
+      "setId": "mlp-booster-discord",
+      "name": "My Little Pony-Trading Card Game-Discord!!!-NA",
+      "model": "MLP-KP-WXSK-002B-NA",
+      "region": "NA",
+      "version": "B",
+      "packagingSpec": "1/Carton = 32/Box 1/Box = 20/Pack 1/Pack = 5/Card",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-ry03llcx",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Trading Card Game-Discord!!!",
+        "amount": 52.62,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-trading-card-game-discord"
+      }
+    },
+    {
+      "id": "sealed-mlp-booster-nightmare-night",
+      "setId": "mlp-booster-nightmare-night",
+      "name": "My Little Pony-Trading Card Game-Nightmare Night-NA",
+      "model": "MLP-KP-MYZY-003B-NA",
+      "region": "NA",
+      "version": "B",
+      "packagingSpec": "1/Carton = 32/Box 1/Box = 20/Pack 1/Pack = 5/Card",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-27z4pa09",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Trading Card Game-Nightmare Night",
+        "amount": 12,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-trading-card-game-nightmare-night"
+      }
+    },
+    {
+      "id": "sealed-mlp-booster-hearths-warming-eve",
+      "setId": "mlp-booster-hearths-warming-eve",
+      "name": "My Little Pony-Trading Card Game-Hearth's Warming Eve-NA",
+      "model": "MLP-KP-NLQH-004B-NA",
+      "region": "NA",
+      "version": "A",
+      "packagingSpec": "1/Carton = 32/Box 1/Box = 20/Pack 1/Pack = 5/Card",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-i9q374dz",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": {
+        "name": "My Little Pony-Trading Card Game-Hearth's Warming Eve",
+        "amount": 59.8,
+        "currency": "USD",
+        "seller": "KAYOU Official Store",
+        "availability": "in-stock",
+        "checkedAt": "2026-12-03",
+        "sellerUrl": "https://shop.kayouofficial.com/products/my-little-pony-trading-card-game-hearths-warming-eve"
+      }
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-twilight-sparkle",
+      "setId": "mlp-friendships-begin-twilight-sparkle",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Twilight Sparkle)-001A-NA",
+      "model": "MLP-KP-YYQH-TS-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-9blxjfqa",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-applejack",
+      "setId": "mlp-friendships-begin-applejack",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Applejack)-001A-NA",
+      "model": "MLP-KP-YYQH-AJ-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-ycaguxpv",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-fluttershy",
+      "setId": "mlp-friendships-begin-fluttershy",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Fluttershy)-001A-N",
+      "model": "MLP-KP-YYQH-FS-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-lopk6pq7",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-rarity",
+      "setId": "mlp-friendships-begin-rarity",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Rarity)-001A-NA",
+      "model": "MLP-KP-YYQH-RT-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-dqaqwobk",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-rainbow-dash",
+      "setId": "mlp-friendships-begin-rainbow-dash",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Rainbow Dash)-001A-NA",
+      "model": "MLP-KP-YYQH-RD-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-sg84tlwq",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-pinkie-pie",
+      "setId": "mlp-friendships-begin-pinkie-pie",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Pinkie Pie)-001A-NA",
+      "model": "MLP-KP-YYQH-PP-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-thjm5ibc",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    },
+    {
+      "id": "sealed-mlp-friendships-begin-bonus-pack",
+      "setId": "mlp-friendships-begin-bonus-pack",
+      "name": "My Little Pony Trading Card Game-Friendships Begin(Bonus Pack)-001A-NA",
+      "model": "MLP-KP-YYQH-AS-001A-NA",
+      "region": "NA",
+      "version": null,
+      "packagingSpec": "8 boxes/1 Medium Box, 12 Medium Boxes/1 Carton",
+      "sourceId": "kayou-product-pages",
+      "sourceUrl": "https://www.kayouofficial.com/en-US/series/series-3n0v86wz",
+      "photo": {
+        "checkedAt": "2026-12-03"
+      },
+      "listing": null
+    }
+  ]
+}
