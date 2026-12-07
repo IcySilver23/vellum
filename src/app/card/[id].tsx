@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import {
+  ArrowUpRight,
   Check,
   ChevronDown,
   ChevronRight,
@@ -10,7 +11,7 @@ import {
   SearchX,
 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Artwork } from '@/components/catalog/Artwork';
 import { ContactShadow } from '@/components/catalog/ContactShadow';
@@ -18,6 +19,7 @@ import { FlipSurface, type FlipSide } from '@/components/catalog/FlipSurface';
 import { QuantityStepper } from '@/components/catalog/QuantityStepper';
 import { RarityBadge } from '@/components/catalog/RarityBadge';
 import { RaritySheet } from '@/components/catalog/RaritySheet';
+import { YourPricePanel } from '@/components/catalog/YourPricePanel';
 import { DetailHeader } from '@/components/layout/Headers';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
@@ -28,6 +30,7 @@ import { Tag } from '@/components/ui/Tag';
 import { cardArtSource, cardBackArtSource } from '@/domain/artwork';
 import { frontArtCredit } from '@/domain/artworkCredits';
 import { CONDITION_LABELS, CONDITIONS } from '@/domain/collection';
+import { ebayListingsUrl, ebaySoldSearchUrl } from '@/domain/marketLinks';
 import {
   formatUsd,
   matchPriceGuide,
@@ -54,6 +57,38 @@ import { pricechartingGuideFor } from '@/repositories/pricechartingStore';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 
+/** One of the two eBay checks under the value: an opened page, never read. */
+function MarketLink({
+  text,
+  accessibilityLabel,
+  accessibilityHint,
+  url,
+}: {
+  text: string;
+  accessibilityLabel: string;
+  accessibilityHint: string;
+  url: string;
+}) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
+      onPress={() => {
+        Linking.openURL(url).catch(() => undefined);
+      }}
+      style={({ pressed }) => [
+        styles.marketLink,
+        { borderColor: colors.border, opacity: pressed ? 0.7 : 1 },
+      ]}
+    >
+      <ArrowUpRight size={14} color={colors.text} strokeWidth={2} />
+      <Text style={[typography.meta, { color: colors.text }]}>{text}</Text>
+    </Pressable>
+  );
+}
+
 export default function CardScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const printingId = Array.isArray(params.id) ? params.id[0] : params.id;
@@ -76,14 +111,14 @@ export default function CardScreen() {
   // printing both screens count it for.
   const priceGuide = printing ? pricechartingGuideFor(printing.setId) : undefined;
   const prices = useSetPrices(printing?.setId ?? '', priceGuide?.slug ?? null);
-  const priceCents = useMemo(() => {
+  const priceMatch = useMemo(() => {
     if (!printing || !prices.guide) return null;
-    return (
-      matchPriceGuide(setPrintings(printing.setId), prices.guide.entries).prices.get(
-        printing.id,
-      ) ?? null
-    );
+    return matchPriceGuide(setPrintings(printing.setId), prices.guide.entries);
   }, [printing, prices.guide]);
+  const priceCents = priceMatch?.prices.get(printing?.id ?? '') ?? null;
+  // A console page can exist and price nothing at all (Moon Edition Series 2),
+  // which is a different reason from a row this guide leaves unpriced.
+  const guidePricesNothing = priceMatch !== null && priceMatch.priced === 0;
   const priceChecked = priceGuideCheckedLabel(prices.guide?.fetchedAt ?? null);
 
   if (!printing) {
@@ -280,6 +315,13 @@ export default function CardScreen() {
               PriceCharting did not answer, so no value is shown rather than a guess.
             </Text>
           </>
+        ) : guidePricesNothing ? (
+          <>
+            <Text style={[typography.section, { color: colors.text }]}>Listed, not priced</Text>
+            <Text style={[typography.meta, { color: colors.textMuted }]}>
+              {`PriceCharting's page for this set lists this printing but prices none of the set's cards${priceChecked ? ` (checked ${priceChecked})` : ''}: it records a value only where a sale gives it one. Nothing is shown rather than a guess.`}
+            </Text>
+          </>
         ) : (
           <>
             <Text style={[typography.section, { color: colors.text }]}>Not priced</Text>
@@ -289,7 +331,33 @@ export default function CardScreen() {
             </Text>
           </>
         )}
+
+        {/* Every printing has a code, so the card has a market check even
+            where no guide prices its set. The pages are opened, not read. */}
+        <View style={styles.marketLinks}>
+          <MarketLink
+            text="Check sold prices"
+            accessibilityLabel={`Check sold prices for ${printing.name}, ${printing.code} on eBay`}
+            accessibilityHint="Opens eBay's sold listings in your browser"
+            url={ebaySoldSearchUrl(printing.code)}
+          />
+          <MarketLink
+            text="Check current listings"
+            accessibilityLabel={`Check what ${printing.name}, ${printing.code} is listed at on eBay`}
+            accessibilityHint="Opens eBay's open listings in your browser"
+            url={ebayListingsUrl(printing.code)}
+          />
+        </View>
+        <Text style={[typography.meta, { color: colors.textMuted }]}>
+          A sold result is a completed sale and an open listing is a seller&apos;s ask; neither
+          is a valuation, and neither is copied into the app.
+        </Text>
       </Panel>
+
+      <YourPricePanel
+        printingId={printing.id}
+        label={`${printing.name}, ${printing.code}`}
+      />
 
       <Panel style={styles.ownedPanel}>
         <View style={styles.ownedHeader}>
@@ -578,6 +646,22 @@ const styles = StyleSheet.create({
   pricePanel: {
     marginTop: spacing.xl,
     gap: spacing.xxs,
+  },
+  marketLinks: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+    marginTop: 4,
+  },
+  marketLink: {
+    minHeight: 44,
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderRadius: radius.chip,
+    paddingHorizontal: spacing.sm,
   },
   characterRow: {
     flexDirection: 'row',

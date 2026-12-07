@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { BookOpen, ChevronRight, Copy, Heart, Layers, Plus } from 'lucide-react-native';
+import { BookOpen, ChevronRight, Copy, Heart, Layers, Plus, Tag } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -59,6 +59,12 @@ export default function CollectionScreen() {
       label: 'Wishlist',
       detail: wishCount === 0 ? 'Nothing yet' : `${wishCount} printings`,
       href: '/collection/wishlist',
+    },
+    {
+      icon: Tag,
+      label: 'My prices',
+      detail: 'Your own notes, apart from estimates',
+      href: '/prices',
     },
     {
       icon: Copy,
