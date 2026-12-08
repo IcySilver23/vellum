@@ -5,7 +5,7 @@ import dataset from '@/datasets/kayou-mlp.v1.json';
 
 const root = process.cwd();
 const manifest = JSON.parse(
-  readFileSync(path.join(root, 'assets/artwork/manifest.json'), 'utf8'),
+  readFileSync(path.join(root, 'public/artwork/manifest.json'), 'utf8'),
 ) as {
   source: string;
   rights: string;
@@ -62,7 +62,7 @@ describe('bundled artwork', () => {
       ...Object.values(manifest.sets),
     ];
     const missing = files.filter((file) => {
-      const absolute = path.join(root, 'assets/artwork', file);
+      const absolute = path.join(root, 'public/artwork', file);
       return !existsSync(absolute) || statSync(absolute).size < 5_000;
     });
 
@@ -72,11 +72,11 @@ describe('bundled artwork', () => {
   it('generates one require per bundled image', () => {
     const moduleSource = readFileSync(path.join(root, 'src/domain/artwork.ts'), 'utf8');
     const cardRequires =
-      moduleSource.match(/require\('\.\.\/\.\.\/assets\/artwork\/cards\//g) ?? [];
+      moduleSource.match(/require\('\.\.\/\.\.\/public\/artwork\/cards\//g) ?? [];
     const setRequires =
-      moduleSource.match(/require\('\.\.\/\.\.\/assets\/artwork\/sets\//g) ?? [];
+      moduleSource.match(/require\('\.\.\/\.\.\/public\/artwork\/sets\//g) ?? [];
     const backRequires =
-      moduleSource.match(/require\('\.\.\/\.\.\/assets\/artwork\/backs\/[a-z0-9-]+\.jpg'\)/g) ?? [];
+      moduleSource.match(/require\('\.\.\/\.\.\/public\/artwork\/backs\/[a-z0-9-]+\.jpg'\)/g) ?? [];
 
     expect(cardRequires).toHaveLength(printings.length);
     expect(setRequires).toHaveLength(sets.length);
