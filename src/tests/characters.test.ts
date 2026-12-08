@@ -87,25 +87,28 @@ describe('character pages', () => {
     publishCatalogDataset(MLP_CATALOG_DATASET);
   });
 
-  it('builds one page per shipping identity and links every printing once', () => {
+  it('builds one picture per actual character and filters story identities', () => {
     const printings = allPrintings();
     const pages = allCharacterPages();
 
-    expect(pages).toHaveLength(1115);
-    expect(new Set(pages.map((page) => page.id)).size).toBe(1115);
+    expect(pages).toHaveLength(160);
+    expect(new Set(pages.map((page) => page.id)).size).toBe(160);
 
-    const linkedIds = pages.flatMap((page) => page.printingIds);
-    expect(linkedIds).toHaveLength(printings.length);
-    expect(new Set(linkedIds).size).toBe(printings.length);
+    const linkedIds = new Set(pages.flatMap((page) => page.printingIds));
+    expect(linkedIds.size).toBeGreaterThan(0);
+    expect(linkedIds.size).toBeLessThan(printings.length);
+
+    expect(pages.some((page) => page.name === 'Applejack')).toBe(true);
+    expect(pages.some((page) => page.name.includes('&'))).toBe(false);
+    expect(pages.some((page) => page.name === 'A Brand New Dau')).toBe(false);
   });
 
-  it('never renders a stringified object as a character title', () => {
-    expect(
-      allCharacterPages().some((page) => page.name === '[object Object]'),
-    ).toBe(false);
-    expect(
-      allCharacterPages().some((page) => page.name === 'Unknown character'),
-    ).toBe(true);
+  it('never renders a stringified object or a story title as a character', () => {
+    const pages = allCharacterPages();
+    expect(pages.some((page) => page.name === '[object Object]')).toBe(false);
+    expect(pages.some((page) => page.name === 'Unknown character')).toBe(false);
+    expect(pages.some((page) => page.name === 'A Brand New Dau')).toBe(false);
+    expect(pages.some((page) => page.name === 'The Ticket Master')).toBe(false);
   });
 
   it('uses the same page membership as characterProfile', () => {
@@ -161,7 +164,7 @@ describe('character pages', () => {
     ]);
   });
 
-  it('merges identities, drops stale refs and keeps an identity page only when unlinked', () => {
+  it('merges identities, drops stale refs and omits an unlinked identity', () => {
     const pages = buildCharacterPages(sharedSource());
     const shared = pages.find((page) => page.id === 'character-shared');
     const empty = pages.find((page) => page.id === 'character-empty');
@@ -169,7 +172,6 @@ describe('character pages', () => {
     expect(pages.map((page) => page.id)).toEqual([
       'character-shared',
       'character-empty',
-      'identity-three',
     ]);
     expect(shared?.printingIds).toEqual(['p1', 'p2']);
     expect(shared?.setIds).toEqual(['set-a', 'set-b']);
@@ -179,6 +181,7 @@ describe('character pages', () => {
     expect(empty?.coverPrintingId).toBeNull();
     expect(pages.some((page) => page.id === 'identity-one')).toBe(false);
     expect(pages.some((page) => page.id === 'identity-two')).toBe(false);
+    expect(pages.some((page) => page.id === 'identity-three')).toBe(false);
   });
 
   it('counts unique owned printings and never quantities', () => {
@@ -247,17 +250,14 @@ describe('character pages', () => {
     expect(sortCharacterPages(pages, 'name').map((page) => page.id)).toEqual([
       'character-empty',
       'character-shared',
-      'identity-three',
     ]);
     expect(sortCharacterPages(pages, 'printings').map((page) => page.id)).toEqual([
       'character-shared',
-      'identity-three',
       'character-empty',
     ]);
     expect(pages.map((page) => page.id)).toEqual([
       'character-shared',
       'character-empty',
-      'identity-three',
     ]);
   });
 });

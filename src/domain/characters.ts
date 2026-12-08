@@ -1,3 +1,7 @@
+import {
+  charactersInIdentity,
+  type CharacterMatch,
+} from '@/domain/characterRoster';
 import type {
   CardIdentity,
   CharacterRecord,
@@ -38,11 +42,6 @@ interface MutableCharacterPage extends CharacterPageSummary {
   printingIdSet: Set<string>;
 }
 
-interface CharacterTargets {
-  linked: string[];
-  pageIds: string[];
-}
-
 /** An imported name can be a stringified object; never show that as a title. */
 function displayName(name: string): string {
   const trimmed = name.trim();
@@ -51,15 +50,11 @@ function displayName(name: string): string {
     : trimmed;
 }
 
-function pageFrom(
-  id: string,
-  name: string,
-  aliases: readonly string[],
-): MutableCharacterPage {
+function pageFrom(target: CharacterMatch): MutableCharacterPage {
   return {
-    id,
-    name: displayName(name),
-    aliases: [...aliases],
+    id: target.id,
+    name: displayName(target.name),
+    aliases: [...target.aliases],
     printingIds: [],
     setIds: [],
     coverPrintingId: null,
@@ -67,62 +62,66 @@ function pageFrom(
   };
 }
 
-/** Character records win; unknown and duplicate references are dropped. */
-function resolveTargets(
-  identity: CardIdentity,
-  characterById: ReadonlyMap<string, CharacterRecord>,
-): CharacterTargets {
-  const linked: string[] = [];
+/**
+ * Character records win; unknown and duplicate references are dropped. An
+ * identity with no linked record falls back to the names in its title.
+ */
+export function resolveCharacterTargets(
+  identity: Pick<CardIdentity, 'name' | 'characterIds'>,
+  characterById: ReadonlyMap<string, CharacterMatch>,
+): CharacterMatch[] {
+  const linked: CharacterMatch[] = [];
   for (const characterId of identity.characterIds) {
-    if (characterById.has(characterId) && !linked.includes(characterId)) {
-      linked.push(characterId);
-    }
+    const character = characterById.get(characterId);
+    if (!character || linked.some((target) => target.id === characterId)) continue;
+    linked.push({
+      id: character.id,
+      name: character.name,
+      aliases: character.aliases,
+    });
   }
-  return {
-    linked,
-    pageIds: linked.length > 0 ? linked : [identity.id],
-  };
+  return linked.length > 0 ? linked : charactersInIdentity(identity.name);
 }
 
 /**
- * Build one page per character record, or one per identity when a record does
- * not exist. This is the same aggregation as `characterProfile`: a character
- * record can collect several identities, and an identity linked to a character
- * must not also appear as its own row.
+ * Build one page per resolved character. A character record can collect
+ * several identities; an identity with no character match is omitted rather
+ * than becoming its own page. Multi-character titles resolve to every named
+ * character, so one printing can legitimately belong to several pages.
  */
 export function buildCharacterPages(source: CharacterPageSource): CharacterPageSummary[] {
   const characterById = new Map(source.characters.map((character) => [character.id, character]));
   const identityById = new Map(source.identities.map((identity) => [identity.id, identity]));
   const pages = new Map<string, MutableCharacterPage>();
-  const targetsByIdentity = new Map<string, string[]>();
+  const targetsByIdentity = new Map<string, CharacterMatch[]>();
 
-  const ensurePage = (id: string, name: string, aliases: readonly string[]) => {
-    if (!pages.has(id)) pages.set(id, pageFrom(id, name, aliases));
+  const ensurePage = (target: CharacterMatch) => {
+    const existing = pages.get(target.id);
+    if (existing) return existing;
+    const page = pageFrom(target);
+    pages.set(target.id, page);
+    return page;
   };
 
   // A character record owns its page even with no identity linked to it; the
   // index shows that honest zero-printing state rather than hiding the record.
-  for (const character of source.characters) {
-    ensurePage(character.id, character.name, character.aliases);
-  }
+  for (const character of source.characters) ensurePage(character);
 
   // Resolve each identity once. The same target list is then used when its
   // printings are assigned, so page creation and printing membership cannot
-  // disagree about whether a character record or an identity owns the page.
+  // disagree about which characters one title names.
   for (const identity of source.identities) {
-    const targets = resolveTargets(identity, characterById);
-    targetsByIdentity.set(identity.id, targets.pageIds);
-    if (targets.linked.length === 0) {
-      ensurePage(identity.id, identity.name, identity.aliases);
-    }
+    const targets = resolveCharacterTargets(identity, characterById);
+    targetsByIdentity.set(identity.id, targets);
+    for (const target of targets) ensurePage(target);
   }
 
   for (const printing of source.printings) {
     const identity = identityById.get(printing.identityId);
     if (!identity) continue;
 
-    for (const pageId of targetsByIdentity.get(identity.id) ?? []) {
-      const page = pages.get(pageId);
+    for (const target of targetsByIdentity.get(identity.id) ?? []) {
+      const page = pages.get(target.id);
       if (!page || page.printingIdSet.has(printing.id)) continue;
       page.printingIdSet.add(printing.id);
       page.printingIds.push(printing.id);

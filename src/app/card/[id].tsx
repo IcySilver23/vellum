@@ -196,6 +196,7 @@ export default function CardScreen() {
           back={cardBackArtSource(printing.id)}
           label={`${printing.name}, ${printing.code}`}
           code={printing.code}
+          sleeve={referenceRow}
           side={side}
           onSideChange={setSide}
           tilt

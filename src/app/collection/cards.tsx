@@ -12,7 +12,7 @@ import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterGroup } from '@/components/ui/FilterGroup';
 import { FilterSheet } from '@/components/ui/FilterSheet';
-import { SortControl } from '@/components/ui/SortControl';
+import { PRICE_SORT_OPTIONS, SortControl } from '@/components/ui/SortControl';
 import { CONDITION_LABELS, ownedEntries, sortPrintings } from '@/domain/collection';
 import { countLabel } from '@/domain/format';
 import { finishLabel } from '@/domain/labels';
@@ -58,6 +58,14 @@ export default function OwnedCardsScreen() {
   );
   const storedPrices = useStoredPrices(ownedSetIds);
 
+  // The price sort reads the same stored values the rows show, in cents by
+  // printing id; a card its guide leaves unpriced sorts after the priced ones.
+  const priceCents = useMemo(() => {
+    const cents = new Map<string, number>();
+    for (const [printingId, value] of storedPrices) cents.set(printingId, value.cents);
+    return cents;
+  }, [storedPrices]);
+
   const visible = useMemo(() => {
     const filtered = owned.filter(
       ({ printing }) =>
@@ -69,12 +77,13 @@ export default function OwnedCardsScreen() {
       filtered.map((item) => item.printing),
       sort,
       allRarities().map((rarity) => rarity.id),
+      priceCents,
     );
     return ordered.flatMap((printing) => {
       const item = byId.get(printing.id);
       return item ? [item] : [];
     });
-  }, [owned, rarityId, language, sort]);
+  }, [owned, rarityId, language, sort, priceCents]);
 
   const totalCards = owned.reduce((sum, item) => sum + item.entry.quantity, 0);
 
@@ -98,7 +107,7 @@ export default function OwnedCardsScreen() {
           <Filter size={15} color={colors.text} strokeWidth={2} />
           <Text style={[typography.meta, { color: colors.text }]}>Filters</Text>
         </Pressable>
-        <SortControl value={sort} onChange={setSort} />
+        <SortControl value={sort} onChange={setSort} options={PRICE_SORT_OPTIONS} />
       </View>
 
       {owned.length > 0 ? (

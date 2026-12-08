@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Artwork } from '@/components/catalog/Artwork';
 import { cardArtSource } from '@/domain/artwork';
 import { languageLabel } from '@/domain/labels';
+import { isReferenceSource } from '@/domain/provenance';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 import type { Printing } from '@/domain/types';
@@ -39,6 +40,7 @@ export function CollectionRow({
             source={cardArtSource(printing.id)}
             label={`${printing.name} artwork`}
             code={printing.code}
+            sleeve={isReferenceSource(printing.sourceId)}
           />
         </View>
         <View style={styles.text}>

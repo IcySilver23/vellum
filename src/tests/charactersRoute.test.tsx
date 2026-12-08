@@ -15,6 +15,10 @@ jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn() },
 }));
 
+const expoRouter = jest.requireMock('expo-router') as {
+  router: { push: jest.Mock; replace: jest.Mock };
+};
+
 jest.mock('lucide-react-native', () => {
   const icon = () => null;
   return new Proxy(
@@ -35,14 +39,25 @@ jest.mock('@/repositories/deviceStorage', () => ({
 }));
 
 jest.mock('@/components/catalog/CharacterTile', () => {
-  const { Text } = jest.requireActual<typeof import('react-native')>('react-native');
   const actual =
     jest.requireActual<typeof import('@/components/catalog/CharacterTile')>(
       '@/components/catalog/CharacterTile',
     );
+  const { Pressable, Text } =
+    jest.requireActual<typeof import('react-native')>('react-native');
   return {
     ...actual,
-    CharacterTile: ({ page }: { page: { name: string } }) => <Text>{page.name}</Text>,
+    CharacterTile: ({
+      page,
+      onOpen,
+    }: {
+      page: { id: string; name: string };
+      onOpen(): void;
+    }) => (
+      <Pressable testID={`character-${page.id}`} onPress={onOpen}>
+        <Text>{page.name}</Text>
+      </Pressable>
+    ),
   };
 });
 
@@ -69,21 +84,14 @@ async function renderCharactersRoute() {
   );
 }
 
-function expectToggle(testID: string, selected: boolean) {
-  const toggle = screen.getByTestId(testID);
-  expect(toggle.props.accessibilityRole).toBe('togglebutton');
-  expect(toggle.props.accessibilityState).toEqual({ selected });
-}
-
 describe('characters route', () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    expoRouter.router.push.mockClear();
     publishCatalogDataset(DEMO_CATALOG_DATASET);
   });
 
   afterEach(async () => {
-    // VirtualizedList schedules its next render on a timer; run it inside act
-    // before Testing Library unmounts the route.
     await act(async () => {
       jest.runOnlyPendingTimers();
     });
@@ -91,61 +99,25 @@ describe('characters route', () => {
     publishCatalogDataset(MLP_CATALOG_DATASET);
   });
 
-  it('searches names and aliases and resets the empty state', async () => {
-    await renderCharactersRoute();
-
-    expect(screen.getByText('7 of 7 characters')).toBeTruthy();
-    expect(screen.getByText('Twilight Sparkle')).toBeTruthy();
-
-    await fireEvent.changeText(screen.getByTestId('character-search'), 'twilight');
-    expect(screen.getByText('1 of 7 characters')).toBeTruthy();
-    expect(screen.queryByText('No characters match these filters')).toBeNull();
-
-    await fireEvent.changeText(screen.getByTestId('character-search'), 'zzz');
-    expect(screen.getByText('0 of 7 characters')).toBeTruthy();
-    expect(screen.getByText('No characters match these filters')).toBeTruthy();
-
-    await fireEvent.press(screen.getByText('Reset filters'));
-    expect(screen.getByText('7 of 7 characters')).toBeTruthy();
-    expect(screen.getByTestId('character-search').props.value).toBe('');
-  });
-
-  it('uses compact header copy and jumps by initial', async () => {
+  it('shows character pictures without the old search and filter controls', async () => {
     await renderCharactersRoute();
 
     expect(screen.getByText('7 characters')).toBeTruthy();
-    expect(screen.getByTestId('character-search').props.placeholder).toBe(
-      'Name or alias',
-    );
-    expect(screen.getByTestId('alphabet-jump').props.accessibilityLabel).toBe(
-      'Jump to character initial',
-    );
-    expect(screen.getByTestId('alphabet-T')).toBeTruthy();
-    expect(screen.queryByTestId('alphabet-X')).toBeNull();
-
-    await fireEvent.press(screen.getByTestId('character-sort'));
+    expect(screen.getAllByTestId(/^character-/)).toHaveLength(7);
+    expect(screen.queryByTestId('character-search')).toBeNull();
+    expect(screen.queryByTestId('character-ownership')).toBeNull();
     expect(screen.queryByTestId('alphabet-jump')).toBeNull();
+    expect(screen.queryByTestId('character-sort')).toBeNull();
   });
 
-  it('filters by owned and missing pages and toggles the sort', async () => {
+  it('opens the character card list from a picture', async () => {
     await renderCharactersRoute();
 
-    expectToggle('character-ownership-all', true);
-    await fireEvent.press(screen.getByTestId('character-ownership-owned'));
-    expectToggle('character-ownership-owned', true);
-    expectToggle('character-ownership-all', false);
-    expect(screen.getByText('3 of 7 characters')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('character-ch-pinkie'));
 
-    await fireEvent.press(screen.getByTestId('character-ownership-missing'));
-    expectToggle('character-ownership-missing', true);
-    expect(screen.getByText('4 of 7 characters')).toBeTruthy();
-
-    expect(
-      screen.getByTestId('character-sort').props.accessibilityLabel,
-    ).toContain('Name A to Z');
-    await fireEvent.press(screen.getByTestId('character-sort'));
-    expect(
-      screen.getByTestId('character-sort').props.accessibilityLabel,
-    ).toContain('Most printings');
+    expect(expoRouter.router.push).toHaveBeenCalledWith({
+      pathname: '/character/[id]',
+      params: { id: 'ch-pinkie' },
+    });
   });
 });

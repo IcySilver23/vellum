@@ -103,6 +103,8 @@ interface FlipSurfaceProps {
   label: string;
   /** Printed code shown on the fallback face when no photo is bundled. */
   code?: string;
+  /** Draw the promo sleeve face, for a row added from a collector's reference. */
+  sleeve?: boolean;
   /** The face on screen. The caller owns it so a control can turn the card too. */
   side: FlipSide;
   onSideChange?(side: FlipSide): void;
@@ -139,6 +141,7 @@ export function FlipSurface({
   back,
   label,
   code,
+  sleeve = false,
   side,
   onSideChange,
   tilt = false,
@@ -439,7 +442,12 @@ export function FlipSurface({
             onError={markFrontLoaded}
           />
         ) : (
-          <ArtworkPlaceholder label={label} code={code} style={styles.placeholder} />
+          <ArtworkPlaceholder
+            label={label}
+            code={code}
+            sleeve={sleeve}
+            style={styles.placeholder}
+          />
         )}
         {/* Printed foil and glare: decorative, so screen readers skip them and
             they never take the pointer away from the card underneath. They ride

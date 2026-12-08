@@ -7,6 +7,7 @@ import { QuantityStepper } from '@/components/catalog/QuantityStepper';
 import { RarityBadge } from '@/components/catalog/RarityBadge';
 import { getRarity } from '@/repositories/catalogRepository';
 import { cardArtSource, cardBackArtSource } from '@/domain/artwork';
+import { isReferenceSource } from '@/domain/provenance';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 import type { Printing } from '@/domain/types';
@@ -45,6 +46,7 @@ export function CardTile({
           back={cardBackArtSource(printing.id)}
           label={`${printing.name}, ${printing.code}`}
           code={printing.code}
+          sleeve={isReferenceSource(printing.sourceId)}
           side={side}
           onSideChange={setSide}
           faceRadius={radius.cardImage}

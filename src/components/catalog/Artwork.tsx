@@ -12,6 +12,8 @@ interface ArtworkProps {
   label: string;
   /** Printed code, when known: the fallback face names the card instead of a blank square. */
   code?: string;
+  /** Draw the promo sleeve face for a row added from a collector's reference. */
+  sleeve?: boolean;
   /** `product` keeps the 4:3 frame used for non-card artwork. */
   kind?: 'card' | 'product';
   /** Spoken label for a photo that is not a card front, like a box's packaging. */
@@ -22,10 +24,18 @@ interface ArtworkProps {
 /**
  * Bundled card artwork at thumbnail size. Every printing gets its front image
  * from the MLP Merch Kayou database; when a source is ever missing the fallback
- * is shown instead of stretching another card's picture, and a known printed code
- * turns that fallback into the app's designed promo face.
+ * is shown instead of stretching another card's picture, and a reference row's
+ * known printed code turns that fallback into the app's designed promo face.
  */
-export function Artwork({ source, label, code, kind = 'card', description, style }: ArtworkProps) {
+export function Artwork({
+  source,
+  label,
+  code,
+  sleeve,
+  kind = 'card',
+  description,
+  style,
+}: ArtworkProps) {
   const { colors } = useTheme();
   // The placeholder sits under the photo, so a fast local decode simply covers
   // it; a slow one keeps the frame filled instead of showing an empty box. The
@@ -35,7 +45,9 @@ export function Artwork({ source, label, code, kind = 'card', description, style
   const markedLoaded = () => setLoadedSource(source ?? null);
 
   if (!source) {
-    return <ArtworkPlaceholder label={label} code={code} kind={kind} style={style} />;
+    return (
+      <ArtworkPlaceholder label={label} code={code} sleeve={sleeve} kind={kind} style={style} />
+    );
   }
 
   return (

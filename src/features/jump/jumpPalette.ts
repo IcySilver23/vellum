@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
 import { layout } from '@/theme/tokens';
@@ -25,14 +26,32 @@ export function subscribeJumpPalette(listener: Listener) {
 }
 
 /**
+/** `false` in the server snapshot, `true` once the client has taken over. */
+const subscribeToHydration = () => () => {};
+
+function useHydrated(): boolean {
+  return useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+}
+
+/**
  * One visible entry point at a time, web only: the floating pill where a wide
  * window leaves margin for it, and the Explore header chip where it does not.
  */
 export function useJumpEntry() {
   const { width } = useWindowDimensions();
+  const hydrated = useHydrated();
   const margin = (width - Math.min(width, layout.maxContentWidth)) / 2;
   const web = Platform.OS === 'web';
-  const floating = margin >= FLOATING_PILL_MARGIN;
+  // The server has no window, and react-native-web reports width 0 there, so
+  // deciding during the first render would put the pill in the client tree but
+  // not in the server HTML, which replaces the whole hydrated tree. Web reads
+  // the width after hydration so both renders agree; native has no hydration.
+  const measured = !web || hydrated;
+  const floating = measured && margin >= FLOATING_PILL_MARGIN;
   // `narrow` is the header chip's side of the rule: no margin, so no pill.
-  return { web, floating, narrow: web && !floating };
+  return { web, floating, narrow: web && measured && !floating };
 }

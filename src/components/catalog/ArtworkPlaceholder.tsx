@@ -7,15 +7,21 @@ import { radius, spacing, typography } from '@/theme/tokens';
 interface ArtworkPlaceholderProps {
   /** Describes the missing artwork for screen readers, e.g. "Twilight Sparkle, front". */
   label: string;
-  /** Printed code when it is known, e.g. the promo rows. It names the card. */
+  /** Printed code when it is known. It names the card. */
   code?: string;
+  /**
+   * Draw the promo sleeve face. Only a row added from a collector's reference
+   * carries it; every other card without a bundled photo keeps the plain frame,
+   * even when its printed code is known.
+   */
+  sleeve?: boolean;
   kind?: 'card' | 'product';
   style?: StyleProp<ViewStyle>;
   hideCaption?: boolean;
 }
 
 /**
- * Where artwork would go, stated plainly. A card whose printed code is known —
+ * Where artwork would go, stated plainly. A row from a collector's reference —
  * the twelve promo rows, which have a code and no photo in any source used here —
  * gets a designed sleeve face carrying that code instead of a blank square. It is
  * the app's own drawing, never a stand-in for a photo of the card.
@@ -23,6 +29,7 @@ interface ArtworkPlaceholderProps {
 export function ArtworkPlaceholder({
   label,
   code,
+  sleeve = false,
   kind = 'card',
   style,
   hideCaption = false,
@@ -33,7 +40,7 @@ export function ArtworkPlaceholder({
   const tail = parts.length > 1 ? parts[parts.length - 1] : code;
   const stem = parts.length > 1 ? parts.slice(0, -1).join('-') : '';
 
-  if (code && kind === 'card') {
+  if (code && sleeve && kind === 'card') {
     return (
       <View
         accessible

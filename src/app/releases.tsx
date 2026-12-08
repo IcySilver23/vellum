@@ -11,8 +11,9 @@ import { setArtSource } from '@/domain/artwork';
 import { countLabel } from '@/domain/format';
 import { languageLabel, releaseLabel } from '@/domain/labels';
 import { provenanceNote } from '@/domain/provenance';
-import { releaseGroups } from '@/domain/releases';
+import { releaseCalendar, UPCOMING_RELEASE_LABEL } from '@/domain/releases';
 import type { SetRecord } from '@/domain/types';
+import { useLocalDay } from '@/hooks/useLocalDay';
 import {
   allPrintings,
   allSets,
@@ -75,7 +76,35 @@ export default function ReleasesScreen() {
   const meta = currentCatalogMeta();
   const sets = useMemo(() => allSets(), []);
   const printings = useMemo(() => allPrintings(), []);
-  const groups = useMemo(() => releaseGroups(sets), [sets]);
+  const today = useLocalDay();
+  const calendar = useMemo(() => releaseCalendar(sets, today), [sets, today]);
+
+  // Upcoming is one more section above the months, so one block renders all of
+  // them and no heading can drift from the rows beneath it.
+  const sections = useMemo(() => {
+    const { upcoming, groups } = calendar;
+    return [
+      ...(upcoming.length > 0
+        ? [
+            {
+              key: 'upcoming',
+              label: UPCOMING_RELEASE_LABEL,
+              sets: upcoming,
+              note: 'Announced sets whose release month has not passed; the source records the month, not the day.',
+            },
+          ]
+        : []),
+      ...groups.map((group) => ({
+        key: group.key ?? 'undated',
+        label: group.label,
+        sets: group.sets,
+        note:
+          group.key === null
+            ? `The source gives no release month for ${countLabel(group.sets.length, 'set')}.`
+            : null,
+      })),
+    ];
+  }, [calendar]);
 
   if (sets.length === 0) {
     return (
@@ -96,7 +125,7 @@ export default function ReleasesScreen() {
     <Screen padBottom>
       <DetailHeader
         title="Release calendar"
-        subtitle={`${countLabel(sets.length, 'set')} in release order`}
+        subtitle={`${countLabel(sets.length, 'set')} by release month`}
       />
 
       <View
@@ -114,22 +143,20 @@ export default function ReleasesScreen() {
         </View>
       </View>
 
-      {groups.map((group) => (
-        <View key={group.key ?? 'undated'} style={styles.group}>
+      {sections.map((section) => (
+        <View key={section.key} style={styles.group}>
           <View style={styles.groupHead}>
             <Text accessibilityRole="header" style={[typography.section, { color: colors.text }]}>
-              {group.label}
+              {section.label}
             </Text>
             <Text style={[typography.meta, styles.groupCount, { color: colors.textMuted }]}>
-              {countLabel(group.sets.length, 'set')}
+              {countLabel(section.sets.length, 'set')}
             </Text>
           </View>
-          {group.key === null ? (
-            <Text style={[typography.meta, { color: colors.textMuted }]}>
-              The source gives no release month for {countLabel(group.sets.length, 'set')}.
-            </Text>
+          {section.note ? (
+            <Text style={[typography.meta, { color: colors.textMuted }]}>{section.note}</Text>
           ) : null}
-          {group.sets.map((set) => (
+          {section.sets.map((set) => (
             <ReleaseRow
               key={set.id}
               set={set}
@@ -142,7 +169,8 @@ export default function ReleasesScreen() {
       <View style={styles.footer}>
         <CalendarDays size={14} color={colors.textMuted} strokeWidth={1.8} />
         <Text style={[typography.meta, { color: colors.textMuted }]}>
-          A set is dated to its month, so a month can list several sets. Tap one for its checklist.
+          An announced set leaves Upcoming once its month has passed, and a month can list
+          several sets. Tap one for its checklist.
         </Text>
       </View>
     </Screen>

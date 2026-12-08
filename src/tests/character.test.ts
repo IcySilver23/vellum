@@ -27,28 +27,34 @@ describe('character profiles', () => {
     }
   });
 
-  it('uses the card identity when the shipping catalog has no character row', () => {
-    const printing = allPrintings().find((row) =>
-      characterRefsFor(row).some((ref) => ref.id === row.identityId),
+  it('never uses a card identity as a character fallback', () => {
+    const printings = allPrintings();
+    expect(printings.some((row) => characterRefsFor(row).length > 0)).toBe(true);
+
+    for (const printing of printings) {
+      expect(
+        characterRefsFor(printing).some((ref) => ref.id === printing.identityId),
+      ).toBe(false);
+    }
+  });
+
+  it('adds a multi-character card to every named character page', () => {
+    const printing = allPrintings().find(
+      (row) => characterRefsFor(row).length > 1,
     );
     expect(printing).toBeDefined();
-    if (!printing) throw new Error('shipping catalog has no printing');
+    if (!printing) throw new Error('shipping catalog has no multi-character printing');
 
     const refs = characterRefsFor(printing);
-    expect(refs).toHaveLength(1);
-    const ref = refs[0];
-    if (!ref) throw new Error('printing has no character ref');
+    expect(new Set(refs.map((ref) => ref.id)).size).toBe(refs.length);
 
-    const profile = characterProfile(ref.id);
-    expect(profile).toBeDefined();
-    if (!profile) throw new Error('printing has no character profile');
-
-    expect(profile.id).toBe(printing.identityId);
-    expect(profile.name).toBe(ref.name);
-    expect(profile.printings.map((row) => row.id)).toContain(printing.id);
-    expect(
-      profile.printings.every((row) => row.identityId === printing.identityId),
-    ).toBe(true);
+    for (const ref of refs) {
+      const profile = characterProfile(ref.id);
+      expect(profile).toBeDefined();
+      if (!profile) throw new Error('character ref has no profile');
+      expect(profile.name).toBe(ref.name);
+      expect(profile.printings.map((row) => row.id)).toContain(printing.id);
+    }
   });
 
   it('prefers character records when the dataset provides them', () => {

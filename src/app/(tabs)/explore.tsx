@@ -5,7 +5,9 @@ import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from
 
 import { CardTile } from '@/components/catalog/CardTile';
 import { CatalogBadge } from '@/components/catalog/CatalogBadge';
-import { SetTile } from '@/components/catalog/SetTile';
+import { EditionSection } from '@/components/catalog/EditionSection';
+import { LineChips } from '@/components/catalog/LineChips';
+import { CharacterIndex } from '@/components/characters/CharacterIndex';
 import { PageHeader, SectionHeader } from '@/components/layout/Headers';
 import { Screen, useScreenContentStyle } from '@/components/layout/Screen';
 import { JumpChip } from '@/components/search/JumpChip';
@@ -13,29 +15,67 @@ import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { RiseIn } from '@/components/ui/RiseIn';
 import { SearchField } from '@/components/ui/SearchField';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Tag } from '@/components/ui/Tag';
 import { calcSetProgress } from '@/domain/collection';
+import { countLabel } from '@/domain/format';
 import { provenanceNote, provenanceShortLabel } from '@/domain/provenance';
-import type { Language } from '@/domain/types';
+import { editionGroups } from '@/domain/releases';
+import type { CatalogLine, Language, SetRecord } from '@/domain/types';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { useJumpEntry } from '@/features/jump/jumpPalette';
 import {
+  allEditions,
   allPrintings,
   allSets,
   currentCatalogMeta,
+  findEdition,
 } from '@/repositories/catalogRepository';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 
-type ExploreTab = 'sets' | 'cards';
+type ExploreTab = 'sets' | 'characters' | 'cards';
 type LanguageFilter = Language | 'all';
+
+const exploreSections = [
+  { value: 'sets', label: 'Sets' },
+  { value: 'characters', label: 'Characters' },
+  { value: 'cards', label: 'Cards' },
+] as const satisfies readonly { value: ExploreTab; label: string }[];
+
+function ExploreSections({
+  value,
+  onChange,
+}: {
+  value: ExploreTab;
+  onChange(value: ExploreTab): void;
+}) {
+  return (
+    <View
+      role="group"
+      accessibilityLabel="Explore sections"
+      testID="explore-sections"
+      style={styles.sections}
+    >
+      {exploreSections.map((option) => (
+        <Chip
+          key={option.value}
+          label={option.label}
+          selected={option.value === value}
+          accessibilityRole="togglebutton"
+          testID={`explore-section-${option.value}`}
+          onPress={() => onChange(option.value)}
+        />
+      ))}
+    </View>
+  );
+}
 
 export default function ExploreScreen() {
   const { colors } = useTheme();
   const jumpEntry = useJumpEntry();
   const { state, preferences, quantityFor, isWishlisted, setQuantity } = useCollection();
   const [tab, setTab] = useState<ExploreTab>('sets');
+  const [line, setLine] = useState<CatalogLine>('collectible');
   const [language, setLanguage] = useState<LanguageFilter>(preferences.language);
   const [density, setDensity] = useState<'three' | 'two'>('three');
   const { width: windowWidth } = useWindowDimensions();
@@ -50,12 +90,33 @@ export default function ExploreScreen() {
   const printings = useMemo(() => allPrintings(), []);
   const sets = useMemo(() => allSets(), []);
 
+  // Each set's line is the one its edition records, so the split needs no
+  // second list of edition ids here.
+  const lineBySet = useMemo(() => {
+    const lines = new Map<string, CatalogLine>();
+    for (const set of sets) {
+      const edition = findEdition(set.editionId);
+      if (edition) lines.set(set.id, edition.line);
+    }
+    return lines;
+  }, [sets]);
+
+  const lineSets = useMemo(
+    () => sets.filter((set) => lineBySet.get(set.id) === line),
+    [sets, lineBySet, line],
+  );
+
+  const linePrintings = useMemo(
+    () => printings.filter((printing) => lineBySet.get(printing.setId) === line),
+    [printings, lineBySet, line],
+  );
+
   const visiblePrintings = useMemo(
     () =>
-      printings.filter(
+      linePrintings.filter(
         (printing) => language === 'all' || printing.language === language,
       ),
-    [printings, language],
+    [linePrintings, language],
   );
 
   const columns = density === 'three' ? 3 : 2;
@@ -89,18 +150,31 @@ export default function ExploreScreen() {
 
   const progressBySet = useMemo(
     () =>
-      sets.map((set) => ({
-        set,
-        progress: calcSetProgress(set.id, printings, state.inventory, set.cardCount),
-      })),
-    [sets, printings, state.inventory],
+      new Map(
+        lineSets.map((set) => [
+          set.id,
+          calcSetProgress(set.id, printings, state.inventory, set.cardCount),
+        ]),
+      ),
+    [lineSets, printings, state.inventory],
   );
+
+  const progressForSet = (set: SetRecord) =>
+    progressBySet.get(set.id) ??
+    calcSetProgress(set.id, printings, state.inventory, set.cardCount);
+
+  const groups = useMemo(() => editionGroups(lineSets, allEditions()), [lineSets]);
+
+  // Characters span both lines, so their header keeps the whole catalog; the
+  // set and card views count the selected line only.
+  const headerSets = tab === 'characters' ? sets : lineSets;
+  const headerPrintings = tab === 'characters' ? printings : linePrintings;
 
   const header = (
     <>
       <PageHeader
         title="Explore"
-        subtitle={`${provenanceShortLabel(provenance)} catalog · ${sets.length} sets · ${printings.length} printings`}
+        subtitle={`${provenanceShortLabel(provenance)} catalog · ${countLabel(headerSets.length, 'set')} · ${countLabel(headerPrintings.length, 'printing')}`}
         right={
           <View style={styles.headerActions}>
             <Pressable
@@ -150,12 +224,15 @@ export default function ExploreScreen() {
         }
       />
 
-      <SearchField
-        value=""
-        onPress={() => router.push('/search')}
-        placeholder="Search codes, cards, characters"
-        accessibilityLabel="Search the catalog"
-      />
+      {tab === 'characters' ? null : (
+        <SearchField
+          value=""
+          onPress={() => router.push('/search')}
+          placeholder="Search codes, cards, characters"
+          accessibilityLabel="Search the catalog"
+          testID="catalog-search"
+        />
+      )}
 
       <View style={styles.franchiseRow}>
         <Tag label="My Little Pony" />
@@ -164,15 +241,45 @@ export default function ExploreScreen() {
         </Text>
       </View>
 
-      <SegmentedControl<ExploreTab>
-        label="Explore sections"
-        value={tab}
-        onChange={setTab}
-        options={[
-          { value: 'sets', label: 'Sets' },
-          { value: 'cards', label: 'Cards' },
-        ]}
-      />
+      <ExploreSections value={tab} onChange={setTab} />
+
+      {tab === 'characters' ? null : (
+        <LineChips
+          value={line}
+          onChange={setLine}
+          testID="explore-line"
+          style={styles.lines}
+        />
+      )}
+
+      {tab === 'characters' ? (
+        <View style={styles.section}>
+          <SectionHeader
+            title="Characters"
+            action={
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel="Full character index"
+                testID="characters-full-index"
+                hitSlop={4}
+                onPress={() => router.push('/characters')}
+                style={({ pressed }) => [
+                  styles.sectionAction,
+                  {
+                    borderColor: colors.border,
+                    backgroundColor: colors.surface,
+                    opacity: pressed ? 0.8 : 1,
+                  },
+                ]}
+              >
+                <Text style={[typography.meta, { color: colors.text }]}>
+                  Full index
+                </Text>
+              </Pressable>
+            }
+          />
+        </View>
+      ) : null}
     </>
   );
 
@@ -185,6 +292,17 @@ export default function ExploreScreen() {
       </Text>
     </View>
   );
+
+  // The character index keeps its own virtualized list so it can share the route's
+  // search, ownership filter and fixed row pitch.
+  if (tab === 'characters') {
+    return (
+      <CharacterIndex
+        top={() => header}
+        onBrowseSets={() => setTab('sets')}
+      />
+    );
+  }
 
   // The Cards view is its own virtualized list: the header and footer are list
   // components, so only the tiles near the viewport are mounted.
@@ -301,19 +419,19 @@ export default function ExploreScreen() {
     <Screen>
       {header}
 
-      <View style={styles.section}>
-        <SectionHeader title="Sets" />
-        <View style={styles.setList}>
-          {progressBySet.map(({ set, progress }, index) => (
-            <RiseIn key={set.id} index={index}>
-              <SetTile
-                set={set}
-                progress={progress}
-                onPress={() => router.push({ pathname: '/set/[id]', params: { id: set.id } })}
-              />
-            </RiseIn>
-          ))}
-        </View>
+      <View style={styles.editions}>
+        {groups.map(({ edition, sets: editionSets }, index) => (
+          <RiseIn key={edition.id} index={index}>
+            <EditionSection
+              edition={edition}
+              sets={editionSets}
+              progressFor={progressForSet}
+              onOpenSet={(set) =>
+                router.push({ pathname: '/set/[id]', params: { id: set.id } })
+              }
+            />
+          </RiseIn>
+        ))}
       </View>
 
       {footer}
@@ -365,11 +483,27 @@ const styles = StyleSheet.create({
   headerActionLabel: {
     flexShrink: 1,
   },
+  sections: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+  },
+  lines: {
+    marginTop: spacing.xs,
+  },
   section: {
     marginTop: spacing.lg,
   },
-  setList: {
-    gap: spacing.xs,
+  sectionAction: {
+    minHeight: 38,
+    borderWidth: 1,
+    borderRadius: radius.chip,
+    paddingHorizontal: spacing.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  editions: {
+    gap: spacing.xl,
   },
   filterRow: {
     flexDirection: 'row',

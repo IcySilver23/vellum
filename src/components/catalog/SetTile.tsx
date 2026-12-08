@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Artwork } from '@/components/catalog/Artwork';
 import { ProgressRing } from '@/components/ui/ProgressRing';
-import { languageLabel } from '@/domain/labels';
+import { languageLabel, setTitle } from '@/domain/labels';
 import { provenanceShortLabel } from '@/domain/provenance';
 import { currentCatalogMeta, findEdition } from '@/repositories/catalogRepository';
 import { setArtSource } from '@/domain/artwork';
@@ -20,10 +20,7 @@ interface SetTileProps {
 export function SetTile({ set, progress, onPress }: SetTileProps) {
   const { colors } = useTheme();
   const provenance = provenanceShortLabel(currentCatalogMeta()?.provenance ?? null);
-  // Series numbers repeat across editions, so the edition belongs in the title.
-  const edition = findEdition(set.editionId);
-  // …but a set that shares its edition's name only needs it once.
-  const title = edition && edition.name !== set.name ? `${edition.name} · ${set.name}` : set.name;
+  const title = setTitle(set, findEdition(set.editionId));
   const summary = `${progress.owned} of ${progress.total} collected, ${progress.percent} percent`;
 
   return (

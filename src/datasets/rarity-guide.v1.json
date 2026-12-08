@@ -1,0 +1,611 @@
+{
+  "source": {
+    "id": "shimmer-rarity-guide",
+    "url": "https://shimmer.cards/ip/my-little-pony/rarities",
+    "checked": "2026-12-04",
+    "licenseNotes": "Shimmer's rarity guide (shimmer.cards/ip/my-little-pony/rarities), read 2026-12-04: its row order, pull chances, alternative names and unnamed-in notes are the collector site's own pack-opening data, not KAYOU's pages. Its terms grant no reuse licence, so treat the figures as unverified community data rather than a published rate."
+  },
+  "rows": [
+    {
+      "rarityId": "rarity-mlp-rainbow-xr",
+      "rank": 1,
+      "pull": {
+        "oneIn": 130,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-2",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-moon-dz-zr",
+      "rank": 2,
+      "pull": {
+        "oneIn": 4000,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-moon-4",
+      "aliases": [
+        {
+          "name": "Parallel Zenith Card",
+          "setIds": [
+            "mlp-moon-4"
+          ]
+        },
+        {
+          "name": "Zenith Card",
+          "setIds": [
+            "mlp-moon-2",
+            "mlp-moon-3"
+          ]
+        }
+      ],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-dz-cr",
+      "rank": 3,
+      "pull": {
+        "oneIn": 65,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-star-dz-ar",
+      "rank": 4,
+      "pull": {
+        "oneIn": 160,
+        "unit": "mini boxes"
+      },
+      "measuredInSetId": "mlp-star-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-moon-sc",
+      "rank": 5,
+      "pull": {
+        "oneIn": 170,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-moon-4",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-cr",
+      "rank": 6,
+      "pull": {
+        "oneIn": 12,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-star-bp",
+      "rank": 7,
+      "pull": {
+        "oneIn": 55,
+        "unit": "mini boxes"
+      },
+      "measuredInSetId": "mlp-star-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-moon-zr",
+      "rank": 8,
+      "pull": {
+        "oneIn": 80,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-moon-4",
+      "aliases": [
+        {
+          "name": "Zenith Rare",
+          "setIds": [
+            "mlp-moon-4"
+          ]
+        },
+        {
+          "name": "Zenith Card",
+          "setIds": [
+            "mlp-moon-2",
+            "mlp-moon-3"
+          ]
+        }
+      ],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-star-usr",
+      "rank": 9,
+      "pull": {
+        "oneIn": 5,
+        "unit": "mini boxes"
+      },
+      "measuredInSetId": "mlp-star-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-ugr",
+      "rank": 10,
+      "pull": {
+        "oneIn": 20,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [
+        {
+          "name": "Ultra Gold Rare",
+          "setIds": [
+            "mlp-fun-moments-4"
+          ]
+        },
+        {
+          "name": "Ultra Golden Rare",
+          "setIds": [
+            "mlp-fun-moments-2",
+            "mlp-fun-moments-3"
+          ]
+        }
+      ],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-star-or",
+      "rank": 11,
+      "pull": {
+        "oneIn": 25,
+        "unit": "mini boxes"
+      },
+      "measuredInSetId": "mlp-star-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-moon-sgr",
+      "rank": 12,
+      "pull": {
+        "oneIn": 17,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-moon-4",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-star-ar",
+      "rank": 13,
+      "pull": {
+        "oneIn": 11,
+        "unit": "mini boxes"
+      },
+      "measuredInSetId": "mlp-star-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-moon-lsr",
+      "rank": 14,
+      "pull": {
+        "oneIn": 4,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-moon-4",
+      "aliases": [
+        {
+          "name": "Limited Super Rare",
+          "setIds": [
+            "mlp-moon-4"
+          ]
+        },
+        {
+          "name": "Limited Secret Rare",
+          "setIds": [
+            "mlp-moon-1",
+            "mlp-moon-2",
+            "mlp-moon-3"
+          ]
+        }
+      ],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-promo-pr",
+      "rank": 15,
+      "pull": null,
+      "measuredInSetId": "mlp-promo-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-ur",
+      "rank": 16,
+      "pull": {
+        "oneIn": 5,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-rainbow-mtr",
+      "rank": 17,
+      "pull": {
+        "hits": 8,
+        "draws": 10,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-rainbow-tgr",
+      "rank": 18,
+      "pull": {
+        "oneIn": 5,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-2",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-rainbow-tr",
+      "rank": 19,
+      "pull": {
+        "hits": 8,
+        "draws": 10,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-2",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-star-scr",
+      "rank": 20,
+      "pull": {
+        "hits": 9,
+        "draws": 10,
+        "unit": "mini boxes"
+      },
+      "measuredInSetId": "mlp-star-1",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-rainbow-fr",
+      "rank": 21,
+      "pull": {
+        "oneIn": 2,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-2",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-moon-hr",
+      "rank": 22,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-moon-4",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-ssr",
+      "rank": 23,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [
+        {
+          "name": "Super Secret Rare",
+          "setIds": [
+            "mlp-moon-1"
+          ]
+        }
+      ],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-rainbow-st",
+      "rank": 24,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-2",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-sr",
+      "rank": 25,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [
+        {
+          "name": "Secret Rare",
+          "setIds": [
+            "mlp-moon-1"
+          ]
+        }
+      ],
+      "unnamedInSetIds": [
+        "mlp-moon-4"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-r",
+      "rank": 26,
+      "pull": {
+        "per": 2,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-rainbow-base",
+      "rank": 27,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-rainbow-2",
+      "aliases": [
+        {
+          "name": "Parallel Normal",
+          "setIds": [
+            "mlp-rainbow-2"
+          ]
+        }
+      ],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-fun-moments-n",
+      "rank": 28,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-fun-moments-4",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-booster-shining-rr",
+      "rank": 29,
+      "pull": {
+        "oneIn": 640,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-shining-spr",
+      "rank": 30,
+      "pull": {
+        "oneIn": 80,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-shining-cr",
+      "rank": 31,
+      "pull": {
+        "oneIn": 160,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-shining-er",
+      "rank": 32,
+      "pull": {
+        "oneIn": 20,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-shining-gr",
+      "rank": 33,
+      "pull": {
+        "oneIn": 20,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-rr",
+      "rank": 34,
+      "pull": {
+        "oneIn": 20,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-tcg-promo-pr",
+      "rank": 35,
+      "pull": null,
+      "measuredInSetId": "mlp-tcg-promos",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-booster-cr",
+      "rank": 36,
+      "pull": {
+        "oneIn": 10,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-gr",
+      "rank": 37,
+      "pull": {
+        "oneIn": 10,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-tcg-promo-tk",
+      "rank": 38,
+      "pull": null,
+      "measuredInSetId": "mlp-tcg-promos",
+      "aliases": [],
+      "unnamedInSetIds": []
+    },
+    {
+      "rarityId": "rarity-mlp-booster-sr",
+      "rank": 39,
+      "pull": {
+        "oneIn": 3,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-er",
+      "rank": 40,
+      "pull": {
+        "oneIn": 1,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-spr",
+      "rank": 41,
+      "pull": {
+        "hits": 9,
+        "draws": 10,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-u",
+      "rank": 42,
+      "pull": {
+        "oneIn": 2,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-c",
+      "rank": 43,
+      "pull": {
+        "per": 2,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": [
+        "mlp-booster-nightmare-night"
+      ]
+    },
+    {
+      "rarityId": "rarity-mlp-booster-tk",
+      "rank": 44,
+      "pull": {
+        "oneIn": 10,
+        "unit": "packs"
+      },
+      "measuredInSetId": "mlp-booster-hearths-warming-eve",
+      "aliases": [],
+      "unnamedInSetIds": []
+    }
+  ]
+}

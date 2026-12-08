@@ -13,7 +13,6 @@ import {
   SearchX,
   SlidersHorizontal,
 } from 'lucide-react-native';
-import type { LucideIcon } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
@@ -21,6 +20,8 @@ import { Artwork } from '@/components/catalog/Artwork';
 import { QuantityStepper } from '@/components/catalog/QuantityStepper';
 import { CardTile } from '@/components/catalog/CardTile';
 import { CatalogBadge } from '@/components/catalog/CatalogBadge';
+import { ConfirmOwn } from '@/components/catalog/ConfirmOwn';
+import { MetaItem } from '@/components/catalog/MetaItem';
 import { PriceEstimate } from '@/components/catalog/PriceEstimate';
 import { RarityBadge } from '@/components/catalog/RarityBadge';
 import { RaritySheet } from '@/components/catalog/RaritySheet';
@@ -34,7 +35,7 @@ import { Panel } from '@/components/ui/Panel';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { RiseIn } from '@/components/ui/RiseIn';
 import { SearchField } from '@/components/ui/SearchField';
-import { SortControl } from '@/components/ui/SortControl';
+import { PRICE_SORT_OPTIONS, SortControl } from '@/components/ui/SortControl';
 import { setArtSource } from '@/domain/artwork';
 import { countLabel } from '@/domain/format';
 import { estimateSetCompletion, matchPriceGuide } from '@/domain/pricecharting';
@@ -48,6 +49,7 @@ import {
   calcSetProgress,
   filterPrintings,
   sortPrintings,
+  tierSections,
   type PrintingFilters,
 } from '@/domain/collection';
 import { languageLabel, releaseLabel } from '@/domain/labels';
@@ -77,33 +79,6 @@ const countOptions: { value: OwnershipFilter; label: string }[] = [
 const WIDE_HEADER = 480;
 
 type ConfirmTarget = { kind: 'set' } | { kind: 'tier'; rarityId: string } | null;
-
-/** The bulk confirmation, rendered next to whatever was tapped. */
-function ConfirmOwn({
-  title,
-  body,
-  count,
-  onConfirm,
-  onCancel,
-}: {
-  title: string;
-  body: string;
-  count: number;
-  onConfirm(): void;
-  onCancel(): void;
-}) {
-  const { colors } = useTheme();
-  return (
-    <View
-      style={[styles.confirm, { borderColor: colors.border, backgroundColor: colors.surface }]}
-    >
-      <Text style={[typography.bodyStrong, { color: colors.text }]}>{title}</Text>
-      <Text style={[typography.meta, { color: colors.textMuted }]}>{body}</Text>
-      <Button label={`Mark all ${count} owned`} icon={Crown} onPress={onConfirm} />
-      <Button label="Cancel" variant="ghost" onPress={onCancel} />
-    </View>
-  );
-}
 
 /**
  * One sealed box: what its product page publishes, a heart for wanting it and a
@@ -196,16 +171,6 @@ function SealedRow({
   );
 }
 
-function MetaItem({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
-  const { colors } = useTheme();
-  return (
-    <View style={styles.metaItem}>
-      <Icon size={13} color={colors.textMuted} strokeWidth={1.8} />
-      <Text style={[typography.meta, { color: colors.textMuted }]}>{text}</Text>
-    </View>
-  );
-}
-
 export default function SetScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const setId = Array.isArray(params.id) ? params.id[0] : params.id;
@@ -272,6 +237,10 @@ export default function SetScreen() {
     );
     return estimateSetCompletion(printings, owned, priceMatch.prices);
   }, [printings, priceMatch, quantityFor]);
+
+  // The price sort reads the same guide the estimate does, so a set without
+  // one sorts by code instead of treating every card as unpriced.
+  const priceCents = useMemo(() => priceMatch?.prices ?? new Map<string, number>(), [priceMatch]);
 
   const progress = useMemo(
     () => (set ? calcSetProgress(set.id, printings, state.inventory, set.cardCount) : null),
@@ -349,13 +318,13 @@ export default function SetScreen() {
     filterPrintings(printings, state.inventory, filters, state.wishlist),
     sort,
     allRarities().map((rarity) => rarity.id),
+    priceCents,
   );
 
-  // The gallery groups the grid by tier, each with its own progress and bulk action.
-  const sections = tiers.flatMap((tier) => {
-    const rows = visible.filter((printing) => printing.rarityId === tier.rarity.id);
-    return rows.length > 0 ? [{ ...tier, printings: rows }] : [];
-  });
+  // The gallery groups the grid by tier, each with its own progress and bulk
+  // action; under a price sort the sections follow their own highest value so
+  // the priciest card leads the page.
+  const sections = tierSections(tiers, visible, sort, priceCents);
 
   // The entrance runs across the whole grid, so a long set does not restart
   // the stagger at every tier.
@@ -701,7 +670,7 @@ export default function SetScreen() {
           <Text style={[typography.meta, { color: colors.text }]}>Filters</Text>
         </Pressable>
 
-        <SortControl value={sort} onChange={setSort} />
+        <SortControl value={sort} onChange={setSort} options={PRICE_SORT_OPTIONS} />
 
         <Pressable
           accessibilityRole="button"
@@ -969,11 +938,6 @@ const styles = StyleSheet.create({
     rowGap: 4,
     marginTop: spacing.xs,
   },
-  metaItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
   description: {
     marginTop: spacing.xs,
   },
@@ -1007,13 +971,6 @@ const styles = StyleSheet.create({
   masterNarrow: {
     marginTop: spacing.xs,
     alignItems: 'flex-start',
-  },
-  confirm: {
-    gap: spacing.xs,
-    borderWidth: 1,
-    borderRadius: radius.panel,
-    padding: spacing.md,
-    marginBottom: spacing.md,
   },
   wishlist: {
     gap: spacing.xs,

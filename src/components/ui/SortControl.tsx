@@ -10,23 +10,32 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'rarity', label: 'Rarity' },
 ];
 
+/** A price sort needs PriceCharting values, so only a screen that has them offers it. */
+export const PRICE_SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  ...SORT_OPTIONS,
+  { value: 'price', label: 'Price' },
+];
+
 /** Sort is a small, always-visible control; selection is text weight plus a border. */
 export function SortControl({
   value,
   onChange,
+  options = SORT_OPTIONS,
 }: {
   value: SortKey;
   onChange(next: SortKey): void;
+  /** Defaults to the three orders every card list can honour. */
+  options?: { value: SortKey; label: string }[];
 }) {
   const { colors } = useTheme();
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Sort by ${SORT_OPTIONS.find((option) => option.value === value)?.label ?? 'code'}. Change sorting`}
+      accessibilityLabel={`Sort by ${options.find((option) => option.value === value)?.label ?? 'code'}. Change sorting`}
       onPress={() => {
-        const index = SORT_OPTIONS.findIndex((option) => option.value === value);
-        onChange(SORT_OPTIONS[(index + 1) % SORT_OPTIONS.length]?.value ?? 'code');
+        const index = options.findIndex((option) => option.value === value);
+        onChange(options[(index + 1) % options.length]?.value ?? 'code');
       }}
       style={({ pressed }) => [
         styles.control,
@@ -39,7 +48,7 @@ export function SortControl({
     >
       <Text style={[typography.meta, { color: colors.textMuted }]}>Sort</Text>
       <Text style={[typography.meta, { color: colors.primaryAction, fontWeight: '700' }]}>
-        {SORT_OPTIONS.find((option) => option.value === value)?.label ?? 'Code'}
+        {options.find((option) => option.value === value)?.label ?? 'Code'}
       </Text>
     </Pressable>
   );

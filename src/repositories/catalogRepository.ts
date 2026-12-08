@@ -6,10 +6,12 @@ import {
 } from '@/domain/catalogDataset';
 import {
   buildCharacterPages,
+  resolveCharacterTargets,
   type CharacterPageSummary,
 } from '@/domain/characters';
 import type {
   Edition,
+  Franchise,
   InventoryEntry,
   Printing,
   Rarity,
@@ -20,6 +22,7 @@ import { currentCatalog } from '@/repositories/catalogStore';
 export type { CatalogSearchFilters };
 
 const NO_PRINTINGS: Printing[] = [];
+const NO_SETS: SetRecord[] = [];
 
 interface CharacterPageCache {
   catalog: Catalog;
@@ -40,6 +43,10 @@ export function allEditions(): Edition[] {
   return catalog()?.editions ?? [];
 }
 
+export function allFranchises(): Franchise[] {
+  return catalog()?.franchises ?? [];
+}
+
 export function allSets(): SetRecord[] {
   return catalog()?.sets ?? [];
 }
@@ -58,6 +65,19 @@ export function findSet(setId: string): SetRecord | undefined {
 
 export function findEdition(editionId: string) {
   return catalog()?.editionById.get(editionId);
+}
+
+export function findFranchise(franchiseId: string): Franchise | undefined {
+  return catalog()?.franchiseById.get(franchiseId);
+}
+
+/** Every set in one series, in the catalog's own order. */
+export function setsForFranchise(franchiseId: string): SetRecord[] {
+  const active = catalog();
+  if (!active) return NO_SETS;
+  return active.sets.filter(
+    (set) => active.editionById.get(set.editionId)?.franchiseId === franchiseId,
+  );
 }
 
 export function findPrinting(printingId: string): Printing | undefined {
@@ -106,23 +126,19 @@ export function allCharacterPages(): CharacterPageSummary[] {
   return pages;
 }
 
-/** The character pages a card links to. A character record wins. */
+/** The resolved character pages a card links to; never the identity fallback. */
 export function characterRefsFor(printing: Printing): CharacterRef[] {
   const active = catalog();
   const identity = active?.identityById.get(printing.identityId);
   if (!active || !identity) return [];
-  const characters = identity.characterIds.flatMap((characterId) => {
-    const character = active.characterById.get(characterId);
-    return character ? [{ id: character.id, name: character.name }] : [];
-  });
-  return characters.length > 0
-    ? characters
-    : [{ id: identity.id, name: identity.name }];
+  return resolveCharacterTargets(identity, active.characterById).map(
+    ({ id, name }) => ({ id, name }),
+  );
 }
 
 /**
- * One character page. The index builder resolves character records before
- * identities, so this page and the index cannot disagree about membership.
+ * One character page. The index builder resolves identity titles before
+ * printings, so this page and the index cannot disagree about membership.
  */
 export function characterProfile(characterId: string): CharacterProfile | undefined {
   const page = allCharacterPages().find((candidate) => candidate.id === characterId);
