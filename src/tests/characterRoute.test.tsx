@@ -90,13 +90,13 @@ describe('character route', () => {
     expect(screen.getByTestId('character-filters').props.accessibilityLabel).toBe(
       'Filters',
     );
-    expect(screen.getByText('0 of 82 printings')).toBeTruthy();
+    expect(screen.getByText('0 of 301 printings')).toBeTruthy();
     expect(screen.getByText('No printings match these filters')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('ownership-missing'));
     expectToggle('ownership-missing', true);
     expectToggle('ownership-owned', false);
-    expect(screen.getByText('82 of 82 printings')).toBeTruthy();
+    expect(screen.getByText('301 of 301 printings')).toBeTruthy();
     expect(screen.queryByText('No printings match these filters')).toBeNull();
   });
 

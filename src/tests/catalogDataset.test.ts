@@ -149,6 +149,25 @@ describe('row validation', () => {
     );
   });
 
+  it('drops an edition whose line is not one of the two', () => {
+    const dataset = cloneDemo();
+    const editions = dataset.records.editions as Record<string, unknown>[];
+    const first = editions[0];
+    if (!first) throw new Error('demo dataset has no editions');
+    first.line = 'collector';
+    const result = importCatalogDataset(dataset);
+    expect(result.catalog).not.toBeNull();
+    expect(result.catalog?.editionById.has('demo-edition-1')).toBe(false);
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({
+        severity: 'error',
+        entity: 'edition',
+        entityId: 'demo-edition-1',
+        field: 'line',
+      }),
+    );
+  });
+
   it('drops demo seed rows for printings that failed validation', () => {
     const dataset = cloneDemo();
     dataset.records.printings.push(printing({ id: 'ghost-seed', setId: 'no-such-set' }));
@@ -170,7 +189,7 @@ describe('diagnostics', () => {
     const diagnostics = catalogDiagnostics();
     expect(diagnostics.meta).toMatchObject({
       datasetId: 'kayou-demo',
-      revision: 1,
+      revision: 2,
       provenance: 'demo',
     });
     expect(diagnostics.issues.filter((issue) => issue.severity === 'error')).toEqual([]);

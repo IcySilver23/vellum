@@ -6,7 +6,6 @@
  */
 
 import demoDataset from '@/datasets/kayou-demo.v1.json';
-import mlpCnDataset from '@/datasets/kayou-mlp-cn.v1.json';
 import mlpDataset from '@/datasets/kayou-mlp.v1.json';
 import {
   importCatalogDataset,
@@ -21,15 +20,14 @@ import {
 /** The bundled demo dataset, kept so tests and tools can restore it. */
 export const DEMO_CATALOG_DATASET: unknown = demoDataset;
 
-/** Official set metadata from KAYOU's product pages plus community card rows. */
+/**
+ * Official set metadata from KAYOU's product pages plus community card rows:
+ * the English sets and the Chinese sets transcribed from Shimmer's checklist.
+ */
 export const MLP_CATALOG_DATASET: unknown = mlpDataset;
-
-/** Chinese placeholder: empty until KAYOU and Shimmer record permission. */
-export const MLP_CN_CATALOG_DATASET: unknown = mlpCnDataset;
 
 const demoResult = importCatalogDataset(DEMO_CATALOG_DATASET);
 const mlpResult = importCatalogDataset(MLP_CATALOG_DATASET);
-const mlpCnResult = importCatalogDataset(MLP_CN_CATALOG_DATASET);
 
 /** The shipped sets are the default; an invalid dataset falls back to the demo. */
 let active: CatalogImportResult = mlpResult.catalog ? mlpResult : demoResult;
@@ -80,7 +78,7 @@ export interface BundledDatasetSummary {
 /** Every dataset bundled with the app, active or not, with its import result. */
 export function bundledDatasets(): BundledDatasetSummary[] {
   const activeId = active.catalog?.meta.datasetId ?? null;
-  return [demoResult, mlpResult, mlpCnResult].flatMap((result) => {
+  return [demoResult, mlpResult].flatMap((result) => {
     const meta = result.catalog?.meta;
     if (!meta) return [];
     return [

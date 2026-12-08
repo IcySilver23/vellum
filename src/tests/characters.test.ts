@@ -91,8 +91,8 @@ describe('character pages', () => {
     const printings = allPrintings();
     const pages = allCharacterPages();
 
-    expect(pages).toHaveLength(723);
-    expect(new Set(pages.map((page) => page.id)).size).toBe(723);
+    expect(pages).toHaveLength(1115);
+    expect(new Set(pages.map((page) => page.id)).size).toBe(1115);
 
     const linkedIds = pages.flatMap((page) => page.printingIds);
     expect(linkedIds).toHaveLength(printings.length);

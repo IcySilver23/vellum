@@ -4,6 +4,22 @@ import { releaseLabel } from '@/domain/labels';
 /** Rows added from a collector's reference instead of the imported checklist. */
 export const REFERENCE_SOURCE_ID = 'user-reference';
 
+/** Chinese rows transcribed from Shimmer's public checklist, not the community database. */
+export const CN_CHECKLIST_SOURCE_ID = 'shimmer-cn-checklist';
+
+/** The Order and Event Promos set, transcribed from Shimmer's TCG promo checklist. */
+export const TCG_PROMO_SOURCE_ID = 'shimmer-tcg-promo';
+
+/** How each transcribed checklist is named in a note. */
+const CHECKLIST_LABELS: Record<string, string> = {
+  [CN_CHECKLIST_SOURCE_ID]: "Shimmer's public Chinese checklist",
+  [TCG_PROMO_SOURCE_ID]: "Shimmer's public TCG promo checklist",
+};
+
+function checklistLabel(sourceId: string): string | null {
+  return CHECKLIST_LABELS[sourceId] ?? null;
+}
+
 /** The label a weaker row carries wherever it is shown. */
 export const REFERENCE_LABEL = "Collector's reference";
 
@@ -18,6 +34,10 @@ export function isReferenceSource(sourceId: string): boolean {
  * community checklist rows, which the catalog badge already describes.
  */
 export function printingSourceNote(sourceId: string): string | null {
+  const checklist = checklistLabel(sourceId);
+  if (checklist) {
+    return `Transcribed from ${checklist}, not the community database. Its front comes from that checklist at thumbnail size; no printed back or price is bundled for it.`;
+  }
   return isReferenceSource(sourceId)
     ? `Added from a collector's reference, not the community checklist. Its front comes from Shimmer's promo checklist; no printed back, price or pull rate is bundled.`
     : null;
@@ -28,6 +48,19 @@ export function printingSourceNote(sourceId: string): string | null {
  * a set can mix sourced rows with reference rows.
  */
 export function setSourceNote(printings: { sourceId: string }[]): string | null {
+  const checklists = new Map<string, number>();
+  for (const printing of printings) {
+    const label = checklistLabel(printing.sourceId);
+    if (label) checklists.set(label, (checklists.get(label) ?? 0) + 1);
+  }
+  if (checklists.size > 0) {
+    const label = [...checklists.keys()].join(' and ');
+    const rows = [...checklists.values()].reduce((sum, count) => sum + count, 0);
+    return rows === printings.length
+      ? `Every printing in this set was transcribed from ${label}, not the community database. Its fronts and the set's box photo come from that checklist at thumbnail size; no release month, printed back or price is bundled for them.`
+      : `${rows} of ${printings.length} printings in this set were transcribed from ${label}, not the community database, and their fronts come from that checklist at thumbnail size; no release month, printed back or price is bundled for them.`;
+  }
+
   const reference = printings.filter((printing) => isReferenceSource(printing.sourceId)).length;
   if (reference === 0) return null;
 

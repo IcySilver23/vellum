@@ -18,9 +18,19 @@ import {
   SEALED_ISSUES,
 } from '@/repositories/sealedStore';
 
-const shippedSets = ((mlpDataset as { records?: { sets?: { id: string }[] } }).records?.sets ?? []).map(
-  (set) => set.id,
-);
+// Only the English sets publish a KAYOU product page; the Chinese sets are
+// transcribed from Shimmer's checklist, which lists no box for them.
+const shippedSets = (
+  (mlpDataset as { records?: { sets?: { id: string; language: string }[] } }).records?.sets ?? []
+)
+  .filter((set) => set.language === 'en')
+  .map((set) => set.id);
+
+const chineseSets = (
+  (mlpDataset as { records?: { sets?: { id: string; language: string }[] } }).records?.sets ?? []
+)
+  .filter((set) => set.language === 'zh')
+  .map((set) => set.id);
 
 function validRow(overrides: Partial<Record<string, unknown>> = {}): Record<string, unknown> {
   return {
@@ -64,13 +74,19 @@ describe('bundled sealed dataset', () => {
     expect(meta?.source.accessedAt).toBe('2026-12-03');
   });
 
-  it('covers every set that publishes a product page, and only the Promo set is absent', () => {
+  it('covers every set that publishes a product page, and the promo sets are absent', () => {
     const withProduct = shippedSets.filter((setId) => sealedForSet(setId).length > 0);
-    expect(withProduct).toHaveLength(shippedSets.length - 1);
+    expect(withProduct).toHaveLength(shippedSets.length - 2);
+    // Both promo sets publish cards only, so neither has a product page here.
     expect(shippedSets).toContain('mlp-promo-1');
+    expect(shippedSets).toContain('mlp-tcg-promos');
     expect(sealedForSet('mlp-promo-1')).toEqual([]);
+    expect(sealedForSet('mlp-tcg-promos')).toEqual([]);
     // One product page per set: a second row would need its own source.
     for (const setId of withProduct) expect(sealedForSet(setId)).toHaveLength(1);
+    // The Chinese sets publish no product page here, so they show no panel.
+    expect(chineseSets.length).toBeGreaterThan(0);
+    for (const setId of chineseSets) expect(sealedForSet(setId)).toEqual([]);
   });
 
   it('keeps the published model numbers unique and the packing specs in the source words', () => {

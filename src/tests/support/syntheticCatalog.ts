@@ -54,6 +54,7 @@ export function buildSyntheticDataset(scale: SyntheticScale = SYNTHETIC_SCALE): 
       id: editionId(index),
       franchiseId: FRANCHISE_ID,
       name: `Synthetic edition ${index}`,
+      line: 'collectible',
       subtitle: 'Scale-test release',
       description: 'Generated catalog rows used to test lists, search and storage at realistic scale.',
     };
@@ -146,10 +147,11 @@ export function buildSyntheticDataset(scale: SyntheticScale = SYNTHETIC_SCALE): 
     },
     records: {
       franchises: [{ id: FRANCHISE_ID, name: 'Synthetic scale franchise' }],
-      editions: editions.map(({ id, franchiseId, name, subtitle, description }) => ({
+      editions: editions.map(({ id, franchiseId, name, line, subtitle, description }) => ({
         id,
         franchiseId,
         name,
+        line,
         subtitle,
         description,
       })),

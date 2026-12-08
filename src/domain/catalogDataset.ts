@@ -16,6 +16,7 @@ import { sortPrintings } from '@/domain/collection';
 import { compactCode, normalizeQuery, type SearchableEntry } from '@/domain/search';
 import type {
   CardIdentity,
+  CatalogLine,
   CharacterRecord,
   DatePrecision,
   Edition,
@@ -146,6 +147,7 @@ export interface CatalogSearchFilters {
 const PROVENANCES: DatasetProvenance[] = ['demo', 'synthetic', 'published'];
 const LANGUAGES: Language[] = ['en', 'zh'];
 const FINISHES: Finish[] = ['standard', 'foil'];
+const LINES: CatalogLine[] = ['collectible', 'tcg'];
 const DATE_PRECISIONS: DatePrecision[] = ['day', 'month', 'year', 'none'];
 const SET_STATUSES: SetStatus[] = PROVENANCES;
 
@@ -159,7 +161,7 @@ const FIELDS: Record<CatalogEntity, string[]> = {
   dataset: ['datasetId', 'datasetVersion', 'revision', 'provenance', 'source', 'records'],
   source: ['id', 'url', 'accessedAt', 'licenseNotes'],
   franchise: ['id', 'name'],
-  edition: ['id', 'franchiseId', 'name', 'subtitle', 'description'],
+  edition: ['id', 'franchiseId', 'name', 'line', 'subtitle', 'description'],
   set: [
     'id',
     'editionId',
@@ -493,10 +495,23 @@ function parseEditions(
     }
     const name = requiredText('edition', id, row.name, 'name', 'edition needs a name', reporter, stats);
     if (!name) continue;
+    // The line is recorded in the dataset, so screens never have to read a
+    // display subtitle to decide where an edition belongs.
+    const line = required(
+      'edition',
+      id,
+      pickEnum(row.line, LINES),
+      'line',
+      `line must be one of ${LINES.join(', ')}`,
+      reporter,
+      stats,
+    );
+    if (!line) continue;
     editions.push({
       id,
       franchiseId,
       name,
+      line,
       subtitle: trimText(row.subtitle) ?? '',
       description: trimText(row.description) ?? '',
       demo: true,

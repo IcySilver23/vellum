@@ -2,10 +2,12 @@ import type { ThemePreference } from '@/theme/tokens';
 
 export type Language = 'en' | 'zh';
 export type Finish = 'standard' | 'foil';
+/** The two lines a franchise's checklist is split into, as Shimmer splits its own. */
+export type CatalogLine = 'collectible' | 'tcg';
 export type CardCondition = 'NM' | 'LP' | 'MP' | 'HP';
 export type DatePrecision = 'day' | 'month' | 'year' | 'none';
 export type OwnershipFilter = 'all' | 'owned' | 'missing' | 'wishlist' | 'duplicates';
-export type SortKey = 'code' | 'name' | 'rarity';
+export type SortKey = 'code' | 'name' | 'rarity' | 'price';
 /** How a dataset row is labelled; verified rows are marked `published`. */
 export type SetStatus = 'demo' | 'synthetic' | 'published';
 
@@ -19,6 +21,8 @@ export interface Edition {
   id: string;
   franchiseId: string;
   name: string;
+  /** Which line the edition sits on; screens read this, never the subtitle. */
+  line: CatalogLine;
   subtitle: string;
   description: string;
   demo: true;
@@ -136,6 +140,13 @@ export interface PersistedState {
 
 export interface SetProgress {
   setId: string;
+  owned: number;
+  total: number;
+  percent: number;
+}
+
+/** A series' progress: every set it holds counted together. */
+export interface SeriesProgress {
   owned: number;
   total: number;
   percent: number;

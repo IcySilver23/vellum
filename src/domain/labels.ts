@@ -1,4 +1,4 @@
-import type { DatePrecision, Finish, Language } from '@/domain/types';
+import type { DatePrecision, Edition, Finish, Language, SetRecord } from '@/domain/types';
 
 const months = [
   'January',
@@ -28,6 +28,15 @@ export function releaseLabel(date: string | null, precision: DatePrecision): str
   if (precision === 'month' && monthName) return `${monthName} ${year}`;
   if (precision === 'year') return year;
   return null;
+}
+
+/**
+ * `Fun Moments Edition · Series 4`: series numbers repeat across editions, so
+ * the edition belongs in the title — once, when the set does not already carry
+ * its edition's name.
+ */
+export function setTitle(set: SetRecord, edition: Edition | undefined): string {
+  return edition && edition.name !== set.name ? `${edition.name} · ${set.name}` : set.name;
 }
 
 /** Labels are presentation only; the stored values stay as enum codes. */

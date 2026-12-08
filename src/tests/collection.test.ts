@@ -1,4 +1,5 @@
 import {
+  calcSeriesProgress,
   calcSetProgress,
   clampQuantity,
   collectionSummary,
@@ -12,11 +13,17 @@ import {
   quantityOf,
   setQuantity,
   sortPrintings,
+  tierSections,
   toggleWishlist,
   adjustQuantity,
   DEFAULT_FILTERS,
 } from '@/domain/collection';
-import { setPrintings, allPrintings, allSets } from '@/repositories/catalogRepository';
+import {
+  setPrintings,
+  allPrintings,
+  allRarities,
+  allSets,
+} from '@/repositories/catalogRepository';
 import {
   DEMO_CATALOG_DATASET,
   publishCatalogDataset,
@@ -113,6 +120,30 @@ describe('set progress', () => {
     expect(after.owned).toBe(before.owned - 1);
   });
 
+  it('adds every set in a series into the series total', () => {
+    const sets = allSets();
+    const printings = allPrintings();
+    const inventory = state().inventory;
+    const series = calcSeriesProgress(sets, printings, inventory);
+    const perSet = sets.map((set) =>
+      calcSetProgress(set.id, printings, inventory, set.cardCount),
+    );
+
+    expect(series.owned).toBe(perSet.reduce((sum, entry) => sum + entry.owned, 0));
+    expect(series.total).toBe(perSet.reduce((sum, entry) => sum + entry.total, 0));
+    expect(series.percent).toBe(
+      Math.round((series.owned / series.total) * 100),
+    );
+  });
+
+  it('reads zero percent for a series with no sets', () => {
+    expect(calcSeriesProgress([], allPrintings(), {})).toEqual({
+      owned: 0,
+      total: 0,
+      percent: 0,
+    });
+  });
+
   it('uses an official card count before its card list is imported', () => {
     const progress = calcSetProgress('mlp-moon-1', [], {}, 186);
     expect(progress).toMatchObject({ owned: 0, total: 186, percent: 0 });
@@ -189,6 +220,24 @@ describe('sorting', () => {
     expect(compareCodes('DEMO-101', 'DEMO-002')).toBeGreaterThan(0);
   });
 
+  it('leads with the priciest value and keeps unpriced cards after it', () => {
+    const printings = setPrintings(SET_ID);
+    const [cheap, dear] = printings;
+    const prices = new Map([
+      [cheap!.id, 500],
+      [dear!.id, 1200],
+    ]);
+    const unpriced = printings.filter(
+      (printing) => printing.id !== cheap!.id && printing.id !== dear!.id,
+    );
+    const sorted = sortPrintings(printings, 'price', [], prices);
+
+    expect(sorted.slice(0, 2).map((printing) => printing.id)).toEqual([dear!.id, cheap!.id]);
+    expect(sorted.slice(2)).toEqual(sortPrintings(unpriced, 'code'));
+    // Without a guide to read, every card is unpriced and the order is the code's.
+    expect(sortPrintings(printings, 'price')).toEqual(sortPrintings(printings, 'code'));
+  });
+
   it('sorts by name without losing cards', () => {
     const printings = setPrintings(SET_ID);
     const sorted = sortPrintings(printings, 'name', [
@@ -198,6 +247,58 @@ describe('sorting', () => {
       'rarity-demo',
     ]);
     expect(sorted).toHaveLength(printings.length);
+  });
+});
+
+describe('tier sections', () => {
+  const printings = setPrintings(SET_ID);
+  // The set page's tiers arrive in the catalog's own order: R, SR, SSR, DEMO.
+  const tiers = () => allRarities().map((rarity) => ({ rarity }));
+
+  it('leads with the tier whose priciest card is highest under a price sort', () => {
+    const prices = new Map([
+      ['d3-foil', 5000],
+      ['d3', 100],
+      ['d2', 900],
+    ]);
+    const sections = tierSections(
+      tiers(),
+      sortPrintings(printings, 'price', [], prices),
+      'price',
+      prices,
+    );
+
+    // SSR's foil is the priciest card, so its section leaves the catalog's
+    // order for the top and its own cards lead with the foil; SR's value puts
+    // it next, and R, which has no priced card, follows.
+    expect(sections.map((section) => section.rarity.id)).toEqual([
+      'rarity-ssr',
+      'rarity-sr',
+      'rarity-r',
+    ]);
+    expect(sections[0]?.printings.map((printing) => printing.id)).toEqual(['d3-foil', 'd3']);
+  });
+
+  it("keeps the catalog's tier order when a set has no prices", () => {
+    const sections = tierSections(tiers(), sortPrintings(printings, 'price'), 'price');
+
+    expect(sections.map((section) => section.rarity.id)).toEqual([
+      'rarity-r',
+      'rarity-sr',
+      'rarity-ssr',
+    ]);
+  });
+
+  it('keeps the catalog order under a code sort and leaves unprinted tiers out', () => {
+    const sections = tierSections(tiers(), sortPrintings(printings, 'code'), 'code');
+
+    expect(sections.map((section) => section.rarity.id)).toEqual([
+      'rarity-r',
+      'rarity-sr',
+      'rarity-ssr',
+    ]);
+    // rarity-demo is printed only in demo-set-2, so it gets no section here.
+    expect(sections.some((section) => section.rarity.id === 'rarity-demo')).toBe(false);
   });
 });
 

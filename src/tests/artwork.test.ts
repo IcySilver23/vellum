@@ -14,8 +14,11 @@ const manifest = JSON.parse(
   sets: Record<string, string>;
 };
 
+// The Chinese rows and the Order and Event Promos set were transcribed from
+// Shimmer's checklists, which publish fronts and set renders but no card backs.
 const printings = dataset.records.printings;
 const sets = dataset.records.sets;
+const englishPrintings = printings.filter((printing) => printing.language === 'en');
 // The promo set was added from a collector's reference; its twelve fronts come
 // from Shimmer's promo checklist, which publishes no backs. Its set thumbnail
 // is one of its own fronts.
@@ -27,6 +30,11 @@ describe('bundled artwork', () => {
     expect(promoPrintings).toHaveLength(12);
     expect(Object.keys(manifest.cards)).toHaveLength(printings.length);
     expect(Object.keys(manifest.sets)).toHaveLength(sets.length);
+    // The transcribed rows carry the same thumbnail files as the sourced ones.
+    expect(
+      Object.keys(manifest.cards).filter((id) => id.startsWith('mlp-cn-')).length,
+    ).toBe(4504);
+    expect(Object.keys(manifest.sets).filter((id) => id.startsWith('mlp-cn-')).length).toBe(42);
 
     // Thumbnails are JPEGs; the one card whose source photo is gone uses KAYOU's PNG.
     for (const printing of printings) {
@@ -44,7 +52,7 @@ describe('bundled artwork', () => {
     // neighbouring card's back, and the promo rows have no photo, so a
     // small tail has no back bundled.
     const backed = Object.keys(manifest.backs);
-    expect(printings.length - backed.length).toBeLessThan(200);
+    expect(englishPrintings.length - backed.length).toBeLessThan(200);
 
     for (const [id, file] of Object.entries(manifest.backs)) {
       expect(manifest.cards[id]).toBeDefined();
@@ -69,7 +77,7 @@ describe('bundled artwork', () => {
     expect(missing).toEqual([]);
   });
 
-  it('generates one require per bundled image', () => {
+  it('generates one require per bundled native image', () => {
     const moduleSource = readFileSync(path.join(root, 'src/domain/artwork.ts'), 'utf8');
     const cardRequires =
       moduleSource.match(/require\('\.\.\/\.\.\/public\/artwork\/cards\//g) ?? [];
@@ -83,6 +91,15 @@ describe('bundled artwork', () => {
     expect(backRequires).toHaveLength(Object.keys(manifest.backs).length);
     // Sharing a back photo means repeating its require, not shipping it twice.
     expect(new Set(backRequires).size).toBe(new Set(Object.values(manifest.backs)).size);
+  });
+
+  // Web bundles get no photo modules at all, so one photo per printing cannot
+  // land in every menu's bundle again.
+  it('serves web artwork from the public directory instead of bundling it', () => {
+    const webSource = readFileSync(path.join(root, 'src/domain/artwork.web.ts'), 'utf8');
+
+    expect(webSource).not.toContain("require('../../public/artwork");
+    expect(webSource).toContain('/artwork/');
   });
 
   it('records where the artwork came from', () => {

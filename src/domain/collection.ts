@@ -7,7 +7,10 @@ import type {
   OwnershipFilter,
   PersistedState,
   Printing,
+  Rarity,
+  SeriesProgress,
   SetProgress,
+  SetRecord,
   SortKey,
   WishlistEntry,
 } from '@/domain/types';
@@ -215,6 +218,23 @@ export function calcSetProgress(
   };
 }
 
+/**
+ * One series' progress: it adds up the sets the series holds, so the series row
+ * on home and the tiles on its page cannot disagree.
+ */
+export function calcSeriesProgress(
+  sets: SetRecord[],
+  printings: Printing[],
+  inventory: Record<string, InventoryEntry>,
+): SeriesProgress {
+  const perSet = sets.map((set) =>
+    calcSetProgress(set.id, printings, inventory, set.cardCount),
+  );
+  const owned = perSet.reduce((sum, progress) => sum + progress.owned, 0);
+  const total = perSet.reduce((sum, progress) => sum + progress.total, 0);
+  return { owned, total, percent: total === 0 ? 0 : Math.round((owned / total) * 100) };
+}
+
 export interface PrintingFilters {
   ownership: OwnershipFilter;
   rarityId: string | 'all';
@@ -271,13 +291,25 @@ export function compareCodes(a: string, b: string): number {
   return 0;
 }
 
+/**
+ * The list in the chosen order. A price sort leads with the highest value and
+ * needs the PriceCharting cents by printing id: a card its guide leaves
+ * unpriced follows the priced ones in code order rather than counting as
+ * worthless.
+ */
 export function sortPrintings(
   printings: Printing[],
   sortKey: SortKey,
   rarityOrder: string[] = [],
+  prices?: ReadonlyMap<string, number>,
 ): Printing[] {
   const copy = [...printings];
   copy.sort((a, b) => {
+    if (sortKey === 'price') {
+      const cents = (printing: Printing) => prices?.get(printing.id) ?? -1;
+      const byPrice = cents(b) - cents(a);
+      return byPrice !== 0 ? byPrice : compareCodes(a.code, b.code);
+    }
     if (sortKey === 'name') {
       const byName = a.name.localeCompare(b.name);
       return byName !== 0 ? byName : compareCodes(a.code, b.code);
@@ -292,6 +324,31 @@ export function sortPrintings(
     return compareCodes(a.code, b.code);
   });
   return copy;
+}
+
+/**
+ * The set page's grid sections: one per tier the set prints, in the order the
+ * screen shows them. They keep the tiers' own (catalog) order until a price
+ * sort asks otherwise: then each section follows the highest value it holds,
+ * so the priciest card leads the page, and a section with nothing priced keeps
+ * its place after the priced ones.
+ */
+export function tierSections<T extends { rarity: Rarity }>(
+  tiers: T[],
+  visible: Printing[],
+  sortKey: SortKey,
+  prices: ReadonlyMap<string, number> = new Map(),
+): (T & { printings: Printing[] })[] {
+  const sections: (T & { printings: Printing[] })[] = tiers.flatMap((tier) => {
+    const rows = visible.filter((printing) => printing.rarityId === tier.rarity.id);
+    return rows.length > 0 ? [{ ...tier, printings: rows }] : [];
+  });
+  if (sortKey !== 'price') return sections;
+
+  const top = (rows: Printing[]) =>
+    rows.reduce((best, printing) => Math.max(best, prices.get(printing.id) ?? -1), -1);
+  sections.sort((a, b) => top(b.printings) - top(a.printings));
+  return sections;
 }
 
 export function ownedEntries(

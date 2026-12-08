@@ -3,7 +3,8 @@ import type { Edition, Rarity } from '@/domain/types';
 import { allEditions, allPrintings, allRarities } from '@/repositories/catalogRepository';
 
 function edition(id: string, name: string): Edition {
-  return { id, franchiseId: 'mlp', name, subtitle: 'Series', description: '', demo: true };
+  return { id, franchiseId: 'mlp',
+    line: 'collectible', name, subtitle: 'Series', description: '', demo: true };
 }
 
 function rarity(id: string, code: string, label: string, scopeId: string): Rarity {
