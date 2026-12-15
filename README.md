@@ -11,6 +11,9 @@ tokens, so the light theme is the same gallery printed on paper.
 
 This is a **prototype**, not a verified card catalog.
 
+- **Live site**: https://icysilver23.github.io/vellum/
+- **Repository**: https://github.com/IcySilver23/vellum
+
 ## What is built (Phase 0–2)
 
 - **Onboarding**: `/welcome` → `/preferences` (print language, theme).
@@ -470,13 +473,14 @@ asks the site it was installed from, which does not exist yet.
 
 ### Release on GitHub Pages
 
-`.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages on each push to `main`
-(and from **Actions → Deploy GitHub Pages → Run workflow**). In the repository, open **Settings →
-Pages** and set **Build and deployment → Source** to **GitHub Actions**. The site URL is
-`https://<owner>.github.io/<repo>/`; the workflow passes the repository name as
-`EXPO_PUBLIC_BASE_PATH=/<repo>`, so assets, router links and artwork load under that path. A local
-`npm run build:pages` defaults the base path to `/vellum`; set `EXPO_PUBLIC_BASE_PATH=/<repo>` for a
-different repository name.
+The live site is https://icysilver23.github.io/vellum/ and the source is
+https://github.com/IcySilver23/vellum. `.github/workflows/pages.yml` builds the site and deploys it
+to GitHub Pages on each push to `main` (and from **Actions → Deploy GitHub Pages → Run workflow**).
+In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub
+Actions**. The site URL is `https://<owner>.github.io/<repo>/`; the workflow passes the repository
+name as `EXPO_PUBLIC_BASE_PATH=/<repo>`, so assets, router links and artwork load under that path. A
+local `npm run build:pages` defaults the base path to `/vellum`; set `EXPO_PUBLIC_BASE_PATH=/<repo>`
+for a different repository name.
 
 The build makes a static Expo web export in `dist/`, sets `EXPO_PUBLIC_SOCIAL_ENABLED=false` and
 adds `404.html` and `.nojekyll` for GitHub Pages. The public site shows four tabs, mounts no Convex
