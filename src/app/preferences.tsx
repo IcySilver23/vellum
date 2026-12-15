@@ -30,7 +30,7 @@ export default function PreferencesScreen() {
   };
 
   return (
-    <Screen padBottom>
+    <Screen padBottom narrow>
       <DetailHeader
         title="Set up"
         subtitle="Shown once · change any time in Settings"

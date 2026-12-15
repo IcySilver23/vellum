@@ -17,6 +17,7 @@ import {
 } from '@/domain/collection';
 import { countLabel } from '@/domain/format';
 import { useCollection } from '@/features/collection/CollectionProvider';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { allPrintings, allSets } from '@/repositories/catalogRepository';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
@@ -30,6 +31,7 @@ interface CollectionLink {
 
 export default function CollectionScreen() {
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const { state, createBinder } = useCollection();
   const [creating, setCreating] = useState(false);
   const [binderName, setBinderName] = useState('');
@@ -94,7 +96,7 @@ export default function CollectionScreen() {
         </View>
       </Panel>
 
-      <View style={styles.links}>
+      <View style={[styles.links, desktop && styles.linksDesktop]}>
         {links.map((link) => (
           <Pressable
             key={link.label}
@@ -103,6 +105,7 @@ export default function CollectionScreen() {
             onPress={() => router.push(link.href as never)}
             style={({ pressed }) => [
               styles.link,
+              desktop && styles.linkDesktop,
               {
                 backgroundColor: colors.surface,
                 borderColor: colors.border,
@@ -211,14 +214,15 @@ export default function CollectionScreen() {
       </View>
 
       <SectionHeader title="Set progress" />
-      <View style={styles.setList}>
+      <View style={[styles.setList, desktop && styles.setListDesktop]}>
         {sets.map((set) => (
-          <SetTile
-            key={set.id}
-            set={set}
-            progress={calcSetProgress(set.id, printings, state.inventory, set.cardCount)}
-            onPress={() => router.push({ pathname: '/set/[id]', params: { id: set.id } })}
-          />
+          <View key={set.id} style={desktop ? styles.setCellDesktop : undefined}>
+            <SetTile
+              set={set}
+              progress={calcSetProgress(set.id, printings, state.inventory, set.cardCount)}
+              onPress={() => router.push({ pathname: '/set/[id]', params: { id: set.id } })}
+            />
+          </View>
         ))}
       </View>
     </Screen>
@@ -245,6 +249,16 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     marginTop: spacing.lg,
   },
+  linksDesktop: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: spacing.sm,
+  },
+  linkDesktop: {
+    width: '48.8%',
+    minWidth: 0,
+  },
   link: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -267,6 +281,16 @@ const styles = StyleSheet.create({
   },
   setList: {
     gap: spacing.xs,
+  },
+  setListDesktop: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: spacing.sm,
+  },
+  setCellDesktop: {
+    width: '48.8%',
+    minWidth: 0,
   },
   binderBlock: {
     gap: spacing.xs,

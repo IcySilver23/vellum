@@ -41,6 +41,7 @@ import { useCollection } from '@/features/collection/CollectionProvider';
 import { useRemoveWithUndo } from '@/features/collection/useRemoveWithUndo';
 import { useSetPrices } from '@/features/prices/useSetPrices';
 import { staticRelease } from '@/features/release/siteMode';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { finishLabel, languageLabel } from '@/domain/labels';
 import {
   isReferenceSource,
@@ -97,6 +98,7 @@ export default function CardScreen() {
   const printing = printingId ? findPrinting(printingId) : undefined;
 
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const { quantityFor, entryFor, isWishlisted, setQuantity, updateCondition, toggleWishlist } =
     useCollection();
   const removeWithUndo = useRemoveWithUndo();
@@ -191,36 +193,43 @@ export default function CardScreen() {
           pointer with printed foil and glare, and a drag or tap turns it over.
           The shadow shows here because this card sits on the page; the card's
           own box covers its top half, so it reads as cast. */}
-      <View style={styles.artStage}>
-        <ContactShadow style={styles.contactShadow} />
-        <FlipSurface
-          front={cardArtSource(printing.id)}
-          back={cardBackArtSource(printing.id)}
-          label={`${printing.name}, ${printing.code}`}
-          code={printing.code}
-          sleeve={referenceRow}
-          side={side}
-          onSideChange={setSide}
-          tilt
-          sheen
-          fit="contain"
-          faceRadius={radius.cardImage}
-          shimmer={shimmerRun}
-          onOpen={() => router.push({ pathname: '/inspect/[id]', params: { id: printing.id } })}
-          openHint="Opens the full-screen artwork"
-          style={styles.art}
-        />
-      </View>
-      <Text style={[typography.meta, styles.artCaption, { color: colors.textMuted }]}>
-        {side === 'back'
-          ? 'Back artwork · MLP Merch Kayou database, bundled for personal use'
-          : cardArtSource(printing.id)
-            ? `Front artwork · ${frontArtCredit(printing.sourceId)}`
-            : 'No card art is published · the face above is the app’s own design'}
-      </Text>
+      <View style={desktop ? styles.desktopLayout : undefined}>
+        <View style={desktop ? styles.desktopArtColumn : undefined}>
+          <View style={styles.artStage}>
+            <ContactShadow style={styles.contactShadow} />
+            <FlipSurface
+              front={cardArtSource(printing.id)}
+              back={cardBackArtSource(printing.id)}
+              label={`${printing.name}, ${printing.code}`}
+              code={printing.code}
+              sleeve={referenceRow}
+              side={side}
+              onSideChange={setSide}
+              tilt
+              sheen
+              fit="contain"
+              faceRadius={radius.cardImage}
+              shimmer={shimmerRun}
+              onOpen={() => router.push({ pathname: '/inspect/[id]', params: { id: printing.id } })}
+              openHint="Opens the full-screen artwork"
+              style={[styles.art, desktop && styles.artDesktop]}
+            />
+          </View>
+          <Text style={[typography.meta, styles.artCaption, { color: colors.textMuted }]}>
+            {side === 'back'
+              ? 'Back artwork · MLP Merch Kayou database, bundled for personal use'
+              : cardArtSource(printing.id)
+                ? `Front artwork · ${frontArtCredit(printing.sourceId)}`
+                : 'No card art is published · the face above is the app’s own design'}
+          </Text>
+        </View>
 
-      <View style={styles.titleBlock}>
-        <Text accessibilityRole="header" style={[typography.page, { color: colors.text }]}>
+        <View style={desktop ? styles.desktopInfoColumn : undefined}>
+      <View style={[styles.titleBlock, desktop && styles.titleBlockDesktop]}>
+        <Text
+          accessibilityRole="header"
+          style={[desktop ? typography.display : typography.page, { color: colors.text }]}
+        >
           {printing.name}
         </Text>
         <View style={styles.subRow}>
@@ -531,6 +540,8 @@ export default function CardScreen() {
         Rights stay with KAYOU and Hasbro. This printing comes from the active catalog, not a
         verified Kayou card list.
       </Text>
+        </View>
+      </View>
 
       <RaritySheet
         visible={rarityGuideOpen}
@@ -560,6 +571,25 @@ const styles = StyleSheet.create({
     maxWidth: 250,
     aspectRatio: 5 / 7,
   },
+  artDesktop: {
+    width: '88%',
+    maxWidth: 380,
+  },
+  desktopLayout: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.xxl,
+  },
+  desktopArtColumn: {
+    width: '42%',
+    maxWidth: 460,
+    minWidth: 260,
+    flexShrink: 0,
+  },
+  desktopInfoColumn: {
+    flex: 1,
+    minWidth: 0,
+  },
   contactShadow: {
     left: '14%',
     right: '14%',
@@ -574,6 +604,9 @@ const styles = StyleSheet.create({
   titleBlock: {
     marginTop: spacing.lg,
     gap: spacing.xs,
+  },
+  titleBlockDesktop: {
+    marginTop: 0,
   },
   subRow: {
     flexDirection: 'row',

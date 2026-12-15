@@ -1,13 +1,13 @@
 {
   "datasetId": "pricecharting-sets",
   "datasetVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "provenance": "published",
   "source": {
     "id": "pricecharting-consoles",
     "url": "https://www.pricecharting.com/search-products?q=kayou+my+little+pony&type=prices",
-    "accessedAt": "2026-12-03",
-    "licenseNotes": "Each guide names the PriceCharting console page it was matched to on 2026-12-03, together with the console id the search page publishes. A console is matched to a bundled set by comparing its card rows with that set's identities: 119 of 130 shared rows for Series 1, 147 of 150 for Series 2, 146 of 149 for Series 3 and 148 of 150 for Series 4, the rest differing in spelling or in which parallel a row describes. Series 2 is mapped although its console page lists 150 rows and prices none of them, so the app can say the page exists and has no value instead of saying no page exists. PriceCharting publishes one current value per card row, not historic sales, and lists no price for every printing. This dataset stores no price at all: the app reads the page at runtime, keeps the result on the device for a day, and shows the day it was read. Sets with no row here have no PriceCharting guide, so they get no estimate."
+    "accessedAt": "2026-12-15",
+    "licenseNotes": "Each guide names the PriceCharting console page it was matched to on 2026-12-03 or 2026-12-15, together with the console id the search page publishes. A console is matched to a bundled set by comparing its card rows with that set's identities: 119 of 130 shared rows for Moon Series 1, 147 of 150 for Moon Series 2, 146 of 149 for Moon Series 3, 148 of 150 for Moon Series 4 and 143 of 146 printings for Rainbow Edition Series 1, the rest differing in spelling or in which parallel a row describes. PriceCharting publishes a console page for only five of the 66 catalog sets. Moon Series 2 (150 rows) and Rainbow Edition Series 1 (147 rows) are mapped although their pages price none of the rows, so the app can say the page exists and has no value instead of saying no page exists. Only Moon Series 1, 3 and 4 list prices. PriceCharting publishes one current value per card row, not historic sales, and lists no price for every printing. This dataset stores no price at all: the app reads the page at runtime, keeps the result on the device for a day, and shows the day it was read. Sets with no row here have no PriceCharting guide, so they get no estimate."
   },
   "guides": [
     {
@@ -45,6 +45,15 @@
       "checkedAt": "2026-12-03",
       "nameMatches": 148,
       "nameChecked": 150
+    },
+    {
+      "setId": "mlp-rainbow-1",
+      "consoleId": "G100586",
+      "slug": "2025-kayou-my-little-pony-friendship-eternal-rainbow-edition",
+      "name": "2025 Kayou My Little Pony Friendship Eternal Rainbow Edition",
+      "checkedAt": "2026-12-15",
+      "nameMatches": 143,
+      "nameChecked": 146
     }
   ]
 }

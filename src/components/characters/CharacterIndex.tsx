@@ -15,6 +15,7 @@ import {
 import { useScreenContentStyle } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { CharacterPageSummary } from '@/domain/characters';
+import { desktopContentWidth, useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { allCharacterPages } from '@/repositories/catalogRepository';
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, spacing } from '@/theme/tokens';
@@ -33,12 +34,16 @@ interface CharacterIndexProps {
 /** The portrait-and-name character gallery shared by `/characters` and Explore. */
 export function CharacterIndex({ padBottom = false, top, onBrowseSets }: CharacterIndexProps) {
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const contentStyle = useScreenContentStyle(padBottom);
   const { width: windowWidth } = useWindowDimensions();
   const pages = useMemo(() => allCharacterPages(), []);
   const listRef = useRef<FlatList<CharacterPageSummary>>(null);
-  const contentWidth =
-    Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
+  const contentWidth = desktop
+    ? desktopContentWidth(windowWidth)
+    : Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
+  const columns = desktop ? 4 : GRID_COLUMNS;
+  const itemFraction = desktop ? 0.235 : CHARACTER_GRID_ITEM_FRACTION;
   const browseSets = onBrowseSets ?? (() => router.replace('/explore'));
 
   return (
@@ -48,7 +53,7 @@ export function CharacterIndex({ padBottom = false, top, onBrowseSets }: Charact
       contentContainerStyle={contentStyle}
       data={pages}
       keyExtractor={(page) => page.id}
-      numColumns={GRID_COLUMNS}
+      numColumns={columns}
       columnWrapperStyle={styles.gridRow}
       ListHeaderComponent={
         top ? <View style={styles.header}>{top(pages.length)}</View> : undefined
@@ -63,7 +68,7 @@ export function CharacterIndex({ padBottom = false, top, onBrowseSets }: Charact
         />
       }
       renderItem={({ item }) => (
-        <View style={{ width: contentWidth * CHARACTER_GRID_ITEM_FRACTION }}>
+        <View style={{ width: contentWidth * itemFraction }}>
           <CharacterTile
             page={item}
             onOpen={() =>

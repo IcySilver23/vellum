@@ -119,6 +119,10 @@ export const radius = {
 export const layout = {
   gutter: 16,
   maxContentWidth: 560,
+  desktopBreakpoint: 1024,
+  desktopSidebarWidth: 232,
+  desktopGutter: 32,
+  desktopMaxContentWidth: 1200,
 } as const;
 
 /** Minimum interactive target: 44pt iOS / 48dp Android. */

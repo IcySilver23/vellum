@@ -35,6 +35,7 @@ import { sealedArtSource } from '@/domain/sealedArtwork';
 import { dailySpotlight } from '@/domain/spotlight';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { staticRelease } from '@/features/release/siteMode';
+import { desktopContentWidth, useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { useLocalDay } from '@/hooks/useLocalDay';
 import {
   allFranchises,
@@ -59,8 +60,11 @@ const SHORT_START_LABEL = 340;
 export default function HomeScreen() {
   const { colors } = useTheme();
   const { state } = useCollection();
+  const desktop = useDesktopLayout();
   const { width } = useWindowDimensions();
-  const contentWidth = Math.min(width, layout.maxContentWidth) - layout.gutter * 2;
+  const contentWidth = desktop
+    ? desktopContentWidth(width)
+    : Math.min(width, layout.maxContentWidth) - layout.gutter * 2;
 
   const printings = useMemo(() => allPrintings(), []);
   const sets = useMemo(() => allSets(), []);
@@ -97,7 +101,7 @@ export default function HomeScreen() {
     ? setTitle(spotlightSet, findEdition(spotlightSet.editionId))
     : null;
   const spotlightBack = spotlight ? cardBackArtSource(spotlight.id) : undefined;
-  const spotlightWidth = Math.min(contentWidth * 0.62, 260);
+  const spotlightWidth = desktop ? 280 : Math.min(contentWidth * 0.62, 260);
 
   // The start panel opens the set the daily card is from, so the link under
   // the spotlight starts a collector on the series they already see; with no
@@ -134,60 +138,93 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <View style={styles.topBar}>
-        <Wordmark />
-        <View style={styles.topActions}>
-          <CatalogBadge />
-          <IconButton
-            icon={SettingsIcon}
-            label="Settings"
-            onPress={() => router.push('/settings')}
+      {desktop ? (
+        <View style={styles.desktopHeader}>
+          <View style={styles.desktopSearch}>
+            <SearchField
+              value=""
+              onPress={() => router.push('/search')}
+              placeholder="Search codes, cards, characters"
+              accessibilityLabel="Search the catalog"
+              testID="home-search"
+            />
+          </View>
+          <View style={styles.desktopHeaderActions}>
+            <CatalogBadge />
+            <IconButton
+              icon={SettingsIcon}
+              label="Settings"
+              onPress={() => router.push('/settings')}
+            />
+          </View>
+        </View>
+      ) : (
+        <>
+          <View style={styles.topBar}>
+            <Wordmark />
+            <View style={styles.topActions}>
+              <CatalogBadge />
+              <IconButton
+                icon={SettingsIcon}
+                label="Settings"
+                onPress={() => router.push('/settings')}
+              />
+            </View>
+          </View>
+
+          <SearchField
+            value=""
+            onPress={() => router.push('/search')}
+            placeholder="Search codes, cards, characters"
+            accessibilityLabel="Search the catalog"
+            testID="home-search"
           />
-        </View>
-      </View>
+        </>
+      )}
 
-      <SearchField
-        value=""
-        onPress={() => router.push('/search')}
-        placeholder="Search codes, cards, characters"
-        accessibilityLabel="Search the catalog"
-        testID="home-search"
-      />
+      <View style={desktop ? styles.heroRowDesktop : undefined}>
+        <View style={desktop ? styles.heroColumnDesktop : undefined}>
+          {/* The hero: one long serif line, the app's single rainbow accent under
+              its last words, and the numbers a collector opens the app for. */}
+          <View style={styles.hero}>
+            <Text style={[typography.eyebrow, { color: colors.textMuted }]}>
+              My Little Pony
+            </Text>
+            <Text
+              accessibilityRole="header"
+              style={[
+                typography.display,
+                styles.heroTitle,
+                desktop && styles.heroTitleDesktop,
+                { color: colors.text },
+              ]}
+            >
+              {'Track your\nKayou cards.'}
+            </Text>
+            <View
+              accessible={false}
+              importantForAccessibility="no"
+              style={styles.rainbow}
+            >
+              {holo.stops.map((stop) => (
+                <View key={stop} style={[styles.rainbowStop, { backgroundColor: stop }]} />
+              ))}
+            </View>
+            <Text
+              style={[typography.body, desktop && styles.heroBodyDesktop, { color: colors.textMuted }]}
+            >
+              Check off every Kayou card you pull and see what&apos;s left to find in each set.
+            </Text>
+            <Panel tone="muted" style={styles.heroStats}>
+              <Stat style={styles.heroStat} label="Collected" value={summary.totalCards} />
+              <View style={[styles.heroStatDivider, { backgroundColor: colors.border }]} />
+              <Stat style={styles.heroStat} label="Unique" value={summary.uniquePrintings} />
+              <View style={[styles.heroStatDivider, { backgroundColor: colors.border }]} />
+              <Stat style={styles.heroStat} label="To find" value={missing} />
+            </Panel>
+          </View>
 
-      {/* The hero: one long serif line, the app's single rainbow accent under
-          its last words, and the numbers a collector opens the app for. */}
-      <View style={styles.hero}>
-        <Text style={[typography.eyebrow, { color: colors.textMuted }]}>
-          My Little Pony
-        </Text>
-        <Text
-          accessibilityRole="header"
-          style={[typography.display, styles.heroTitle, { color: colors.text }]}
-        >
-          {'Track your\nKayou cards.'}
-        </Text>
-        <View
-          accessible={false}
-          importantForAccessibility="no"
-          style={styles.rainbow}
-        >
-          {holo.stops.map((stop) => (
-            <View key={stop} style={[styles.rainbowStop, { backgroundColor: stop }]} />
-          ))}
-        </View>
-        <Text style={[typography.body, { color: colors.textMuted }]}>
-          Check off every Kayou card you pull and see what&apos;s left to find in each set.
-        </Text>
-        <Panel tone="muted" style={styles.heroStats}>
-          <Stat style={styles.heroStat} label="Collected" value={summary.totalCards} />
-          <View style={[styles.heroStatDivider, { backgroundColor: colors.border }]} />
-          <Stat style={styles.heroStat} label="Unique" value={summary.uniquePrintings} />
-          <View style={[styles.heroStatDivider, { backgroundColor: colors.border }]} />
-          <Stat style={styles.heroStat} label="To find" value={missing} />
-        </Panel>
-      </View>
-
-      {summary.duplicateCopies > 0 ? (
+          {summary.duplicateCopies > 0 ? (
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={`${summary.duplicateCopies} duplicate ${summary.duplicateCopies === 1 ? 'copy' : 'copies'}. Review them`}
@@ -241,9 +278,18 @@ export default function HomeScreen() {
           }
         />
       </Panel>
+        </View>
 
       {spotlight ? (
-        <View style={styles.spotlight}>
+        <View
+          style={[
+            styles.spotlight,
+            desktop && [
+              styles.spotlightDesktop,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ],
+          ]}
+        >
           <View style={[styles.spotlightFace, { width: spotlightWidth }]}>
             <FlipSurface
               front={cardArtSource(spotlight.id)}
@@ -294,9 +340,10 @@ export default function HomeScreen() {
           </View>
         </View>
       ) : null}
+      </View>
 
       <SectionHeader title="Browse by series" />
-      <View style={styles.tileList}>
+      <View style={[styles.tileList, desktop && styles.tileListDesktop]}>
         {seriesRows.map(({ series, setCount, progress }, index) => (
           <RiseIn key={series.id} index={index}>
             <SeriesTile
@@ -344,6 +391,55 @@ const styles = StyleSheet.create({
     marginLeft: 'auto',
     maxWidth: '100%',
     minWidth: 0,
+  },
+  desktopHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.xl,
+  },
+  desktopSearch: {
+    flex: 1,
+    maxWidth: 480,
+    minWidth: 0,
+  },
+  desktopHeaderActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    marginLeft: 'auto',
+  },
+  heroRowDesktop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.xl,
+    marginBottom: spacing.xl,
+  },
+  heroColumnDesktop: {
+    flex: 1,
+    minWidth: 0,
+  },
+  heroTitleDesktop: {
+    fontSize: 52,
+    lineHeight: 56,
+    letterSpacing: -1.6,
+  },
+  heroBodyDesktop: {
+    maxWidth: 480,
+  },
+  spotlightDesktop: {
+    width: '36%',
+    minWidth: 300,
+    maxWidth: 440,
+    borderWidth: 1,
+    borderRadius: radius.panel,
+    paddingVertical: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    marginBottom: 0,
+  },
+  tileListDesktop: {
+    maxWidth: 680,
+    marginBottom: spacing.xl,
   },
   hero: {
     gap: spacing.xxs,

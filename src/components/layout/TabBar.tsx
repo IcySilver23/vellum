@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { socialEnabled } from '@/features/release/siteMode';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, typography } from '@/theme/tokens';
 
@@ -21,9 +22,13 @@ const icons: Record<string, LucideIcon> = {
  */
 export function TabBar({ state, descriptors, navigateToTab, insets }: BottomTabBarProps) {
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const socialIsOn = socialEnabled();
   const visibleRoutes = state.routes.filter((route) => socialIsOn || route.name !== 'social');
   const focusedKey = state.routes[state.index]?.key;
+
+  // Desktop uses the fixed sidebar instead of the bottom bar.
+  if (desktop) return null;
 
   return (
     <View

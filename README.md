@@ -197,10 +197,13 @@ This is a **prototype**, not a verified card catalog.
   request, so no cache survived there when it was checked, and the device copy is what keeps
   reads down. The GitHub Pages build reads the static snapshots in `public/price-guides/`
   instead and hides “Check again”, because its values change only when the snapshot is refreshed
-  (`npm run refresh:price-guides`). Four of the 66 sets have a checked console page; one of them (Moon Edition Series 2)
-  lists every card with no value, so its panel says PriceCharting prices none of the missing
-  printings and its card pages say “Listed, not priced”. The other 62 sets show no panel, because
-  PriceCharting publishes no page for them; their card pages say “Not available” with that reason. `src/tests/pricecharting.test.ts` checks the page parser, the row matcher,
+  (`npm run refresh:price-guides`). Five of the 66 sets have a checked console page: Moon Edition
+  Series 1, 2, 3 and 4, and Rainbow Edition Series 1. PriceCharting lists no value for any row on
+  Moon Edition Series 2 or Rainbow Edition Series 1, so their panels say PriceCharting prices none
+  of the missing printings and their card pages say “Listed, not priced”. Only Moon Edition Series
+  1, 3 and 4 show estimates. The other 61 sets show no panel, because PriceCharting publishes no
+  page for them; their card pages say “Not available” with that reason.
+  `src/tests/pricecharting.test.ts` checks the page parser, the row matcher,
   the estimate and the bundled console mapping.
 - **Recent sales**: the card page's **Recent sales** panel looks up eBay sold listings for
   the printing's code through The Card API, a sold-price API with a free tier, and shows the
@@ -488,9 +491,12 @@ client and sends a direct Social link back to the app home. Local development an
 Social, the server routes and the live PriceCharting read.
 
 GitHub Pages cannot run server code. PriceCharting values therefore come from
-`public/price-guides/<setId>.json`, the four console snapshots written by
+`public/price-guides/<setId>.json`, the five console snapshots written by
 `npm run refresh:price-guides` (read 2026-12-15); each JSON file carries the date it was read and
-the set and card pages show that date. Run the command and commit the files to refresh the values.
+the set and card pages show that date. Only Moon Edition Series 1, 3 and 4 have priced rows;
+Moon Edition Series 2 and Rainbow Edition Series 1 list every row with no value. PriceCharting
+publishes no console page for the other 61 sets, so no snapshot exists for them. Run the command
+and commit the files to refresh the values.
 The **Check again** button is hidden on the static site. The **Recent sales** panel is hidden there
 too, because the Card API key must stay on a server; the card page's eBay links still work. The
 export includes the 200 MB artwork directory; the build artifact is about 196 MB and about 8,400
@@ -572,6 +578,14 @@ surface, primary decorative/action, secondary, accent, text, muted text, border,
 Rarity and ownership are never communicated by colour alone — codes, labels and text are always present.
 Interactive targets are 44pt minimum, and typography uses the system fallback stack until Plus Jakarta
 Sans / Inter can be bundled with a verified licence.
+
+On web windows at least 1024 px wide, the app switches to a desktop layout
+(`src/hooks/useDesktopLayout.ts`): a fixed sidebar replaces the bottom tab bar, content grows to
+1200 px, Home puts the hero beside the daily spotlight, Explore, search and character lists show
+four columns, set and collection lists show two columns, the set checklist shows four card
+columns, and card pages place artwork beside the card details. Mobile browsers, tablets and
+native builds keep the phone and tablet layout. The public GitHub Pages site uses the same
+desktop layout.
 
 ## Catalog data
 
@@ -656,16 +670,19 @@ one number. `src/tests/sealed.test.ts` checks the 22 rows, that each shipped set
 and the Promo set none, the model numbers, the refused-dataset path and the sealed inventory
 helpers.
 
-`src/datasets/pricecharting-sets.v1.json` names the PriceCharting console page for the three sets
+`src/datasets/pricecharting-sets.v1.json` names the PriceCharting console page for the five sets
 that have one, with the console id, the page name and how many card names agreed when it was
-checked (119 of 130 rows for Series 1, 146 of 149 for Series 3, 148 of 150 for Series 4; the rest
-differ in spelling or in which parallel a row describes). It carries no price at all: the console
-page is read at runtime, its values are current card values rather than historic sales, and a row
-is matched to a printing by tier, number, variant and parallel with the set prefix dropped,
-because PriceCharting leaves the prefix off some consoles and keeps it on others. The same gate
-as the other datasets applies — the envelope needs its source, access date and licence note, and
-a row for a set the catalog does not hold is dropped with an issue. A set with no row here has no
-guide, so it shows no estimate rather than an empty one.
+checked (119 of 130 shared rows for Moon Series 1, 147 of 150 for Moon Series 2, 146 of 149 for
+Moon Series 3, 148 of 150 for Moon Series 4 and 143 of 146 printings for Rainbow Edition Series 1;
+the rest differ in spelling or in which parallel a row describes). It carries no price at all: the
+console page is read at runtime, its values are current card values rather than historic sales,
+and a row is matched to a printing by tier, number, variant and parallel with the set prefix
+dropped, because PriceCharting leaves the prefix off some consoles and keeps it on others. Moon
+Series 2 and Rainbow Edition Series 1 are mapped although their pages price none of their rows, so
+the app can say the page exists and has no value. The same gate as the other datasets applies —
+the envelope needs its source, access date and licence note, and a row for a set the catalog does
+not hold is dropped with an issue. A set with no row here has no guide, so it shows no estimate
+rather than an empty one. PriceCharting publishes no console page for the other 61 sets.
 
 `src/tests/catalogMlpDataset.test.ts` checks the shipped sets (66 sets, 7,444 stated cards,
 edition links, month precision, each sourced month, every description naming its own month, the
@@ -1049,15 +1066,17 @@ Not checked, and therefore not claimed:
 2. **Artwork rights** — front and back artwork is bundled at thumbnail size from the MLP Merch
    Kayou database and Shimmer's Chinese and promo checklists for personal non-commercial use only;
    commercial use and full-size scans would need permission from KAYOU / Hasbro.
-3. **Pricing** — partial. PriceCharting publishes current card values and a console page for four
-   of the 66 sets (Moon Edition Series 1, 2, 3 and 4), so those four sets check a page on their set
-   pages; three of them price cards, and Series 2 lists all 189 of its cards with no value at all,
-   so it shows no estimate and its card pages say “Listed, not priced”. PriceCharting publishes
+3. **Pricing** — partial. PriceCharting publishes current card values and a console page for five
+   of the 66 sets (Moon Edition Series 1, 2, 3 and 4, and Rainbow Edition Series 1), so those five
+   sets check a page on their set pages; three of them price cards (Moon Edition Series 1, 3 and
+   4), and Moon Edition Series 2 lists 150 rows and Rainbow Edition Series 1 lists 147 rows, with
+   no value on any of them, so those two show no estimate and their card pages say “Listed, not
+   priced”. PriceCharting publishes
    current values only, not historic sales, and it prices no printing for every set, so an estimate
    covers only the cards it prices and is not a quote. eBay's own sold-data API (Marketplace
    Insights) is a limited release that eBay refuses to small developers, and its licence needs
    written permission before an average selling price is derived, so the app builds no average;
-   the other 62 sets have no PriceCharting page, so their card pages say “Not available” and the
+   the other 61 sets have no PriceCharting page, so their card pages say “Not available” and the
    set page shows no panel. Instead, each card page links to eBay's sold and open listings by code,
    and its **Recent sales** panel shows single eBay sold rows through The Card API when the
    collector asks. The Card API is an independent service, not eBay; its free tier covers the last

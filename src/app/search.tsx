@@ -15,6 +15,7 @@ import { calcSetProgress } from '@/domain/collection';
 import type { Language, OwnershipFilter } from '@/domain/types';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { useJumpEntry } from '@/features/jump/jumpPalette';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import {
   allPrintings,
   findEdition,
@@ -36,6 +37,7 @@ export default function SearchScreen() {
   const initialQuery = Array.isArray(params.q) ? params.q[0] : params.q;
 
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const jumpEntry = useJumpEntry();
   const { state, quantityFor, isWishlisted, setQuantity, addRecentSearch, clearRecentSearches } =
     useCollection();
@@ -109,14 +111,16 @@ export default function SearchScreen() {
         </View>
       ) : null}
 
-      <SearchField
-        value={query}
-        onChangeText={setQuery}
-        onSubmit={submit}
-        autoFocus
-        placeholder="Code, card name or character"
-        testID="search-input"
-      />
+      <View style={desktop ? styles.searchWrapDesktop : undefined}>
+        <SearchField
+          value={query}
+          onChangeText={setQuery}
+          onSubmit={submit}
+          autoFocus
+          placeholder="Code, card name or character"
+          testID="search-input"
+        />
+      </View>
 
       {!hasQuery ? (
         <View style={styles.suggestions}>
@@ -208,10 +212,13 @@ export default function SearchScreen() {
               <Text style={[typography.section, { color: colors.text }]}>Cards</Text>
               <View style={styles.grid}>
                 {printings.map((printing) => (
-                  <View key={printing.id} style={styles.gridItem}>
+                  <View
+                    key={printing.id}
+                    style={[styles.gridItem, desktop && styles.gridItemDesktop]}
+                  >
                     <CardTile
                       printing={printing}
-                      density="two"
+                      density={desktop ? 'three' : 'two'}
                       quantity={quantityFor(printing.id)}
                       wishlisted={isWishlisted(printing.id)}
                       onChangeQuantity={(next) => setQuantity(printing.id, next)}
@@ -228,21 +235,22 @@ export default function SearchScreen() {
           {results.sets.length > 0 ? (
             <View style={styles.group}>
               <Text style={[typography.section, { color: colors.text }]}>Sets</Text>
-              <View style={styles.setList}>
+              <View style={[styles.setList, desktop && styles.setListDesktop]}>
                 {results.sets.map((set) => (
-                  <SetTile
-                    key={set.id}
-                    set={set}
-                    progress={calcSetProgress(
-                      set.id,
-                      allPrintingsList,
-                      state.inventory,
-                      set.cardCount,
-                    )}
-                    onPress={() =>
-                      router.push({ pathname: '/set/[id]', params: { id: set.id } })
-                    }
-                  />
+                  <View key={set.id} style={desktop ? styles.setCellDesktop : undefined}>
+                    <SetTile
+                      set={set}
+                      progress={calcSetProgress(
+                        set.id,
+                        allPrintingsList,
+                        state.inventory,
+                        set.cardCount,
+                      )}
+                      onPress={() =>
+                        router.push({ pathname: '/set/[id]', params: { id: set.id } })
+                      }
+                    />
+                  </View>
                 ))}
               </View>
             </View>
@@ -299,7 +307,23 @@ const styles = StyleSheet.create({
   gridItem: {
     width: '48%',
   },
+  gridItemDesktop: {
+    width: '23.5%',
+  },
+  searchWrapDesktop: {
+    maxWidth: 640,
+  },
   setList: {
     gap: spacing.xs,
+  },
+  setListDesktop: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: spacing.sm,
+  },
+  setCellDesktop: {
+    width: '48.8%',
+    minWidth: 0,
   },
 });

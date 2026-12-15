@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SetTile } from '@/components/catalog/SetTile';
 import { countLabel } from '@/domain/format';
 import type { Edition, SetProgress, SetRecord } from '@/domain/types';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, typography } from '@/theme/tokens';
 
@@ -20,6 +21,7 @@ interface EditionSectionProps {
  */
 export function EditionSection({ edition, sets, progressFor, onOpenSet }: EditionSectionProps) {
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   // A total that skipped a set whose source states no count would understate
   // the edition, so the cards figure shows only when every set states one.
   const counted = sets.every((set) => set.cardCount !== null);
@@ -42,14 +44,15 @@ export function EditionSection({ edition, sets, progressFor, onOpenSet }: Editio
         <Text style={[typography.meta, { color: colors.textMuted }]}>{summary}</Text>
       </View>
 
-      <View style={styles.list}>
+      <View style={[styles.list, desktop && styles.listDesktop]}>
         {sets.map((set) => (
-          <SetTile
-            key={set.id}
-            set={set}
-            progress={progressFor(set)}
-            onPress={() => onOpenSet(set)}
-          />
+          <View key={set.id} style={desktop ? styles.cellDesktop : undefined}>
+            <SetTile
+              set={set}
+              progress={progressFor(set)}
+              onPress={() => onOpenSet(set)}
+            />
+          </View>
         ))}
       </View>
     </View>
@@ -73,5 +76,15 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: spacing.xs,
+  },
+  listDesktop: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: spacing.md,
+  },
+  cellDesktop: {
+    width: '48.8%',
+    minWidth: 0,
   },
 });

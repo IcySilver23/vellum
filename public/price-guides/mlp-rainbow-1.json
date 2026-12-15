@@ -1,0 +1,742 @@
+{
+  "status": "ok",
+  "entries": [
+    {
+      "code": "SSR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-15",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-16",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-17",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "FR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-15",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-16",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-17",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-19",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-20",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "INT01-R-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-15",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-16",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-17",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MTR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "PR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "REB01-R-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-15",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-16",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-17",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-19",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-20",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-16",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-17",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-20",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SSR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TGR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "TR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-15",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "USR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "XR-7",
+      "parallel": false,
+      "cents": null
+    }
+  ],
+  "fetchedAt": "2026-12-15T23:07:36.396Z",
+  "sourceUrl": "https://www.pricecharting.com/console/2025-kayou-my-little-pony-friendship-eternal-rainbow-edition"
+}

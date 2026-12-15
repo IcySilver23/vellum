@@ -6,12 +6,14 @@ import { StatusBar } from 'expo-status-bar';
 import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { DesktopSidebar } from '@/components/layout/DesktopSidebar';
 import { JumpPalette } from '@/components/search/JumpPalette';
 import { ToastProvider } from '@/features/feedback/ToastProvider';
 import { CollectionProvider } from '@/features/collection/CollectionProvider';
 import { isSocialPath, socialEnabled } from '@/features/release/siteMode';
 import { api } from '@/features/social/convexApi';
 import { SocialProfileSync } from '@/features/social/SocialProfileSync';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
 const socialIsOn = socialEnabled();
@@ -64,28 +66,39 @@ export default function RootLayout() {
 function AppStack() {
   const { colors, isDark } = useTheme();
   const pathname = usePathname();
+  const desktop = useDesktopLayout();
 
   // The public site build has no Social backend. Send a direct Social link
   // back to the app home instead of mounting a screen with no Convex provider.
   if (!socialIsOn && isSocialPath(pathname)) return <Redirect href="/" />;
 
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const hideSidebar =
+    ['/welcome', '/preferences', '/sign-in', '/sign-up'].includes(clean) ||
+    clean.startsWith('/inspect/');
+
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-        }}
-      >
-        {/* Only the screens needing custom behaviour are declared; the rest are file-based. */}
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
-        <Stack.Screen
-          name="inspect/[id]"
-          options={{ presentation: 'fullScreenModal', animation: 'fade' }}
-        />
-      </Stack>
+      <View style={styles.shell}>
+        {desktop && !hideSidebar ? <DesktopSidebar pathname={clean} /> : null}
+        <View style={styles.stage}>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          >
+            {/* Only the screens needing custom behaviour are declared; the rest are file-based. */}
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
+            <Stack.Screen
+              name="inspect/[id]"
+              options={{ presentation: 'fullScreenModal', animation: 'fade' }}
+            />
+          </Stack>
+        </View>
+      </View>
     </View>
   );
 }
@@ -93,5 +106,13 @@ function AppStack() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+  },
+  shell: {
+    flex: 1,
+    flexDirection: 'row',
+  },
+  stage: {
+    flex: 1,
+    minWidth: 0,
   },
 });

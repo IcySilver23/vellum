@@ -23,6 +23,7 @@ import { editionGroups } from '@/domain/releases';
 import type { CatalogLine, Language, SetRecord } from '@/domain/types';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { useJumpEntry } from '@/features/jump/jumpPalette';
+import { desktopContentWidth, useDesktopLayout } from '@/hooks/useDesktopLayout';
 import {
   allEditions,
   allPrintings,
@@ -64,6 +65,7 @@ function ExploreSections({
 
 export default function ExploreScreen() {
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const jumpEntry = useJumpEntry();
   const { state, preferences, quantityFor, isWishlisted, setQuantity } = useCollection();
   const [tab, setTab] = useState<ExploreTab>('sets');
@@ -76,10 +78,14 @@ export default function ExploreScreen() {
   // two across rather than cutting the code to "MLPME01-R-…". A large system
   // text size takes that room, so the column is read in units of the reader's
   // text size; the web build reports a scale of 1.
-  const contentWidth = Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
-  const density = densityOverride ?? (contentWidth / fontScale < 340 ? 'two' : 'three');
+  const contentWidth = desktop
+    ? desktopContentWidth(windowWidth)
+    : Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
+  const density: 'three' | 'two' = desktop
+    ? 'three'
+    : (densityOverride ?? (contentWidth / fontScale < 340 ? 'two' : 'three'));
   // A row height holds only for the density and width it was measured at.
-  const gridKey = `${density}-${Math.round(windowWidth)}`;
+  const gridKey = `${desktop ? 'desktop' : 'mobile'}-${density}-${Math.round(windowWidth)}`;
   const [rowHeight, setRowHeight] = useState<{ key: string; value: number } | null>(null);
   const firstTileRef = useRef<ComponentRef<typeof View> | null>(null);
   const contentStyle = useScreenContentStyle();
@@ -118,7 +124,7 @@ export default function ExploreScreen() {
     [linePrintings, language],
   );
 
-  const columns = density === 'three' ? 3 : 2;
+  const columns = desktop ? 4 : density === 'three' ? 3 : 2;
   const rowPitch = rowHeight?.key === gridKey ? rowHeight.value : null;
 
   /** Keep the row height the rendered tile reports, not a style-time guess. */
@@ -324,7 +330,10 @@ export default function ExploreScreen() {
         renderItem={({ item: printing, index }) => (
           <View
             ref={index === 0 ? firstTileRef : undefined}
-            style={[styles.gridItem, density === 'two' && styles.gridItemWide]}
+            style={[
+              styles.gridItem,
+              desktop ? styles.gridItemDesktop : density === 'two' && styles.gridItemWide,
+            ]}
             onLayout={
               index === 0
                 ? (event) => applyRowHeight(event.nativeEvent.layout.height)
@@ -333,7 +342,7 @@ export default function ExploreScreen() {
           >
             <CardTile
               printing={printing}
-              density={density}
+              density={desktop ? 'three' : density}
               quantity={quantityFor(printing.id)}
               wishlisted={isWishlisted(printing.id)}
               onChangeQuantity={(next) => setQuantity(printing.id, next)}
@@ -362,20 +371,22 @@ export default function ExploreScreen() {
                   selected={language === 'zh'}
                   onPress={() => setLanguage('zh')}
                 />
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Grid density: ${density === 'three' ? 'three' : 'two'} columns`}
-                  onPress={() => setDensityOverride(density === 'three' ? 'two' : 'three')}
-                  hitSlop={4}
-                  style={[
-                    styles.density,
-                    { borderColor: colors.border, backgroundColor: colors.surface },
-                  ]}
-                >
-                  <Text style={[typography.meta, { color: colors.text }]}>
-                    {density === 'three' ? '3-up' : '2-up'}
-                  </Text>
-                </Pressable>
+                {desktop ? null : (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Grid density: ${density === 'three' ? 'three' : 'two'} columns`}
+                    onPress={() => setDensityOverride(density === 'three' ? 'two' : 'three')}
+                    hitSlop={4}
+                    style={[
+                      styles.density,
+                      { borderColor: colors.border, backgroundColor: colors.surface },
+                    ]}
+                  >
+                    <Text style={[typography.meta, { color: colors.text }]}>
+                      {density === 'three' ? '3-up' : '2-up'}
+                    </Text>
+                  </Pressable>
+                )}
               </View>
             </View>
           </View>
@@ -502,6 +513,9 @@ const styles = StyleSheet.create({
   },
   gridItemWide: {
     width: '48%',
+  },
+  gridItemDesktop: {
+    width: '23.5%',
   },
   footer: {
     marginTop: spacing.xl,

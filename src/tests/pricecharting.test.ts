@@ -139,22 +139,25 @@ describe('PriceCharting guide', () => {
 
   it('keeps the shipped console mapping valid', () => {
     expect(PRICECHARTING_ISSUES).toEqual([]);
-    const guides = ['mlp-moon-1', 'mlp-moon-2', 'mlp-moon-3', 'mlp-moon-4'].map((setId) =>
-      pricechartingGuideFor(setId),
+    const guides = ['mlp-moon-1', 'mlp-moon-2', 'mlp-moon-3', 'mlp-moon-4', 'mlp-rainbow-1'].map(
+      (setId) => pricechartingGuideFor(setId),
     );
     expect(guides.map((guide) => guide?.slug)).toEqual([
       '2025-kayou-my-little-pony-friendship-eternal-moon-edition',
       '2025-kayou-my-little-pony-friendship-eternal-moon-edition-series-2',
       '2026-kayou-my-little-pony-friendship-eternal-moon-edition-series-3',
       '2026-kayou-my-little-pony-friendship-eternal-moon-edition-series-4',
+      '2025-kayou-my-little-pony-friendship-eternal-rainbow-edition',
     ]);
     for (const guide of guides) {
       expect(guide?.nameMatches).toBeLessThanOrEqual(guide?.nameChecked ?? 0);
       expect(shippedSets).toContain(guide?.setId);
     }
-    // Series 2 is mapped although its console page prices nothing, so its card
-    // pages can say the page exists rather than that it does not.
+    // Series 2 and Rainbow Edition Series 1 are mapped although their console
+    // pages price nothing, so their card pages can say the page exists rather
+    // than that it does not.
     expect(pricechartingGuideFor('mlp-moon-2')?.consoleId).toBe('G100585');
+    expect(pricechartingGuideFor('mlp-rainbow-1')?.consoleId).toBe('G100586');
   });
 
   it('drops a guide for a set the catalog does not hold', () => {

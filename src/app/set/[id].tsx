@@ -60,6 +60,7 @@ import { useOwnWithUndo } from '@/features/collection/useOwnWithUndo';
 import { useRemoveWithUndo } from '@/features/collection/useRemoveWithUndo';
 import { useToast } from '@/features/feedback/ToastProvider';
 import { useSetPrices } from '@/features/prices/useSetPrices';
+import { desktopContentWidth, useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { allRarities, findEdition, findSet, setPrintings } from '@/repositories/catalogRepository';
 import { pricechartingGuideFor } from '@/repositories/pricechartingStore';
 import { sealedForSet, sealedMeta } from '@/repositories/sealedStore';
@@ -178,6 +179,7 @@ export default function SetScreen() {
   const edition = set ? findEdition(set.editionId) : undefined;
 
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const {
     state,
     quantityFor,
@@ -200,16 +202,21 @@ export default function SetScreen() {
   // Three across needs roughly 340pt of content width for readable names and a 36pt stepper.
   // The grid measures itself, rather than reading the window, so the breakpoint follows
   // resizes and rotation even where no window resize event is delivered.
-  const columnWidth = gridWidth ?? Math.min(width, layout.maxContentWidth) - layout.gutter * 2;
+  const layoutWidth = desktop
+    ? desktopContentWidth(width)
+    : Math.min(width, layout.maxContentWidth) - layout.gutter * 2;
+  const columnWidth = gridWidth ?? layoutWidth;
   const [densityOverride, setDensityOverride] = useState<'three' | 'two' | null>(null);
   // A large system text size takes the room three columns need, so the same
   // breakpoint reads the column in units of the reader's text size. The web
   // build reports a scale of 1: a browser zoom narrows the column instead.
-  const density = densityOverride ?? (columnWidth / fontScale < 340 ? 'two' : 'three');
+  const density: 'three' | 'two' = desktop
+    ? 'three'
+    : (densityOverride ?? (columnWidth / fontScale < 340 ? 'two' : 'three'));
   const toggleDensity = () => setDensityOverride(density === 'three' ? 'two' : 'three');
   // The header switches on the column it actually gets, not the window, because
   // the page is capped at `layout.maxContentWidth` on a wide screen.
-  const wideHeader = Math.min(width, layout.maxContentWidth) - layout.gutter * 2 >= WIDE_HEADER;
+  const wideHeader = layoutWidth >= WIDE_HEADER;
   const [sheetOpen, setSheetOpen] = useState(false);
   const [confirmTarget, setConfirmTarget] = useState<ConfirmTarget>(null);
   const [rarityGuide, setRarityGuide] = useState<Rarity | null>(null);
@@ -452,7 +459,7 @@ export default function SetScreen() {
 
       <View style={[styles.header, wideHeader ? styles.headerWide : styles.headerStack]}>
         <View style={styles.cover}>
-          <View style={[styles.artColumn, { width: wideHeader ? 176 : 84 }]}>
+          <View style={[styles.artColumn, { width: desktop ? 220 : wideHeader ? 176 : 84 }]}>
             <Artwork
               source={setArtSource(set.id)}
               label={`${set.name} set artwork`}
@@ -695,18 +702,20 @@ export default function SetScreen() {
 
         <SortControl value={sort} onChange={setSort} options={PRICE_SORT_OPTIONS} />
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Grid density: ${density === 'three' ? 'three' : 'two'} columns. Switch to ${density === 'three' ? 'two' : 'three'}`}
-          hitSlop={4}
-          onPress={toggleDensity}
-          style={[styles.control, { borderColor: colors.border }]}
-        >
-          <SlidersHorizontal size={15} color={colors.textMuted} strokeWidth={2} />
-          <Text style={[typography.meta, { color: colors.text }]}>
-            {density === 'three' ? '3-up' : '2-up'}
-          </Text>
-        </Pressable>
+        {desktop ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Grid density: ${density === 'three' ? 'three' : 'two'} columns. Switch to ${density === 'three' ? 'two' : 'three'}`}
+            hitSlop={4}
+            onPress={toggleDensity}
+            style={[styles.control, { borderColor: colors.border }]}
+          >
+            <SlidersHorizontal size={15} color={colors.textMuted} strokeWidth={2} />
+            <Text style={[typography.meta, { color: colors.text }]}>
+              {density === 'three' ? '3-up' : '2-up'}
+            </Text>
+          </Pressable>
+        )}
       </View>
 
       <View style={styles.countRow}>
@@ -828,12 +837,15 @@ export default function SetScreen() {
                   {section.printings.map((printing, index) => (
                     <View
                       key={printing.id}
-                      style={[styles.gridItem, density === 'two' && styles.gridItemWide]}
+                      style={[
+                        styles.gridItem,
+                        desktop ? styles.gridItemDesktop : density === 'two' && styles.gridItemWide,
+                      ]}
                     >
                       <RiseIn index={(staggerFrom.get(section.rarity.id) ?? 0) + index}>
                         <CardTile
                           printing={printing}
-                          density={density}
+                          density={desktop ? 'three' : density}
                           quantity={quantityFor(printing.id)}
                           wishlisted={isWishlisted(printing.id)}
                           onChangeQuantity={(next) =>
@@ -1196,6 +1208,9 @@ const styles = StyleSheet.create({
   },
   gridItemWide: {
     width: '48%',
+  },
+  gridItemDesktop: {
+    width: '23.5%',
   },
   footer: {
     marginTop: spacing.xl,

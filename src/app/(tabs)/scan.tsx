@@ -10,11 +10,13 @@ import { DemoBadge, Panel } from '@/components/ui/Panel';
 import { SearchField } from '@/components/ui/SearchField';
 import { DEFAULT_SEARCH_FILTERS, searchCatalog } from '@/repositories/catalogRepository';
 import { useCollection } from '@/features/collection/CollectionProvider';
+import { useDesktopLayout } from '@/hooks/useDesktopLayout';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 
 export default function ScanScreen() {
   const { colors } = useTheme();
+  const desktop = useDesktopLayout();
   const { state } = useCollection();
   const [code, setCode] = useState('');
 
@@ -40,7 +42,9 @@ export default function ScanScreen() {
         subtitle="Manual lookup shell · recognition not enabled"
       />
 
-      <Panel style={styles.cameraPanel}>
+      <View style={desktop ? styles.desktopRow : undefined}>
+        <View style={desktop ? styles.desktopColumn : undefined}>
+          <Panel style={styles.cameraPanel}>
         <View style={[styles.cameraShell, { borderColor: colors.border, backgroundColor: colors.surfaceMuted }]}>
           <CameraOff size={30} color={colors.textMuted} strokeWidth={1.6} />
           <Text style={[typography.bodyStrong, styles.cameraTitle, { color: colors.text }]}>
@@ -55,9 +59,19 @@ export default function ScanScreen() {
           Type the printed code instead. You will always confirm a candidate before a copy is
           added.
         </Text>
-      </Panel>
+          </Panel>
+        </View>
 
-      <View style={styles.lookup}>
+        <View style={desktop ? styles.desktopColumn : undefined}>
+          <View
+            style={[
+              styles.lookup,
+              desktop && [
+                styles.lookupDesktop,
+                { borderColor: colors.border, backgroundColor: colors.surface },
+              ],
+            ]}
+          >
         <Text style={[typography.section, { color: colors.text }]}>Manual code lookup</Text>
         <SearchField
           value={code}
@@ -86,6 +100,8 @@ export default function ScanScreen() {
             being trusted outright.
           </Text>
         )}
+          </View>
+        </View>
       </View>
 
       <View style={styles.footer}>
@@ -100,6 +116,15 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
+  desktopRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.xl,
+  },
+  desktopColumn: {
+    flex: 1,
+    minWidth: 0,
+  },
   cameraPanel: {
     gap: spacing.sm,
   },
@@ -122,6 +147,12 @@ const styles = StyleSheet.create({
   lookup: {
     marginTop: spacing.xl,
     gap: spacing.sm,
+  },
+  lookupDesktop: {
+    marginTop: 0,
+    padding: spacing.lg,
+    borderWidth: 1,
+    borderRadius: radius.panel,
   },
   footer: {
     marginTop: spacing.xl,
