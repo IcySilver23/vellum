@@ -12,16 +12,8 @@ interface CharacterTileProps {
   onOpen(): void;
 }
 
-/** Width of one of the two gallery columns and its bottom margin. */
+/** Width of one of the two gallery columns. */
 export const CHARACTER_GRID_ITEM_FRACTION = 0.48;
-
-/** Two 20 px name lines plus the gap above them, kept in every tile. */
-export const CHARACTER_NAME_BLOCK_HEIGHT = 44;
-
-export function characterRowPitch(contentWidth: number): number {
-  const tileWidth = contentWidth * CHARACTER_GRID_ITEM_FRACTION;
-  return tileWidth * (7 / 5) + CHARACTER_NAME_BLOCK_HEIGHT + spacing.lg;
-}
 
 /**
  * A character is one picture and its name; the card list lives on its page.
@@ -46,12 +38,7 @@ export function CharacterTile({ page, onOpen }: CharacterTileProps) {
         label={page.name}
         style={styles.art}
       />
-      <Text
-        numberOfLines={2}
-        style={[typography.tile, styles.name, { color: colors.text }]}
-      >
-        {page.name}
-      </Text>
+      <Text style={[typography.tile, styles.name, { color: colors.text }]}>{page.name}</Text>
     </Pressable>
   );
 }
@@ -66,7 +53,9 @@ const styles = StyleSheet.create({
     aspectRatio: 5 / 7,
   },
   name: {
-    // Reserved even for a one-line name so every row keeps the same pitch.
+    // Reserved for two lines so every tile keeps the same height at the design
+    // size. Nothing is clamped: a longer name at a larger text size takes the
+    // lines it needs, because the name is what tells the pictures apart.
     minHeight: 40,
   },
 });

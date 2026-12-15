@@ -10,7 +10,7 @@ export function MetaItem({ icon: Icon, text }: { icon: LucideIcon; text: string 
   return (
     <View style={styles.metaItem}>
       <Icon size={13} color={colors.textMuted} strokeWidth={1.8} />
-      <Text style={[typography.meta, { color: colors.textMuted }]}>{text}</Text>
+      <Text style={[typography.meta, styles.text, { color: colors.textMuted }]}>{text}</Text>
     </View>
   );
 }
@@ -20,5 +20,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
+    // A row wider than the header column (a long language list at a large text
+    // size) wraps inside the column instead of running past its edge.
+    flexShrink: 1,
+  },
+  text: {
+    flexShrink: 1,
+    minWidth: 0,
   },
 });

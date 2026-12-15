@@ -89,6 +89,9 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    // Without this the placeholder's own width sets the input's minimum, and at
+    // a large text size the field grows past the screen instead of clipping it.
+    minWidth: 0,
     paddingVertical: spacing.xs,
   },
   clear: {

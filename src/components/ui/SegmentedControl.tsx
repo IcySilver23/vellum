@@ -4,10 +4,12 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 
 interface SegmentedControlProps<T extends string> {
-  options: { value: T; label: string }[];
+  options: readonly { value: T; label: string }[];
   value: T;
   onChange(value: T): void;
   label: string;
+  /** When set, the group carries this id and each segment `${testID}-${value}`. */
+  testID?: string;
 }
 
 export function SegmentedControl<T extends string>({
@@ -15,11 +17,13 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   label,
+  testID,
 }: SegmentedControlProps<T>) {
   const { colors } = useTheme();
 
   return (
     <View
+      testID={testID}
       accessibilityRole="tablist"
       accessibilityLabel={label}
       style={[styles.track, { backgroundColor: colors.surfaceMuted }]}
@@ -29,6 +33,7 @@ export function SegmentedControl<T extends string>({
         return (
           <Pressable
             key={option.value}
+            testID={testID ? `${testID}-${option.value}` : undefined}
             accessibilityRole="tab"
             accessibilityLabel={option.label}
             accessibilityState={{ selected }}
@@ -46,6 +51,7 @@ export function SegmentedControl<T extends string>({
             <Text
               style={[
                 typography.meta,
+                styles.label,
                 selected ? { color: colors.text, fontWeight: '700' } : { color: colors.textMuted },
               ]}
             >
@@ -61,16 +67,26 @@ export function SegmentedControl<T extends string>({
 const styles = StyleSheet.create({
   track: {
     flexDirection: 'row',
+    // Segments size to their labels and share the spare width, so at a large
+    // system text size a long label such as "Characters" keeps its room and a
+    // segment that no longer fits drops to the next row instead of overlapping.
+    flexWrap: 'wrap',
     borderRadius: radius.button,
     padding: 4,
     gap: 4,
   },
   segment: {
-    flex: 1,
-    minHeight: 40,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
+    minWidth: 0,
+    minHeight: 44,
     borderRadius: radius.button - 4,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xs,
+  },
+  label: {
+    textAlign: 'center',
   },
 });

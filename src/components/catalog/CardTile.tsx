@@ -15,6 +15,14 @@ import type { Printing } from '@/domain/types';
 /** Grid tiles use the compact language code so the code stays readable at 3-up. */
 const shortLanguage: Record<string, string> = { en: 'EN', zh: '中文' };
 
+/**
+ * A code that wraps at 3-up must not split 中文 between its two lines, the way
+ * a CJK line break may: the word joiner keeps the two characters on one line.
+ */
+function keepTogether(text: string): string {
+  return [...text].join('\u2060');
+}
+
 interface CardTileProps {
   printing: Printing;
   quantity: number;
@@ -76,8 +84,8 @@ export function CardTile({
         >
           {printing.name}
         </Text>
-        <Text numberOfLines={1} style={[typography.meta, styles.code, { color: colors.textMuted }]}>
-          {printing.code} · {shortLanguage[printing.language] ?? printing.language}
+        <Text numberOfLines={3} style={[typography.meta, styles.code, { color: colors.textMuted }]}>
+          {printing.code} · {keepTogether(shortLanguage[printing.language] ?? printing.language)}
         </Text>
       </Pressable>
 
@@ -149,12 +157,18 @@ const styles = StyleSheet.create({
   code: {
     fontSize: 11.5,
     lineHeight: 15,
+    // Two lines are reserved so every tile stays level at the design size. A
+    // third line is allowed: at a large text size a 3-up code needs it, and a
+    // code that loses its tail no longer names the card.
+    minHeight: 30,
   },
   statusRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 2,
+    flexWrap: 'wrap',
+    columnGap: 2,
+    rowGap: 2,
     marginTop: spacing.xxs,
     marginBottom: 2,
     minHeight: 20,

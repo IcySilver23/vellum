@@ -113,12 +113,14 @@ describe('character route', () => {
     );
     expect(screen.getByText(`Showing 1 of ${total} printings`)).toBeTruthy();
 
+    // The test renderer reports a 2x font scale, and a large text size takes the
+    // room three columns need, so the grid starts two-up here.
     expect(screen.getByTestId('character-density').props.accessibilityLabel).toContain(
-      'three columns',
+      'two columns',
     );
     await fireEvent.press(screen.getByTestId('character-density'));
     expect(screen.getByTestId('character-density').props.accessibilityLabel).toContain(
-      'two columns',
+      'three columns',
     );
   });
 

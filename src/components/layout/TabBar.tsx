@@ -3,6 +3,7 @@ import { Compass, House, Layers, ScanLine, Users } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { socialEnabled } from '@/features/release/siteMode';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, typography } from '@/theme/tokens';
 
@@ -20,6 +21,9 @@ const icons: Record<string, LucideIcon> = {
  */
 export function TabBar({ state, descriptors, navigateToTab, insets }: BottomTabBarProps) {
   const { colors } = useTheme();
+  const socialIsOn = socialEnabled();
+  const visibleRoutes = state.routes.filter((route) => socialIsOn || route.name !== 'social');
+  const focusedKey = state.routes[state.index]?.key;
 
   return (
     <View
@@ -33,10 +37,10 @@ export function TabBar({ state, descriptors, navigateToTab, insets }: BottomTabB
         },
       ]}
     >
-      {state.routes.map((route, index) => {
+      {visibleRoutes.map((route) => {
         const options = descriptors[route.key]?.options ?? {};
         const label = options.title ?? route.name;
-        const focused = state.index === index;
+        const focused = focusedKey === route.key;
         const Icon = icons[route.name] ?? House;
 
         const onPress = () => {
@@ -52,19 +56,20 @@ export function TabBar({ state, descriptors, navigateToTab, insets }: BottomTabB
             onPress={onPress}
             style={({ pressed }) => [styles.item, { opacity: pressed ? 0.7 : 1 }]}
           >
-            {/* The pill sits behind the icon whether or not it is tinted, so
-                switching tabs never shifts the bar by a pixel. */}
+            {/* The pill sits behind the icon whether or not it is filled, so
+                switching tabs never shifts the bar by a pixel. The filled pill
+                matches the selected chip, so the current tab reads at a glance. */}
             <View
               accessible={false}
               importantForAccessibility="no"
               style={[
                 styles.iconPill,
-                focused ? { backgroundColor: colors.surfaceMuted } : null,
+                focused ? { backgroundColor: colors.primaryAction } : null,
               ]}
             >
               <Icon
-                size={22}
-                color={focused ? colors.primaryAction : colors.textMuted}
+                size={21}
+                color={focused ? colors.onPrimary : colors.textMuted}
                 strokeWidth={focused ? 2.3 : 1.8}
               />
             </View>
@@ -79,7 +84,7 @@ export function TabBar({ state, descriptors, navigateToTab, insets }: BottomTabB
                 typography.meta,
                 styles.label,
                 {
-                  color: focused ? colors.primaryAction : colors.textMuted,
+                  color: focused ? colors.text : colors.textMuted,
                   fontWeight: focused ? '700' : '500',
                 },
               ]}

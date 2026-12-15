@@ -80,7 +80,7 @@ export default function CollectionScreen() {
 
   return (
     <Screen>
-              <PageHeader title="Collection" subtitle="Stored on this device" />
+      <PageHeader title="Collection" subtitle="Stored on this device" />
 
       <Panel style={styles.overview}>
         <View style={styles.overviewRow}>
@@ -125,8 +125,8 @@ export default function CollectionScreen() {
       <View style={styles.binderBlock}>
         <SectionHeader title="Binders" />
         <Text style={[typography.meta, { color: colors.textMuted }]}>
-          Binders group cards you already own. Name a binder, then add or remove cards on its
-          own screen; membership never changes how many you own.
+          Binders group cards you already own. Adding a card to a binder never changes how many
+          copies you own.
         </Text>
 
         {binders.length > 0 ? (
@@ -231,6 +231,9 @@ const styles = StyleSheet.create({
   },
   overviewRow: {
     flexDirection: 'row',
+    // Two stats share the row when they fit and take a line each when they do
+    // not: at a large text size "Unique printings" is wider than half the panel.
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     gap: spacing.lg,
   },

@@ -9,6 +9,7 @@ import { CatalogBadge } from '@/components/catalog/CatalogBadge';
 import { Panel } from '@/components/ui/Panel';
 import { provenanceNote } from '@/domain/provenance';
 import { useCollection } from '@/features/collection/CollectionProvider';
+import { staticRelease } from '@/features/release/siteMode';
 import { allPrintings, currentCatalogMeta } from '@/repositories/catalogRepository';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
@@ -52,7 +53,7 @@ export default function WelcomeScreen() {
       </Text>
       <Text style={[typography.body, styles.lede, { color: colors.textMuted }]}>
         A collector-first companion for checklisting cards, tracking quantities and keeping
-        printings apart. Works offline and needs no account.
+        printings apart. Your collection works offline and needs no account.
       </Text>
 
       <View style={styles.features}>
@@ -76,11 +77,14 @@ export default function WelcomeScreen() {
 
       <Panel tone="muted" style={styles.notice}>
         <Text style={[typography.metaStrong, { color: colors.text }]}>
-          Phase 0–1 prototype
+          Public collector app · Phase 0–2
         </Text>
         <Text style={[typography.meta, { color: colors.textMuted }]}>
-          {provenanceNote(provenance, hasCardRows)} Prices, news, trading and photo recognition
-          are not included yet.
+          {`${provenanceNote(provenance, hasCardRows)} ${
+            staticRelease()
+              ? 'PriceCharting values come from the snapshot taken when this site was built.'
+              : 'PriceCharting values and eBay sold rows load only when you open a set or check a card.'
+          } News, trading and photo recognition are not included yet.`}
         </Text>
       </Panel>
 
@@ -94,7 +98,7 @@ export default function WelcomeScreen() {
           }
         />
         <Text style={[typography.meta, styles.footnote, { color: colors.textMuted }]}>
-          No sign-in. Your inventory is written to this device only.
+          No sign-in for your collection. Your inventory is written to this device only.
         </Text>
       </View>
     </Screen>

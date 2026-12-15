@@ -20,7 +20,7 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="social"
-        options={{ title: 'Social', tabBarAccessibilityLabel: 'Social preview' }}
+        options={{ title: 'Social', tabBarAccessibilityLabel: 'Social' }}
       />
     </Tabs>
   );

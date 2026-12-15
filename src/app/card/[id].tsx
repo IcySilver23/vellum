@@ -19,6 +19,7 @@ import { FlipSurface, type FlipSide } from '@/components/catalog/FlipSurface';
 import { QuantityStepper } from '@/components/catalog/QuantityStepper';
 import { RarityBadge } from '@/components/catalog/RarityBadge';
 import { RaritySheet } from '@/components/catalog/RaritySheet';
+import { RecentSalesPanel } from '@/components/catalog/RecentSalesPanel';
 import { YourPricePanel } from '@/components/catalog/YourPricePanel';
 import { DetailHeader } from '@/components/layout/Headers';
 import { Screen } from '@/components/layout/Screen';
@@ -39,6 +40,7 @@ import {
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { useRemoveWithUndo } from '@/features/collection/useRemoveWithUndo';
 import { useSetPrices } from '@/features/prices/useSetPrices';
+import { staticRelease } from '@/features/release/siteMode';
 import { finishLabel, languageLabel } from '@/domain/labels';
 import {
   isReferenceSource,
@@ -350,10 +352,20 @@ export default function CardScreen() {
           />
         </View>
         <Text style={[typography.meta, { color: colors.textMuted }]}>
-          A sold result is a completed sale and an open listing is a seller&apos;s ask; neither
-          is a valuation, and neither is copied into the app.
+          {`A sold result is a completed sale and an open listing is a seller's ask; neither is a valuation.${
+            staticRelease()
+              ? ''
+              : " The links open eBay's pages; the panel below reads sold rows through The Card API."
+          }`}
         </Text>
       </Panel>
+
+      {staticRelease() ? null : (
+        <RecentSalesPanel
+          printingId={printing.id}
+          label={`${printing.name}, ${printing.code}`}
+        />
+      )}
 
       <YourPricePanel
         printingId={printing.id}

@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
+import { siteAssetUrl, staticRelease } from '@/features/release/siteMode';
 import { deviceStorage } from '@/repositories/deviceStorage';
 
 import {
@@ -30,6 +31,9 @@ export interface SetPrices {
  * has no page origin to be relative to.
  */
 function pricesUrl(setId: string, refresh: boolean): string {
+  // The static site reads the guide snapshot built with the site. Dev and
+  // native builds still ask the app's own route, which reads PriceCharting live.
+  if (staticRelease()) return siteAssetUrl(`price-guides/${encodeURIComponent(setId)}.json`);
   const query = `set=${encodeURIComponent(setId)}${refresh ? '&refresh=1' : ''}`;
   if (Platform.OS === 'web') return `/api/prices?${query}`;
   const host = Constants.expoConfig?.hostUri;

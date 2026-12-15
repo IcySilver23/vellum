@@ -1,0 +1,757 @@
+{
+  "status": "ok",
+  "entries": [
+    {
+      "code": "MLPME04-SC-007L5",
+      "parallel": false,
+      "cents": 21000
+    },
+    {
+      "code": "MLPME04-◇ZR-002L5",
+      "parallel": true,
+      "cents": 26000
+    },
+    {
+      "code": "MLPME04-◇ZR-001L5",
+      "parallel": true,
+      "cents": 12460
+    },
+    {
+      "code": "MLPME04-SC-005L5",
+      "parallel": false,
+      "cents": 5999
+    },
+    {
+      "code": "MLPME04-ZR-007L5",
+      "parallel": false,
+      "cents": 10000
+    },
+    {
+      "code": "MLPME04-SC-001L5",
+      "parallel": false,
+      "cents": 5499
+    },
+    {
+      "code": "MLPME04-SGR-005L5",
+      "parallel": false,
+      "cents": 800
+    },
+    {
+      "code": "MLPME04-SC-003L5",
+      "parallel": false,
+      "cents": 5000
+    },
+    {
+      "code": "MLPME04-SGR-002L5",
+      "parallel": false,
+      "cents": 716
+    },
+    {
+      "code": "MLPME04-SGR-004L5",
+      "parallel": false,
+      "cents": 481
+    },
+    {
+      "code": "MLPME04-ZR-001L5",
+      "parallel": false,
+      "cents": 1900
+    },
+    {
+      "code": "MLPME04-LSR-001L4",
+      "parallel": false,
+      "cents": 599
+    },
+    {
+      "code": "MLPME04-UR-016L4",
+      "parallel": false,
+      "cents": 1599
+    },
+    {
+      "code": "MLPME04-SC-006L5",
+      "parallel": false,
+      "cents": 4500
+    },
+    {
+      "code": "MLPME04- ZR-004L5",
+      "parallel": false,
+      "cents": 1900
+    },
+    {
+      "code": "MLPME04-ZR-006L5",
+      "parallel": false,
+      "cents": 1499
+    },
+    {
+      "code": "MLPME04-SC-002L5",
+      "parallel": false,
+      "cents": 4599
+    },
+    {
+      "code": "MLPME04-SC-004L5",
+      "parallel": false,
+      "cents": 4050
+    },
+    {
+      "code": "MLPME04-SGR-003L5",
+      "parallel": false,
+      "cents": 549
+    },
+    {
+      "code": "MLPME04-SGR-007L5",
+      "parallel": false,
+      "cents": 699
+    },
+    {
+      "code": "MLPME04-ZR-002L5",
+      "parallel": false,
+      "cents": 1899
+    },
+    {
+      "code": "MLPME04-ZR-003L5",
+      "parallel": false,
+      "cents": 1853
+    },
+    {
+      "code": "MLPME04-ZR-005L5",
+      "parallel": false,
+      "cents": 2025
+    },
+    {
+      "code": "MLPME04-SR-001",
+      "parallel": false,
+      "cents": 400
+    },
+    {
+      "code": "MLPME04-UR-003L4",
+      "parallel": false,
+      "cents": 400
+    },
+    {
+      "code": "MLPME04-LSR-003L4",
+      "parallel": false,
+      "cents": 300
+    },
+    {
+      "code": "MLPME04-R-010",
+      "parallel": false,
+      "cents": 234
+    },
+    {
+      "code": "MLPME04-R-015",
+      "parallel": false,
+      "cents": 304
+    },
+    {
+      "code": "MLPME04-SSR-015L3",
+      "parallel": false,
+      "cents": 350
+    },
+    {
+      "code": "MLPME04-SSR-016L3",
+      "parallel": false,
+      "cents": 325
+    },
+    {
+      "code": "MLPME04-SSR-018L3",
+      "parallel": false,
+      "cents": 355
+    },
+    {
+      "code": "MLPME04-UR-001L4",
+      "parallel": false,
+      "cents": 300
+    },
+    {
+      "code": "MLPME04-UR-007L4",
+      "parallel": false,
+      "cents": 399
+    },
+    {
+      "code": "MLPME04-HR-009",
+      "parallel": false,
+      "cents": 225
+    },
+    {
+      "code": "MLPME04-HR-019",
+      "parallel": false,
+      "cents": 202
+    },
+    {
+      "code": "MLPME04-HR-020",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "MLPME04-HR-023",
+      "parallel": false,
+      "cents": 202
+    },
+    {
+      "code": "MLPME04-HR-024",
+      "parallel": false,
+      "cents": 202
+    },
+    {
+      "code": "MLPME04-HR-026",
+      "parallel": false,
+      "cents": 202
+    },
+    {
+      "code": "MLPME04-HR-028",
+      "parallel": false,
+      "cents": 225
+    },
+    {
+      "code": "MLPME04-HR-029",
+      "parallel": false,
+      "cents": 202
+    },
+    {
+      "code": "MLPME04-LSR-002L4",
+      "parallel": false,
+      "cents": 277
+    },
+    {
+      "code": "MLPME04-LSR-005L4",
+      "parallel": false,
+      "cents": 351
+    },
+    {
+      "code": "MLPME04-LSR-006L4",
+      "parallel": false,
+      "cents": 248
+    },
+    {
+      "code": "MLPME04-LSR-013L4",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "MLPME04-LSR-014L4",
+      "parallel": false,
+      "cents": 298
+    },
+    {
+      "code": "MLPME04-LSR-016L4",
+      "parallel": false,
+      "cents": 130
+    },
+    {
+      "code": "MLPME04-SGR-001L5",
+      "parallel": false,
+      "cents": 299
+    },
+    {
+      "code": "MLPME04-SGR-008L5",
+      "parallel": false,
+      "cents": 225
+    },
+    {
+      "code": "MLPME04-SSR-002L3",
+      "parallel": false,
+      "cents": 225
+    },
+    {
+      "code": "MLPME04-SSR-020L3",
+      "parallel": false,
+      "cents": 275
+    },
+    {
+      "code": "MLPME04-SSR-021L3",
+      "parallel": false,
+      "cents": 249
+    },
+    {
+      "code": "MLPME04-UR-002L4",
+      "parallel": false,
+      "cents": 275
+    },
+    {
+      "code": "MLPME04-UR-004L4",
+      "parallel": false,
+      "cents": 260
+    },
+    {
+      "code": "MLPME04-UR-005L4",
+      "parallel": false,
+      "cents": 280
+    },
+    {
+      "code": "MLPME04-UR-008L4",
+      "parallel": false,
+      "cents": 320
+    },
+    {
+      "code": "MLPME04-UR-009L4",
+      "parallel": false,
+      "cents": 210
+    },
+    {
+      "code": "MLPME04-UR-010L4",
+      "parallel": false,
+      "cents": 224
+    },
+    {
+      "code": "MLPME04-UR-011L4",
+      "parallel": false,
+      "cents": 299
+    },
+    {
+      "code": "MLPME04-UR-014L4",
+      "parallel": false,
+      "cents": 249
+    },
+    {
+      "code": "MLPME04-UR-015L4",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "MLPME04-HR-007",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-HR-018",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-LSR-004L4",
+      "parallel": false,
+      "cents": 212
+    },
+    {
+      "code": "MLPME04-LSR-007L4",
+      "parallel": false,
+      "cents": 229
+    },
+    {
+      "code": "MLPME04-LSR-008L4",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-LSR-009L4",
+      "parallel": false,
+      "cents": 293
+    },
+    {
+      "code": "MLPME04-LSR-010L4",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-LSR-011L4",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-LSR-015L4",
+      "parallel": false,
+      "cents": 100
+    },
+    {
+      "code": "MLPME04-R-001",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "MLPME04-R-002",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "MLPME04-R-004",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "MLPME04-R-005",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "MLPME04-R-006",
+      "parallel": false,
+      "cents": 110
+    },
+    {
+      "code": "MLPME04-R-008",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "MLPME04-R-009",
+      "parallel": false,
+      "cents": 195
+    },
+    {
+      "code": "MLPME04-R-022",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-R-027",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "MLPME04-R-029",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-SGR-006L5",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-SR-002",
+      "parallel": false,
+      "cents": 165
+    },
+    {
+      "code": "MLPME04-SR-004",
+      "parallel": false,
+      "cents": 179
+    },
+    {
+      "code": "MLPME04-SR-005",
+      "parallel": false,
+      "cents": 179
+    },
+    {
+      "code": "MLPME04-SR-009",
+      "parallel": false,
+      "cents": 160
+    },
+    {
+      "code": "MLPME04-SR-011",
+      "parallel": false,
+      "cents": 179
+    },
+    {
+      "code": "MLPME04-SR-015",
+      "parallel": false,
+      "cents": 179
+    },
+    {
+      "code": "MLPME04-SR-018",
+      "parallel": false,
+      "cents": 179
+    },
+    {
+      "code": "MLPME04-SR-020",
+      "parallel": false,
+      "cents": 179
+    },
+    {
+      "code": "MLPME04-SSR-010L3",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "MLPME04-SSR-012L3",
+      "parallel": false,
+      "cents": 105
+    },
+    {
+      "code": "MLPME04-SSR-014L3",
+      "parallel": false,
+      "cents": 155
+    },
+    {
+      "code": "MLPME04-SSR-017L3",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-SSR-023L3",
+      "parallel": false,
+      "cents": 195
+    },
+    {
+      "code": "MLPME04-SSR-024L3",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-SSR-025L3",
+      "parallel": false,
+      "cents": 180
+    },
+    {
+      "code": "MLPME04-SSR-026L3",
+      "parallel": false,
+      "cents": 170
+    },
+    {
+      "code": "MLPME04-UR-006L4",
+      "parallel": false,
+      "cents": 175
+    },
+    {
+      "code": "MLPME04-UR-012L4",
+      "parallel": false,
+      "cents": 140
+    },
+    {
+      "code": "MLPME04-UR-013L4",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "MLPME04-HR-001",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-002",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-003",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-004",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-005",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-006",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-008",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-010",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-011",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-012",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-013",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-HR-014",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-015",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-016",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-017",
+      "parallel": false,
+      "cents": 10
+    },
+    {
+      "code": "MLPME04-HR-021",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-022",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-HR-025",
+      "parallel": false,
+      "cents": 21
+    },
+    {
+      "code": "MLPME04-HR-027",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-HR-030",
+      "parallel": false,
+      "cents": 10
+    },
+    {
+      "code": "MLPME04-LSR-012L4",
+      "parallel": false,
+      "cents": 59
+    },
+    {
+      "code": "MLPME04-R-003",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-R-007",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-011",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-012",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-013",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-R-014",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-R-016",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-R-017",
+      "parallel": false,
+      "cents": 10
+    },
+    {
+      "code": "MLPME04-R-018",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-R-019",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-020",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-021",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-023",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-R-024",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-R-025",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-R-026",
+      "parallel": false,
+      "cents": 10
+    },
+    {
+      "code": "MLPME04-R-028",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-R-030",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-SR-003",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-SR-006",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-SR-007",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-SR-008",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-SR-010",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-SR-012",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-SR-013",
+      "parallel": false,
+      "cents": 1
+    },
+    {
+      "code": "MLPME04-SR-014",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-SR-016",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "MLPME04-SR-017",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "MLPME04-SR-019",
+      "parallel": false,
+      "cents": 1
+    }
+  ],
+  "fetchedAt": "2026-12-15T21:54:17.758Z",
+  "sourceUrl": "https://www.pricecharting.com/console/2026-kayou-my-little-pony-friendship-eternal-moon-edition-series-4"
+}

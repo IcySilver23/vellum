@@ -94,13 +94,16 @@ export default function CharacterScreen() {
   const [sort, setSort] = useState<SortKey>('code');
   const [sheetOpen, setSheetOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const contentWidth = Math.min(width, layout.maxContentWidth) - layout.gutter * 2;
   // The header switches on the column it actually gets, not the window, because
   // the page is capped at `layout.maxContentWidth` on a wide screen.
   const wideHeader = contentWidth >= WIDE_HEADER;
   const [densityOverride, setDensityOverride] = useState<'three' | 'two' | null>(null);
-  const density = densityOverride ?? (contentWidth < 340 ? 'two' : 'three');
+  // A large system text size takes the room three columns need, so the same
+  // breakpoint reads the column in units of the reader's text size. The web
+  // build reports a scale of 1: a browser zoom narrows the column instead.
+  const density = densityOverride ?? (contentWidth / fontScale < 340 ? 'two' : 'three');
 
   const setOptions = useMemo(() => {
     const seenSets = new Set<string>();
@@ -255,6 +258,19 @@ export default function CharacterScreen() {
       />
     );
 
+  // The eyebrow and the metadata sit beside the cover on a phone and under it
+  // on a wide column, so both layouts share the same two elements.
+  const eyebrow = (
+    <Text style={[typography.eyebrow, { color: colors.textMuted }]}>My Little Pony</Text>
+  );
+  const metaRow = (
+    <View style={styles.metaRow}>
+      <MetaItem icon={Layers} text={countLabel(printings.length, 'printing')} />
+      <MetaItem icon={Boxes} text={countLabel(setOptions.length, 'set')} />
+      {languagesText ? <MetaItem icon={Languages} text={languagesText} /> : null}
+    </View>
+  );
+
   return (
     <Screen padBottom>
       <View style={styles.crumbs}>
@@ -270,18 +286,26 @@ export default function CharacterScreen() {
         </Pressable>
       </View>
 
-      <View style={[styles.header, wideHeader && styles.headerWide]}>
-        <View style={[styles.artColumn, { width: wideHeader ? 176 : 84 }]}>
-          <Artwork
-            source={coverPrintingId ? cardArtSource(coverPrintingId) : undefined}
-            label={`${profile.name} artwork`}
-            style={styles.art}
-          />
+      <View
+        style={[styles.header, wideHeader ? styles.headerWide : styles.headerStack]}
+      >
+        <View style={[styles.cover, wideHeader ? null : styles.coverWide]}>
+          <View style={[styles.artColumn, { width: wideHeader ? 176 : 84 }]}>
+            <Artwork
+              source={coverPrintingId ? cardArtSource(coverPrintingId) : undefined}
+              label={`${profile.name} artwork`}
+              style={styles.art}
+            />
+          </View>
+          {wideHeader ? null : (
+            <View style={styles.coverMeta}>
+              {eyebrow}
+              {metaRow}
+            </View>
+          )}
         </View>
         <View style={styles.hero}>
-          <Text style={[typography.eyebrow, { color: colors.textMuted }]}>
-            My Little Pony
-          </Text>
+          {wideHeader ? eyebrow : null}
           <Text
             accessibilityRole="header"
             style={[typography.display, styles.heroTitle, { color: colors.text }]}
@@ -293,11 +317,7 @@ export default function CharacterScreen() {
               Also known as {profile.aliases.join(', ')}
             </Text>
           ) : null}
-          <View style={styles.metaRow}>
-            <MetaItem icon={Layers} text={countLabel(printings.length, 'printing')} />
-            <MetaItem icon={Boxes} text={countLabel(setOptions.length, 'set')} />
-            {languagesText ? <MetaItem icon={Languages} text={languagesText} /> : null}
-          </View>
+          {wideHeader ? metaRow : null}
           <Text style={[typography.body, styles.description, { color: colors.textMuted }]}>
             Cards in this catalog whose printed identity title names this character.
             Grouping follows the name, not the artwork.
@@ -565,6 +585,30 @@ const styles = StyleSheet.create({
   },
   headerWide: {
     gap: spacing.xl,
+  },
+  // A phone column is too narrow for the cover beside a 38 px display title:
+  // the cover takes the eyebrow and the metadata, and the title below it gets
+  // the whole content width, which keeps a word such as "Princess" whole at a
+  // large text size. The children stretch to that width: sized to their content
+  // instead, a one-word title wider than the column ran off the screen.
+  headerStack: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: spacing.sm,
+  },
+  cover: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.md,
+  },
+  coverWide: {
+    width: '100%',
+  },
+  coverMeta: {
+    flex: 1,
+    minWidth: 0,
+    alignSelf: 'center',
+    gap: spacing.xs,
   },
   artColumn: {
     flexShrink: 0,

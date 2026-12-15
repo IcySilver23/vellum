@@ -48,17 +48,19 @@ export function Stat({
   label,
   value,
   tone = 'default',
+  style,
 }: {
   label: string;
   value: string | number;
   tone?: 'default' | 'onPrimary';
+  style?: StyleProp<ViewStyle>;
 }) {
   const { colors } = useTheme();
   const labelColor = tone === 'onPrimary' ? `${colors.onPrimary}B3` : colors.textMuted;
   const valueColor = tone === 'onPrimary' ? colors.onPrimary : colors.text;
 
   return (
-    <View style={styles.stat}>
+    <View style={[styles.stat, style]}>
       <Text style={[typography.meta, { color: labelColor }]}>{label}</Text>
       <Text style={[typography.numberSmall, { color: valueColor }]}>{value}</Text>
     </View>
@@ -88,5 +90,7 @@ const styles = StyleSheet.create({
   stat: {
     gap: 2,
     minWidth: 72,
+    // A long label wraps inside its stat instead of pushing the row wider.
+    flexShrink: 1,
   },
 });

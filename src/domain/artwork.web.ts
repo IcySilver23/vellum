@@ -9,6 +9,7 @@
  */
 import type { ImageSourcePropType } from 'react-native';
 
+import { webPath } from '@/domain/webPath';
 import rawManifest from '../../public/artwork/manifest.json';
 
 // The JSON import narrows to its literal keys; the app looks ids up at runtime.
@@ -25,10 +26,11 @@ const sources = new Map<string, ImageSourcePropType>();
 
 function sourceFor(file: string | undefined): ImageSourcePropType | undefined {
   if (!file) return undefined;
-  const cached = sources.get(file);
+  const uri = webPath(`artwork/${file}`);
+  const cached = sources.get(uri);
   if (cached) return cached;
-  const source: ImageSourcePropType = { uri: `/artwork/${file}` };
-  sources.set(file, source);
+  const source: ImageSourcePropType = { uri };
+  sources.set(uri, source);
   return source;
 }
 

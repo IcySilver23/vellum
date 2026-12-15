@@ -1,0 +1,752 @@
+{
+  "status": "ok",
+  "entries": [
+    {
+      "code": "SC-3",
+      "parallel": false,
+      "cents": 8000
+    },
+    {
+      "code": "SC-2",
+      "parallel": false,
+      "cents": 5638
+    },
+    {
+      "code": "SC-1",
+      "parallel": false,
+      "cents": 3825
+    },
+    {
+      "code": "SC-5",
+      "parallel": false,
+      "cents": 4850
+    },
+    {
+      "code": "SGR-6",
+      "parallel": false,
+      "cents": 1000
+    },
+    {
+      "code": "SC-4",
+      "parallel": false,
+      "cents": 1550
+    },
+    {
+      "code": "SGR-4",
+      "parallel": false,
+      "cents": 1157
+    },
+    {
+      "code": "SGR-7",
+      "parallel": false,
+      "cents": 1000
+    },
+    {
+      "code": "SGR-5",
+      "parallel": false,
+      "cents": 1127
+    },
+    {
+      "code": "SSR-4",
+      "parallel": false,
+      "cents": 163
+    },
+    {
+      "code": "UR-16",
+      "parallel": false,
+      "cents": 1740
+    },
+    {
+      "code": "SGR-2",
+      "parallel": false,
+      "cents": 1500
+    },
+    {
+      "code": "SGR-3",
+      "parallel": false,
+      "cents": 1000
+    },
+    {
+      "code": "LSR-4",
+      "parallel": false,
+      "cents": 500
+    },
+    {
+      "code": "SGR-1",
+      "parallel": false,
+      "cents": 500
+    },
+    {
+      "code": "UR-13",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "LSR-2",
+      "parallel": false,
+      "cents": 500
+    },
+    {
+      "code": "LSR-6",
+      "parallel": false,
+      "cents": 350
+    },
+    {
+      "code": "LSR-1",
+      "parallel": false,
+      "cents": 429
+    },
+    {
+      "code": "HR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "UR-4",
+      "parallel": false,
+      "cents": 286
+    },
+    {
+      "code": "LSR-3",
+      "parallel": false,
+      "cents": 350
+    },
+    {
+      "code": "R-2",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "LSR-10",
+      "parallel": false,
+      "cents": 500
+    },
+    {
+      "code": "LSR-11",
+      "parallel": false,
+      "cents": 275
+    },
+    {
+      "code": "LSR-12",
+      "parallel": false,
+      "cents": 500
+    },
+    {
+      "code": "LSR-5",
+      "parallel": false,
+      "cents": 500
+    },
+    {
+      "code": "LSR-7",
+      "parallel": false,
+      "cents": 313
+    },
+    {
+      "code": "LSR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SGR-8",
+      "parallel": false,
+      "cents": 847
+    },
+    {
+      "code": "UR-7",
+      "parallel": false,
+      "cents": 373
+    },
+    {
+      "code": "HR-13",
+      "parallel": false,
+      "cents": 499
+    },
+    {
+      "code": "HR-20",
+      "parallel": false,
+      "cents": 300
+    },
+    {
+      "code": "LSR-14",
+      "parallel": false,
+      "cents": 365
+    },
+    {
+      "code": "SSR-1",
+      "parallel": false,
+      "cents": 300
+    },
+    {
+      "code": "SSR-54",
+      "parallel": false,
+      "cents": 349
+    },
+    {
+      "code": "SSR-9",
+      "parallel": false,
+      "cents": 300
+    },
+    {
+      "code": "HR-15",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "HR-16",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "HR-17",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "HR-2",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "HR-26",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "HR-28",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "HR-3",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "LSR-13",
+      "parallel": false,
+      "cents": 375
+    },
+    {
+      "code": "LSR-15",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SR-3",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-11",
+      "parallel": false,
+      "cents": 229
+    },
+    {
+      "code": "SSR-16",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "SSR-18",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-19",
+      "parallel": false,
+      "cents": 276
+    },
+    {
+      "code": "SSR-2",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-20",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-21",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-22",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-30",
+      "parallel": false,
+      "cents": 225
+    },
+    {
+      "code": "SSR-32",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-34",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "SSR-36",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-39",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-40",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-42",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "SSR-46",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-50",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "SSR-51",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "UR-1",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "UR-14",
+      "parallel": false,
+      "cents": 313
+    },
+    {
+      "code": "UR-3",
+      "parallel": false,
+      "cents": 150
+    },
+    {
+      "code": "UR-5",
+      "parallel": false,
+      "cents": 250
+    },
+    {
+      "code": "UR-6",
+      "parallel": false,
+      "cents": 200
+    },
+    {
+      "code": "HR-25",
+      "parallel": false,
+      "cents": 149
+    },
+    {
+      "code": "HR-33",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "39;s Time to Enjoy #HR-36",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "34;Empress&#34; Arrives #HR-6",
+      "parallel": false,
+      "cents": 125
+    },
+    {
+      "code": "R-11",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "R-17",
+      "parallel": false,
+      "cents": 100
+    },
+    {
+      "code": "R-24",
+      "parallel": false,
+      "cents": 187
+    },
+    {
+      "code": "R-26",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "R-30",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "R-8",
+      "parallel": false,
+      "cents": 174
+    },
+    {
+      "code": "SR-15",
+      "parallel": false,
+      "cents": 150
+    },
+    {
+      "code": "SR-16",
+      "parallel": false,
+      "cents": 199
+    },
+    {
+      "code": "UR-15",
+      "parallel": false,
+      "cents": 189
+    },
+    {
+      "code": "UR-8",
+      "parallel": false,
+      "cents": 198
+    },
+    {
+      "code": "HR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "39;s Chase #HR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-19",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-21",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "39;s On! #HR-22",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-23",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-24",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-27",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "HR-29",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-30",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-31",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-32",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-34",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-35",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "HR-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "LSR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-15",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "R-16",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-19",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-20",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-21",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-22",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-23",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-25",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-27",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-28",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-29",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-3",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "R-9",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SC-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SC-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-1",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-10",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-11",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-12",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-13",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-14",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-17",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "SR-18",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-19",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-2",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "SR-20",
+      "parallel": false,
+      "cents": 99
+    },
+    {
+      "code": "SR-4",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-5",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-6",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-7",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-8",
+      "parallel": false,
+      "cents": null
+    },
+    {
+      "code": "SR-9",
+      "parallel": false,
+      "cents": 89
+    }
+  ],
+  "fetchedAt": "2026-12-15T21:54:17.758Z",
+  "sourceUrl": "https://www.pricecharting.com/console/2025-kayou-my-little-pony-friendship-eternal-moon-edition"
+}

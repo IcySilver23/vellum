@@ -10,7 +10,6 @@ import {
 
 import {
   CHARACTER_GRID_ITEM_FRACTION,
-  characterRowPitch,
   CharacterTile,
 } from '@/components/catalog/CharacterTile';
 import { useScreenContentStyle } from '@/components/layout/Screen';
@@ -40,7 +39,6 @@ export function CharacterIndex({ padBottom = false, top, onBrowseSets }: Charact
   const listRef = useRef<FlatList<CharacterPageSummary>>(null);
   const contentWidth =
     Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
-  const pitch = characterRowPitch(contentWidth);
   const browseSets = onBrowseSets ?? (() => router.replace('/explore'));
 
   return (
@@ -52,11 +50,6 @@ export function CharacterIndex({ padBottom = false, top, onBrowseSets }: Charact
       keyExtractor={(page) => page.id}
       numColumns={GRID_COLUMNS}
       columnWrapperStyle={styles.gridRow}
-      getItemLayout={(_data, index) => ({
-        length: pitch,
-        offset: pitch * index,
-        index,
-      })}
       ListHeaderComponent={
         top ? <View style={styles.header}>{top(pages.length)}</View> : undefined
       }

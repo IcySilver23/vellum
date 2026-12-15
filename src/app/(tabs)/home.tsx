@@ -34,6 +34,7 @@ import { setTitle } from '@/domain/labels';
 import { sealedArtSource } from '@/domain/sealedArtwork';
 import { dailySpotlight } from '@/domain/spotlight';
 import { useCollection } from '@/features/collection/CollectionProvider';
+import { staticRelease } from '@/features/release/siteMode';
 import { useLocalDay } from '@/hooks/useLocalDay';
 import {
   allFranchises,
@@ -177,11 +178,13 @@ export default function HomeScreen() {
         <Text style={[typography.body, { color: colors.textMuted }]}>
           Check off every Kayou card you pull and see what&apos;s left to find in each set.
         </Text>
-        <View style={styles.heroStats}>
-          <Stat label="Collected" value={summary.totalCards} />
-          <Stat label="Unique" value={summary.uniquePrintings} />
-          <Stat label="To find" value={missing} />
-        </View>
+        <Panel tone="muted" style={styles.heroStats}>
+          <Stat style={styles.heroStat} label="Collected" value={summary.totalCards} />
+          <View style={[styles.heroStatDivider, { backgroundColor: colors.border }]} />
+          <Stat style={styles.heroStat} label="Unique" value={summary.uniquePrintings} />
+          <View style={[styles.heroStatDivider, { backgroundColor: colors.border }]} />
+          <Stat style={styles.heroStat} label="To find" value={missing} />
+        </Panel>
       </View>
 
       {summary.duplicateCopies > 0 ? (
@@ -309,8 +312,9 @@ export default function HomeScreen() {
       </View>
 
       <Text style={[typography.meta, styles.footerNote, { color: colors.textMuted }]}>
-        Prices, news and trading are not part of this build. Release dates follow the dataset
-        source and stay labelled with their precision.
+        {staticRelease()
+          ? 'Release dates follow the dataset source and keep their precision.'
+          : 'Open a card page to check recent eBay sold prices through The Card API. Release dates follow the dataset source and keep their precision.'}
       </Text>
     </Screen>
   );
@@ -330,10 +334,16 @@ const styles = StyleSheet.create({
   },
   topActions: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
+    justifyContent: 'flex-end',
     gap: spacing.xs,
-    // Right-aligned on either row: beside the wordmark, or alone under it.
+    // Right-aligned on either row: beside the wordmark, or alone under it. The
+    // width cap lets the badge wrap its words at a large system text size
+    // instead of running past the content edge.
     marginLeft: 'auto',
+    maxWidth: '100%',
+    minWidth: 0,
   },
   hero: {
     gap: spacing.xxs,
@@ -358,8 +368,18 @@ const styles = StyleSheet.create({
   },
   heroStats: {
     flexDirection: 'row',
-    gap: spacing.lg,
+    alignItems: 'stretch',
     marginTop: spacing.md,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+  },
+  heroStat: {
+    flex: 1,
+    minWidth: 0,
+  },
+  heroStatDivider: {
+    width: StyleSheet.hairlineWidth,
+    marginHorizontal: spacing.sm,
   },
   duplicateRow: {
     flexDirection: 'row',

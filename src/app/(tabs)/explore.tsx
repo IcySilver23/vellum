@@ -15,7 +15,7 @@ import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { RiseIn } from '@/components/ui/RiseIn';
 import { SearchField } from '@/components/ui/SearchField';
-import { Tag } from '@/components/ui/Tag';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { calcSetProgress } from '@/domain/collection';
 import { countLabel } from '@/domain/format';
 import { provenanceNote, provenanceShortLabel } from '@/domain/provenance';
@@ -31,7 +31,7 @@ import {
   findEdition,
 } from '@/repositories/catalogRepository';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, spacing, typography } from '@/theme/tokens';
+import { layout, radius, spacing, typography } from '@/theme/tokens';
 
 type ExploreTab = 'sets' | 'characters' | 'cards';
 type LanguageFilter = Language | 'all';
@@ -50,22 +50,14 @@ function ExploreSections({
   onChange(value: ExploreTab): void;
 }) {
   return (
-    <View
-      role="group"
-      accessibilityLabel="Explore sections"
-      testID="explore-sections"
-      style={styles.sections}
-    >
-      {exploreSections.map((option) => (
-        <Chip
-          key={option.value}
-          label={option.label}
-          selected={option.value === value}
-          accessibilityRole="togglebutton"
-          testID={`explore-section-${option.value}`}
-          onPress={() => onChange(option.value)}
-        />
-      ))}
+    <View testID="explore-sections" style={styles.sections}>
+      <SegmentedControl
+        options={exploreSections}
+        value={value}
+        onChange={onChange}
+        label="Explore sections"
+        testID="explore-section"
+      />
     </View>
   );
 }
@@ -77,8 +69,15 @@ export default function ExploreScreen() {
   const [tab, setTab] = useState<ExploreTab>('sets');
   const [line, setLine] = useState<CatalogLine>('collectible');
   const [language, setLanguage] = useState<LanguageFilter>(preferences.language);
-  const [density, setDensity] = useState<'three' | 'two'>('three');
-  const { width: windowWidth } = useWindowDimensions();
+  const [densityOverride, setDensityOverride] = useState<'three' | 'two' | null>(null);
+  const { width: windowWidth, fontScale } = useWindowDimensions();
+  // Three across needs roughly 340 pt of content width for a readable code and
+  // a 36 pt stepper, the same rule the set page uses; below that the cards go
+  // two across rather than cutting the code to "MLPME01-R-…". A large system
+  // text size takes that room, so the column is read in units of the reader's
+  // text size; the web build reports a scale of 1.
+  const contentWidth = Math.min(windowWidth, layout.maxContentWidth) - layout.gutter * 2;
+  const density = densityOverride ?? (contentWidth / fontScale < 340 ? 'two' : 'three');
   // A row height holds only for the density and width it was measured at.
   const gridKey = `${density}-${Math.round(windowWidth)}`;
   const [rowHeight, setRowHeight] = useState<{ key: string; value: number } | null>(null);
@@ -175,54 +174,57 @@ export default function ExploreScreen() {
       <PageHeader
         title="Explore"
         subtitle={`${provenanceShortLabel(provenance)} catalog · ${countLabel(headerSets.length, 'set')} · ${countLabel(headerPrintings.length, 'printing')}`}
-        right={
-          <View style={styles.headerActions}>
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel="Release calendar"
-              accessibilityHint="Lists every set by the release month its source publishes"
-              onPress={() => router.push('/releases')}
-              style={({ pressed }) => [
-                styles.headerAction,
-                {
-                  borderColor: colors.border,
-                  backgroundColor: colors.surface,
-                  opacity: pressed ? 0.8 : 1,
-                },
-              ]}
-            >
-              <CalendarDays size={15} color={colors.text} strokeWidth={2} />
-              <Text style={[typography.meta, styles.headerActionLabel, { color: colors.text }]}>
-                Releases
-              </Text>
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="link"
-              accessibilityLabel="Rarity guide"
-              accessibilityHint="Lists every tier code by the edition it is read in"
-              onPress={() => router.push('/rarities')}
-              style={({ pressed }) => [
-                styles.headerAction,
-                {
-                  borderColor: colors.border,
-                  backgroundColor: colors.surface,
-                  opacity: pressed ? 0.8 : 1,
-                },
-              ]}
-            >
-              <Layers size={15} color={colors.text} strokeWidth={2} />
-              <Text style={[typography.meta, styles.headerActionLabel, { color: colors.text }]}>
-                Rarities
-              </Text>
-            </Pressable>
-
-            {/* The palette's floating pill needs window margin it does not have
-                here, so on a narrow window this chip is its entry point. */}
-            {jumpEntry.narrow ? <JumpChip testID="jump-palette-header" /> : null}
-          </View>
-        }
       />
+
+      {/* Catalog references sit in their own left-aligned row under the title,
+          so they no longer wrap right-aligned between the title and subtitle. */}
+      <View style={styles.headerActions}>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel="Release calendar"
+          accessibilityHint="Lists every set by the release month its source publishes"
+          hitSlop={4}
+          onPress={() => router.push('/releases')}
+          style={({ pressed }) => [
+            styles.headerAction,
+            {
+              borderColor: colors.border,
+              backgroundColor: colors.surface,
+              opacity: pressed ? 0.8 : 1,
+            },
+          ]}
+        >
+          <CalendarDays size={15} color={colors.text} strokeWidth={2} />
+          <Text style={[typography.meta, styles.headerActionLabel, { color: colors.text }]}>
+            Releases
+          </Text>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel="Rarity guide"
+          accessibilityHint="Lists every tier code by the edition it is read in"
+          hitSlop={4}
+          onPress={() => router.push('/rarities')}
+          style={({ pressed }) => [
+            styles.headerAction,
+            {
+              borderColor: colors.border,
+              backgroundColor: colors.surface,
+              opacity: pressed ? 0.8 : 1,
+            },
+          ]}
+        >
+          <Layers size={15} color={colors.text} strokeWidth={2} />
+          <Text style={[typography.meta, styles.headerActionLabel, { color: colors.text }]}>
+            Rarities
+          </Text>
+        </Pressable>
+
+        {/* The palette's floating pill needs window margin it does not have
+            here, so on a narrow window this chip is its entry point. */}
+        {jumpEntry.narrow ? <JumpChip testID="jump-palette-header" /> : null}
+      </View>
 
       {tab === 'characters' ? null : (
         <SearchField
@@ -233,13 +235,6 @@ export default function ExploreScreen() {
           testID="catalog-search"
         />
       )}
-
-      <View style={styles.franchiseRow}>
-        <Tag label="My Little Pony" />
-        <Text style={[typography.meta, styles.franchiseNote, { color: colors.textMuted }]}>
-          Only franchise in the active dataset
-        </Text>
-      </View>
 
       <ExploreSections value={tab} onChange={setTab} />
 
@@ -287,8 +282,7 @@ export default function ExploreScreen() {
     <View style={styles.footer}>
       <CatalogBadge />
       <Text style={[typography.meta, styles.footerText, { color: colors.textMuted }]}>
-        Products are not in this build; open a character from a card page.{' '}
-        {provenanceNote(provenance, printings.length > 0)}
+        Characters open from any card page. {provenanceNote(provenance, printings.length > 0)}
       </Text>
     </View>
   );
@@ -371,7 +365,7 @@ export default function ExploreScreen() {
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={`Grid density: ${density === 'three' ? 'three' : 'two'} columns`}
-                  onPress={() => setDensity(density === 'three' ? 'two' : 'three')}
+                  onPress={() => setDensityOverride(density === 'three' ? 'two' : 'three')}
                   hitSlop={4}
                   style={[
                     styles.density,
@@ -443,35 +437,15 @@ const styles = StyleSheet.create({
   fill: {
     flex: 1,
   },
-  franchiseRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    // The note sits beside the tag when it fits and takes its own line when it
-    // does not: at 320 px with large text, squeezing it into the remaining
-    // column ran it past the content edge.
-    flexWrap: 'wrap',
-    gap: spacing.xs,
-    marginTop: spacing.md,
-    marginBottom: spacing.lg,
-  },
-  franchiseNote: {
-    flexShrink: 1,
-  },
   headerActions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'flex-end',
-    // Right-aligned where it shares the title's line, and on its own line at
-    // 320 px, where the pair wraps underneath instead of squeezing the title.
-    marginLeft: 'auto',
-    // Capped at the row it sits in, so large system text wraps the second link
-    // onto its own line instead of pushing it past the content edge.
-    maxWidth: '100%',
-    minWidth: 0,
+    alignItems: 'center',
     gap: spacing.xs,
+    marginBottom: spacing.md,
   },
   headerAction: {
-    minHeight: 38,
+    minHeight: 40,
     maxWidth: '100%',
     borderWidth: 1,
     borderRadius: radius.chip,
@@ -484,9 +458,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   sections: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
+    marginTop: spacing.md,
   },
   lines: {
     marginTop: spacing.xs,
@@ -495,7 +467,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   sectionAction: {
-    minHeight: 38,
+    minHeight: 44,
     borderWidth: 1,
     borderRadius: radius.chip,
     paddingHorizontal: spacing.sm,
@@ -504,6 +476,7 @@ const styles = StyleSheet.create({
   },
   editions: {
     gap: spacing.xl,
+    marginTop: spacing.xl,
   },
   filterRow: {
     flexDirection: 'row',
@@ -513,7 +486,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   density: {
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: spacing.sm,
     borderRadius: radius.chip,
     borderWidth: 1,

@@ -1,15 +1,44 @@
-import { Stack } from 'expo-router';
+import { ConvexAuthProvider, type TokenStorage } from '@convex-dev/auth/react';
+import { ConvexReactClient } from 'convex/react';
+import * as SecureStore from 'expo-secure-store';
+import { Redirect, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { JumpPalette } from '@/components/search/JumpPalette';
 import { ToastProvider } from '@/features/feedback/ToastProvider';
 import { CollectionProvider } from '@/features/collection/CollectionProvider';
+import { isSocialPath, socialEnabled } from '@/features/release/siteMode';
+import { api } from '@/features/social/convexApi';
+import { SocialProfileSync } from '@/features/social/SocialProfileSync';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
+const socialIsOn = socialEnabled();
+const convexUrl = process.env.EXPO_PUBLIC_CONVEX_URL ?? 'http://127.0.0.1:3211';
+const convex = socialIsOn
+  ? new ConvexReactClient(convexUrl, { unsavedChangesWarning: false })
+  : null;
+
+// Tokens live in the device keychain on iOS and Android; the web keeps them in
+// localStorage, which is the provider's default.
+const nativeTokenStorage: TokenStorage | undefined =
+  Platform.OS === 'ios' || Platform.OS === 'android'
+    ? {
+        getItem: (key) => SecureStore.getItemAsync(key),
+        setItem: (key, value) => SecureStore.setItemAsync(key, value),
+        removeItem: (key) => SecureStore.deleteItemAsync(key),
+      }
+    : undefined;
+
+const authApi = {
+  refreshSession: api.auth.refreshSession,
+  signOut: api.auth.signOut,
+  isAuthenticated: api.auth.isAuthenticated,
+};
+
 export default function RootLayout() {
-  return (
+  const app = (
     <SafeAreaProvider>
       <CollectionProvider>
         <ThemeProvider>
@@ -17,15 +46,28 @@ export default function RootLayout() {
             <AppStack />
             {/* Web only: ⌘K jump palette, mounted once so it works on every screen. */}
             <JumpPalette />
+            {socialIsOn ? <SocialProfileSync /> : null}
           </ToastProvider>
         </ThemeProvider>
       </CollectionProvider>
     </SafeAreaProvider>
   );
+
+  if (!socialIsOn || !convex) return app;
+  return (
+    <ConvexAuthProvider client={convex} api={authApi} storage={nativeTokenStorage}>
+      {app}
+    </ConvexAuthProvider>
+  );
 }
 
 function AppStack() {
   const { colors, isDark } = useTheme();
+  const pathname = usePathname();
+
+  // The public site build has no Social backend. Send a direct Social link
+  // back to the app home instead of mounting a screen with no Convex provider.
+  if (!socialIsOn && isSocialPath(pathname)) return <Redirect href="/" />;
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>

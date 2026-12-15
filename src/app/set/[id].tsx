@@ -195,14 +195,17 @@ export default function SetScreen() {
 
   const [ownership, setOwnership] = useState<OwnershipFilter>('all');
   const [sort, setSort] = useState<SortKey>('code');
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const [gridWidth, setGridWidth] = useState<number | null>(null);
   // Three across needs roughly 340pt of content width for readable names and a 36pt stepper.
   // The grid measures itself, rather than reading the window, so the breakpoint follows
   // resizes and rotation even where no window resize event is delivered.
   const columnWidth = gridWidth ?? Math.min(width, layout.maxContentWidth) - layout.gutter * 2;
   const [densityOverride, setDensityOverride] = useState<'three' | 'two' | null>(null);
-  const density = densityOverride ?? (columnWidth < 340 ? 'two' : 'three');
+  // A large system text size takes the room three columns need, so the same
+  // breakpoint reads the column in units of the reader's text size. The web
+  // build reports a scale of 1: a browser zoom narrows the column instead.
+  const density = densityOverride ?? (columnWidth / fontScale < 340 ? 'two' : 'three');
   const toggleDensity = () => setDensityOverride(density === 'three' ? 'two' : 'three');
   // The header switches on the column it actually gets, not the window, because
   // the page is capped at `layout.maxContentWidth` on a wide screen.
@@ -409,6 +412,27 @@ export default function SetScreen() {
     />
   );
 
+  // The eyebrow, wave label and metadata sit beside the cover on a phone and
+  // under it on a wide column, so both layouts share the same elements.
+  const eyebrow = (
+    <Text style={[typography.eyebrow, { color: colors.textMuted }]}>
+      {edition ? `My Little Pony · ${edition.subtitle}` : 'My Little Pony'}
+    </Text>
+  );
+  const waveLabel = (
+    <Text style={[styles.heroSubtitle, { color: colors.textMuted }]}>{set.waveLabel}</Text>
+  );
+  const metaRow = (
+    <View style={styles.metaRow}>
+      {release ? <MetaItem icon={CalendarDays} text={release} /> : null}
+      <MetaItem
+        icon={Layers}
+        text={set.cardCount ? `${set.cardCount} cards` : `${printings.length} printings`}
+      />
+      <MetaItem icon={Languages} text={`${languageLabel(set.language)} · ${set.region}`} />
+    </View>
+  );
+
   return (
     <Screen>
       <View style={styles.crumbs}>
@@ -426,33 +450,33 @@ export default function SetScreen() {
         </Pressable>
       </View>
 
-      <View style={[styles.header, wideHeader && styles.headerWide]}>
-        <View style={[styles.artColumn, { width: wideHeader ? 176 : 84 }]}>
-          <Artwork
-            source={setArtSource(set.id)}
-            label={`${set.name} set artwork`}
-            style={styles.art}
-          />
+      <View style={[styles.header, wideHeader ? styles.headerWide : styles.headerStack]}>
+        <View style={styles.cover}>
+          <View style={[styles.artColumn, { width: wideHeader ? 176 : 84 }]}>
+            <Artwork
+              source={setArtSource(set.id)}
+              label={`${set.name} set artwork`}
+              style={styles.art}
+            />
+          </View>
+          {wideHeader ? null : (
+            <View style={styles.coverMeta}>
+              {eyebrow}
+              {waveLabel}
+              {metaRow}
+            </View>
+          )}
         </View>
         <View style={styles.hero}>
-          <Text style={[typography.eyebrow, { color: colors.textMuted }]}>
-            {edition ? `My Little Pony · ${edition.subtitle}` : 'My Little Pony'}
-          </Text>
+          {wideHeader ? eyebrow : null}
           <Text
             accessibilityRole="header"
             style={[typography.display, styles.heroTitle, { color: colors.text }]}
           >
             {set.name}
           </Text>
-          <Text style={[styles.heroSubtitle, { color: colors.textMuted }]}>{set.waveLabel}</Text>
-          <View style={styles.metaRow}>
-            {release ? <MetaItem icon={CalendarDays} text={release} /> : null}
-            <MetaItem
-              icon={Layers}
-              text={set.cardCount ? `${set.cardCount} cards` : `${printings.length} printings`}
-            />
-            <MetaItem icon={Languages} text={`${languageLabel(set.language)} · ${set.region}`} />
-          </View>
+          {wideHeader ? waveLabel : null}
+          {wideHeader ? metaRow : null}
           {set.description ? (
             <Text style={[typography.body, styles.description, { color: colors.textMuted }]}>
               {set.description}
@@ -628,7 +652,6 @@ export default function SetScreen() {
               ]}
             >
               <Text
-                numberOfLines={1}
                 style={[
                   typography.metaStrong,
                   styles.countLabel,
@@ -909,6 +932,25 @@ const styles = StyleSheet.create({
   headerWide: {
     gap: spacing.xl,
   },
+  // A phone column is too narrow for the cover beside a 38 px display title:
+  // the cover takes the eyebrow, wave label and metadata, and the title below it
+  // gets the whole content width, so a word such as "Wonderland" stays whole.
+  headerStack: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: spacing.sm,
+  },
+  cover: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.md,
+  },
+  coverMeta: {
+    flex: 1,
+    minWidth: 0,
+    alignSelf: 'center',
+    gap: spacing.xs,
+  },
   artColumn: {
     flexShrink: 0,
   },
@@ -1044,6 +1086,10 @@ const styles = StyleSheet.create({
   counts: {
     flexDirection: 'row',
     alignItems: 'stretch',
+    // Five labels share one row at the design size. At a large text size
+    // "Duplicates" needs more than its fifth, so the tabs take their own width
+    // and wrap instead of cutting the label to "Dup…".
+    flexWrap: 'wrap',
     gap: 2,
     borderWidth: 1,
     borderRadius: radius.chip,
@@ -1052,13 +1098,15 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   count: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 0,
+    flexBasis: 'auto',
     minWidth: 0,
     minHeight: 44,
     borderRadius: radius.chip,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 2,
+    paddingHorizontal: spacing.xs,
     gap: 1,
   },
   countLabel: {

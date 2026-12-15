@@ -7,6 +7,7 @@ import {
   type SetCompletionEstimate,
 } from '@/domain/pricecharting';
 import type { SetPricesStatus } from '@/features/prices/useSetPrices';
+import { staticRelease } from '@/features/release/siteMode';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing, typography } from '@/theme/tokens';
 
@@ -35,22 +36,24 @@ export function PriceEstimate({
     <Panel style={styles.panel}>
       <View style={styles.head}>
         <Text style={[typography.bodyStrong, { color: colors.text }]}>Finish this set</Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Check PriceCharting prices again"
-          accessibilityState={{ disabled: checking }}
-          disabled={checking}
-          hitSlop={4}
-          onPress={onRefresh}
-          style={({ pressed }) => [
-            styles.check,
-            { borderColor: colors.border, opacity: checking ? 0.55 : pressed ? 0.7 : 1 },
-          ]}
-        >
-          <Text style={[typography.meta, { color: colors.text }]}>
-            {checking ? 'Checking…' : 'Check again'}
-          </Text>
-        </Pressable>
+        {staticRelease() ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Check PriceCharting prices again"
+            accessibilityState={{ disabled: checking }}
+            disabled={checking}
+            hitSlop={4}
+            onPress={onRefresh}
+            style={({ pressed }) => [
+              styles.check,
+              { borderColor: colors.border, opacity: checking ? 0.55 : pressed ? 0.7 : 1 },
+            ]}
+          >
+            <Text style={[typography.meta, { color: colors.text }]}>
+              {checking ? 'Checking…' : 'Check again'}
+            </Text>
+          </Pressable>
+        )}
       </View>
 
       {estimate ? (

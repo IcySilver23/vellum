@@ -13,6 +13,7 @@ import { ownedEntries } from '@/domain/collection';
 import { releaseLabel } from '@/domain/labels';
 import { useToast } from '@/features/feedback/ToastProvider';
 import { useCollection } from '@/features/collection/CollectionProvider';
+import { socialEnabled, staticRelease } from '@/features/release/siteMode';
 import {
   buildCollectionCsv,
   collectionExportFileName,
@@ -307,18 +308,22 @@ export default function SettingsScreen() {
           <View style={styles.aboutHeader}>
             <Info size={15} color={colors.textMuted} strokeWidth={2} />
             <Text style={[typography.metaStrong, { color: colors.text }]}>
-              Vellum · Phase 0–1
+              Vellum · Phase 0–2
             </Text>
           </View>
           <Text style={[typography.meta, { color: colors.textMuted }]}>
             An independent collector prototype. Sets, dates and counts come from the active
-            dataset ({meta?.datasetId ?? 'none'}), validated when the app loads. No pricing
-            or release schedule beyond the listed release months is included.
+            dataset ({meta?.datasetId ?? 'none'}), validated when the app loads. Release dates
+            follow the months its source lists.
           </Text>
           <Text style={[typography.meta, { color: colors.textMuted }]}>
-            No accounts, no sync, no network requests and no marketplace. Card fronts and
-            printed backs are bundled at thumbnail size from the MLP Merch Kayou database, and
-            the promo fronts from the Shimmer promo checklist, for personal use.
+            {`Your collection has no account and no sync, and there is no marketplace checkout.${
+              socialEnabled() ? ' Social posts and messages use a separate optional account.' : ''
+            } ${
+              staticRelease()
+                ? 'PriceCharting values come from the snapshot taken when this site was built. Sold-price lookups are not available on this static site.'
+                : 'PriceCharting values load when you open a set, and eBay sold rows from The Card API load only when you tap to check a card.'
+            } Card fronts and printed backs are bundled at thumbnail size from the MLP Merch Kayou database, and the promo fronts from the Shimmer promo checklist, for personal use.`}
           </Text>
         </Panel>
       </View>
