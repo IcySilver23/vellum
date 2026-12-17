@@ -13,7 +13,6 @@ export default function TabsLayout() {
         name="explore"
         options={{ title: 'Explore', tabBarAccessibilityLabel: 'Explore' }}
       />
-      <Tabs.Screen name="scan" options={{ title: 'Scan', tabBarAccessibilityLabel: 'Scan' }} />
       <Tabs.Screen
         name="collection"
         options={{ title: 'Collection', tabBarAccessibilityLabel: 'Collection' }}

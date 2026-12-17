@@ -71,12 +71,19 @@ describe('Explore card lines', () => {
 
     expect(screen.getByText('Moon Edition · Series 1')).toBeTruthy();
     expect(screen.queryByText('Booster Pack · Fantasy Wonderland')).toBeNull();
-    expect(screen.getByText(/54 sets/)).toBeTruthy();
+    expect(screen.getByText(/12 sets/)).toBeTruthy();
     expect(screen.getByText('Moon Edition')).toBeTruthy();
-    expect(screen.getByText('Moon Edition CN')).toBeTruthy();
+    expect(screen.queryByText('Moon Edition CN')).toBeNull();
     expect(screen.getByText('Fun Moments Edition')).toBeTruthy();
     expect(screen.getByText('4 sets · 827 cards')).toBeTruthy();
 
+    await fireEvent.press(screen.getByTestId('explore-language-zh'));
+
+    expect(screen.getByText(/42 sets/)).toBeTruthy();
+    expect(screen.getByText('Moon Edition CN')).toBeTruthy();
+    expect(screen.queryByText('Moon Edition')).toBeNull();
+
+    await fireEvent.press(screen.getByTestId('explore-language-en'));
     await fireEvent.press(screen.getByTestId('explore-line-tcg'));
 
     expect(screen.getByText('Booster Pack · Fantasy Wonderland')).toBeTruthy();
@@ -85,9 +92,18 @@ describe('Explore card lines', () => {
     expect(screen.getByText('Booster Pack')).toBeTruthy();
     expect(screen.getByText('Friendships Begin')).toBeTruthy();
 
+    await fireEvent.press(screen.getByTestId('explore-language-zh'));
+    expect(screen.getByText(/0 sets/)).toBeTruthy();
+    expect(screen.getByText('No sets in this language')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('explore-language-all'));
+    expect(screen.getByText('Booster Pack')).toBeTruthy();
+
     await fireEvent.press(screen.getByTestId('explore-line-collectible'));
 
     expect(screen.getByText('Moon Edition · Series 1')).toBeTruthy();
+    expect(screen.getByText('Moon Edition CN')).toBeTruthy();
+    expect(screen.getByText(/54 sets/)).toBeTruthy();
     expect(screen.queryByText('Booster Pack · Fantasy Wonderland')).toBeNull();
   });
 

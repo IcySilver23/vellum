@@ -17,9 +17,9 @@ This is a **prototype**, not a verified card catalog.
 ## What is built (Phase 0–2)
 
 - **Onboarding**: `/welcome` → `/preferences` (print language, theme).
-- **Five tabs**: Home, Explore, Scan, Collection, Social. The bottom bar pairs an icon over an
+- **Four tabs**: Home, Explore, Collection, Social. The bottom bar pairs an icon over an
   11 px label and wraps the active icon in a pill; the bar sits in the layout, so content is
-  never hidden behind it. The public site build hides Social and shows four tabs (see
+  never hidden behind it. The public site build hides Social and shows three tabs (see
   “Release on GitHub Pages”).
 - **Home**: the gallery front page, laid out like Shimmer's home. The wordmark, the catalog badge
   and the settings button sit in a top bar that moves the badge and settings onto their own
@@ -44,7 +44,9 @@ This is a **prototype**, not a verified card catalog.
   opening on **Collectible Cards** with **Trading Card Game** a tap away — the set list home used
   to carry, grouped under each edition's own heading (the line in the eyebrow, the edition in the
   serif title and its set and card counts on the right), under the series name and that line's
-  collected total, with each set's own progress and the catalog badge at the foot. Today the catalog holds one series, My Little Pony, so home's
+  collected total, with each set's own progress and the catalog badge at the foot. An
+  All / English / 中文 filter, starting from the saved print language, keeps Chinese and English
+  sets apart. Today the catalog holds one series, My Little Pony, so home's
   series row is the way to its 66 sets; the route reads whichever series it is given, so a
   second franchise needs no new screen. `src/app/series/[id].tsx` holds the page, and
   `src/domain/collection.ts` adds a series' progress from its sets, so the row and the page
@@ -56,7 +58,9 @@ This is a **prototype**, not a verified card catalog.
   dataset's `line` field, never a match on its display subtitle, so the Friendship Eternal sets
   stay under Collectible Cards and the booster, Friendships Begin and Order and Event Promos
   sets under Trading Card Game,
-  and the header counts the selected line. Both pages group the sets under their edition, the
+  and the header counts the selected line and language. The Sets view filters sets by language
+  (All / English / 中文), starting from the saved print language, so Chinese and English editions
+  are not mixed in one list. Both pages group the sets under their edition, the
   way Shimmer's checklist reads ("Fun Moments Edition" and then every Fun Moments set): the
   line is the eyebrow over the edition name, with the edition's set and card counts on the
   right, and its sets run in reverse series order (Series 4 before Series 1, with undated sets
@@ -486,7 +490,7 @@ local `npm run build:pages` defaults the base path to `/vellum`; set `EXPO_PUBLI
 for a different repository name.
 
 The build makes a static Expo web export in `dist/`, sets `EXPO_PUBLIC_SOCIAL_ENABLED=false` and
-adds `404.html` and `.nojekyll` for GitHub Pages. The public site shows four tabs, mounts no Convex
+adds `404.html` and `.nojekyll` for GitHub Pages. The public site shows three tabs, mounts no Convex
 client and sends a direct Social link back to the app home. Local development and native builds keep
 Social, the server routes and the live PriceCharting read.
 
@@ -512,7 +516,7 @@ convex/                  Convex schema, auth and Social functions (feed, posts, 
                          likes, follows, messages, blocks, reports)
   schema.ts  auth.ts  auth.config.ts  users.ts  social.ts  lib.ts
 src/app/                 expo-router routes (tabs, details, onboarding)
-  (tabs)/home|explore|scan|collection|social
+  (tabs)/home|explore|collection|social
   set/[id]  card/[id]  inspect/[id]  binder/[id]
   collection/cards|wishlist|duplicates
   sign-in.tsx  sign-up.tsx  compose.tsx  post/[id].tsx  u/[handle].tsx

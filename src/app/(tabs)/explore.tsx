@@ -111,6 +111,11 @@ export default function ExploreScreen() {
     [sets, lineBySet, line],
   );
 
+  const languageSets = useMemo(
+    () => lineSets.filter((set) => language === 'all' || set.language === language),
+    [lineSets, language],
+  );
+
   const linePrintings = useMemo(
     () => printings.filter((printing) => lineBySet.get(printing.setId) === line),
     [printings, lineBySet, line],
@@ -156,24 +161,24 @@ export default function ExploreScreen() {
   const progressBySet = useMemo(
     () =>
       new Map(
-        lineSets.map((set) => [
+        languageSets.map((set) => [
           set.id,
           calcSetProgress(set.id, printings, state.inventory, set.cardCount),
         ]),
       ),
-    [lineSets, printings, state.inventory],
+    [languageSets, printings, state.inventory],
   );
 
   const progressForSet = (set: SetRecord) =>
     progressBySet.get(set.id) ??
     calcSetProgress(set.id, printings, state.inventory, set.cardCount);
 
-  const groups = useMemo(() => editionGroups(lineSets, allEditions()), [lineSets]);
+  const groups = useMemo(() => editionGroups(languageSets, allEditions()), [languageSets]);
 
-  // Characters span both lines, so their header keeps the whole catalog; the
-  // set and card views count the selected line only.
-  const headerSets = tab === 'characters' ? sets : lineSets;
-  const headerPrintings = tab === 'characters' ? printings : linePrintings;
+  // Characters span both lines and languages, so their header keeps the whole
+  // catalog; the set and card views count the selected line and language only.
+  const headerSets = tab === 'characters' ? sets : languageSets;
+  const headerPrintings = tab === 'characters' ? printings : visiblePrintings;
 
   const header = (
     <>
@@ -252,6 +257,37 @@ export default function ExploreScreen() {
           style={styles.lines}
         />
       )}
+
+      {tab === 'sets' ? (
+        <View
+          role="group"
+          accessibilityLabel="Set language"
+          testID="explore-language-group"
+          style={styles.languageRow}
+        >
+          <Chip
+            label="All"
+            selected={language === 'all'}
+            accessibilityRole="togglebutton"
+            testID="explore-language-all"
+            onPress={() => setLanguage('all')}
+          />
+          <Chip
+            label="English"
+            selected={language === 'en'}
+            accessibilityRole="togglebutton"
+            testID="explore-language-en"
+            onPress={() => setLanguage('en')}
+          />
+          <Chip
+            label="中文"
+            selected={language === 'zh'}
+            accessibilityRole="togglebutton"
+            testID="explore-language-zh"
+            onPress={() => setLanguage('zh')}
+          />
+        </View>
+      ) : null}
 
       {tab === 'characters' ? (
         <View style={styles.section}>
@@ -424,20 +460,32 @@ export default function ExploreScreen() {
     <Screen>
       {header}
 
-      <View style={styles.editions}>
-        {groups.map(({ edition, sets: editionSets }, index) => (
-          <RiseIn key={edition.id} index={index}>
-            <EditionSection
-              edition={edition}
-              sets={editionSets}
-              progressFor={progressForSet}
-              onOpenSet={(set) =>
-                router.push({ pathname: '/set/[id]', params: { id: set.id } })
-              }
-            />
-          </RiseIn>
-        ))}
-      </View>
+      {groups.length > 0 ? (
+        <View style={styles.editions}>
+          {groups.map(({ edition, sets: editionSets }, index) => (
+            <RiseIn key={edition.id} index={index}>
+              <EditionSection
+                edition={edition}
+                sets={editionSets}
+                progressFor={progressForSet}
+                onOpenSet={(set) =>
+                  router.push({ pathname: '/set/[id]', params: { id: set.id } })
+                }
+              />
+            </RiseIn>
+          ))}
+        </View>
+      ) : (
+        <View style={styles.editions}>
+          <EmptyState
+            icon={SearchX}
+            title="No sets in this language"
+            message="No set on this line uses that language. Clear the filter to see every set."
+            actionLabel="Show all languages"
+            onAction={() => setLanguage('all')}
+          />
+        </View>
+      )}
 
       {footer}
     </Screen>
@@ -484,6 +532,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  languageRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+    marginTop: spacing.xs,
   },
   editions: {
     gap: spacing.xl,

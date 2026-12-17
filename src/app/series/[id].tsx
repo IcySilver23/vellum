@@ -8,12 +8,13 @@ import { EditionSection } from '@/components/catalog/EditionSection';
 import { LineChips } from '@/components/catalog/LineChips';
 import { DetailHeader } from '@/components/layout/Headers';
 import { Screen } from '@/components/layout/Screen';
+import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { RiseIn } from '@/components/ui/RiseIn';
 import { calcSeriesProgress, calcSetProgress } from '@/domain/collection';
 import { countLabel } from '@/domain/format';
 import { editionGroups } from '@/domain/releases';
-import type { CatalogLine, SetRecord } from '@/domain/types';
+import type { CatalogLine, Language, SetRecord } from '@/domain/types';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import {
   allEditions,
@@ -32,8 +33,9 @@ import { spacing } from '@/theme/tokens';
 export default function SeriesScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const seriesId = Array.isArray(params.id) ? params.id[0] : params.id;
-  const { state } = useCollection();
+  const { state, preferences } = useCollection();
   const [line, setLine] = useState<CatalogLine>('collectible');
+  const [language, setLanguage] = useState<Language | 'all'>(preferences.language);
   const printings = useMemo(() => allPrintings(), []);
   const series = seriesId ? findFranchise(seriesId) : undefined;
   const sets = useMemo(() => (seriesId ? setsForFranchise(seriesId) : []), [seriesId]);
@@ -52,27 +54,32 @@ export default function SeriesScreen() {
     [sets, lineBySet, line],
   );
 
+  const visibleSets = useMemo(
+    () => lineSets.filter((set) => language === 'all' || set.language === language),
+    [lineSets, language],
+  );
+
   const progress = useMemo(
-    () => calcSeriesProgress(lineSets, printings, state.inventory),
-    [lineSets, printings, state.inventory],
+    () => calcSeriesProgress(visibleSets, printings, state.inventory),
+    [visibleSets, printings, state.inventory],
   );
 
   const progressBySet = useMemo(
     () =>
       new Map(
-        lineSets.map((set) => [
+        visibleSets.map((set) => [
           set.id,
           calcSetProgress(set.id, printings, state.inventory, set.cardCount),
         ]),
       ),
-    [lineSets, printings, state.inventory],
+    [visibleSets, printings, state.inventory],
   );
 
   const progressForSet = (set: SetRecord) =>
     progressBySet.get(set.id) ??
     calcSetProgress(set.id, printings, state.inventory, set.cardCount);
 
-  const groups = useMemo(() => editionGroups(lineSets, allEditions()), [lineSets]);
+  const groups = useMemo(() => editionGroups(visibleSets, allEditions()), [visibleSets]);
 
   if (!series) {
     return (
@@ -92,7 +99,7 @@ export default function SeriesScreen() {
     <Screen padBottom>
       <DetailHeader
         title={series.name}
-        subtitle={`${countLabel(lineSets.length, 'set')} · ${progress.owned} of ${progress.total} collected`}
+        subtitle={`${countLabel(visibleSets.length, 'set')} · ${progress.owned} of ${progress.total} collected`}
       />
 
       <LineChips
@@ -102,20 +109,59 @@ export default function SeriesScreen() {
         style={styles.lines}
       />
 
-      <View style={styles.editions}>
-        {groups.map(({ edition, sets: editionSets }, index) => (
-          <RiseIn key={edition.id} index={index}>
-            <EditionSection
-              edition={edition}
-              sets={editionSets}
-              progressFor={progressForSet}
-              onOpenSet={(set) =>
-                router.push({ pathname: '/set/[id]', params: { id: set.id } })
-              }
-            />
-          </RiseIn>
-        ))}
+      <View
+        role="group"
+        accessibilityLabel="Set language"
+        testID="series-language-group"
+        style={styles.lines}
+      >
+        <Chip
+          label="All"
+          selected={language === 'all'}
+          accessibilityRole="togglebutton"
+          testID="series-language-all"
+          onPress={() => setLanguage('all')}
+        />
+        <Chip
+          label="English"
+          selected={language === 'en'}
+          accessibilityRole="togglebutton"
+          testID="series-language-en"
+          onPress={() => setLanguage('en')}
+        />
+        <Chip
+          label="中文"
+          selected={language === 'zh'}
+          accessibilityRole="togglebutton"
+          testID="series-language-zh"
+          onPress={() => setLanguage('zh')}
+        />
       </View>
+
+      {groups.length > 0 ? (
+        <View style={styles.editions}>
+          {groups.map(({ edition, sets: editionSets }, index) => (
+            <RiseIn key={edition.id} index={index}>
+              <EditionSection
+                edition={edition}
+                sets={editionSets}
+                progressFor={progressForSet}
+                onOpenSet={(set) =>
+                  router.push({ pathname: '/set/[id]', params: { id: set.id } })
+                }
+              />
+            </RiseIn>
+          ))}
+        </View>
+      ) : (
+        <EmptyState
+          icon={Layers}
+          title="No sets in this language"
+          message="No set on this line uses that language. Clear the filter to see every set."
+          actionLabel="Show all languages"
+          onAction={() => setLanguage('all')}
+        />
+      )}
 
       <View style={styles.footer}>
         <CatalogBadge />

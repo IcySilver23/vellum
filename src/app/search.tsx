@@ -62,7 +62,7 @@ export default function SearchScreen() {
     if (initialQuery && initialQuery.trim().length > 0) {
       addRecentSearch(initialQuery);
     }
-    // Only seed the query once when arriving from Scan or Home.
+    // Only seed the query once when arriving with a query.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

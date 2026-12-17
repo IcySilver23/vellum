@@ -1,5 +1,5 @@
 import type { BottomTabBarProps } from 'expo-router/tabs';
-import { Compass, House, Layers, ScanLine, Users } from 'lucide-react-native';
+import { Compass, House, Layers, Users } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -11,7 +11,6 @@ import { radius, typography } from '@/theme/tokens';
 const icons: Record<string, LucideIcon> = {
   home: House,
   explore: Compass,
-  scan: ScanLine,
   collection: Layers,
   social: Users,
 };
@@ -80,8 +79,8 @@ export function TabBar({ state, descriptors, navigateToTab, insets }: BottomTabB
             </View>
             <Text
               numberOfLines={1}
-              // The bar is built for a predictable label size, and five labels
-              // share 320 px: scaled to 200% "Collection" needs 101 px in a 64 px
+              // The bar is built for a predictable label size, and four labels
+              // share 320 px: scaled to 200% "Collection" needs 101 px in an 80 px
               // item. Like a native tab bar, the title keeps its size and the
               // icon and the accessible name carry the label at large text.
               allowFontScaling={false}

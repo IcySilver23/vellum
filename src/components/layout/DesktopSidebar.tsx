@@ -5,7 +5,6 @@ import {
   Compass,
   House,
   Layers,
-  ScanLine,
   Search,
   Settings,
   SlidersHorizontal,
@@ -73,7 +72,6 @@ export function DesktopSidebar({ pathname }: { pathname: string }) {
   const primaryLinks: NavItem[] = [
     { href: '/home', label: 'Home', icon: House },
     { href: '/explore', label: 'Explore', icon: Compass },
-    { href: '/scan', label: 'Scan', icon: ScanLine },
     { href: '/collection', label: 'Collection', icon: Layers },
     ...(socialEnabled() ? [{ href: '/social', label: 'Social', icon: Users }] : []),
   ];
@@ -87,6 +85,9 @@ export function DesktopSidebar({ pathname }: { pathname: string }) {
 
   const renderLink = (item: NavItem) => {
     const active = isActivePath(item.href, clean);
+    // A detail page keeps its section highlighted, but the link still needs to
+    // return to the section's top page when clicked.
+    const onSectionRoot = clean === item.href;
     const Icon = item.icon;
     return (
       <Pressable
@@ -96,7 +97,7 @@ export function DesktopSidebar({ pathname }: { pathname: string }) {
         accessibilityState={{ selected: active }}
         testID={`desktop-nav-${item.href.slice(1)}`}
         onPress={() => {
-          if (!active) router.replace(item.href as never);
+          if (!onSectionRoot) router.replace(item.href as never);
         }}
         style={({ pressed }) => [
           styles.link,
