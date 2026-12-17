@@ -47,7 +47,12 @@ describe("weaker rows from a collector's reference", () => {
     expect(note).toContain("collector's reference");
     expect(note).toContain('not the community checklist');
     expect(note).toContain('Shimmer');
-    expect(note).toContain('no printed back');
+    expect(note).toContain('stand-in');
+    expect(note).not.toContain('no printed back');
+    // Chinese rows carry a stand-in back; TCG promo rows carry Shimmer's own back.
+    expect(printingSourceNote('shimmer-cn-checklist')).toContain('stand-in back');
+    expect(printingSourceNote('shimmer-tcg-promo')).toContain('front and back');
+    expect(printingSourceNote('shimmer-tcg-promo')).not.toContain('stand-in');
     // Community rows keep the catalog badge's wording; they get no extra note.
     expect(printingSourceNote('mlpmerch-kayou')).toBeNull();
   });
@@ -60,6 +65,9 @@ describe("weaker rows from a collector's reference", () => {
     expect(setSourceNote([reference, community, community])).toContain(
       '1 of 3 printings in this set were added',
     );
+    expect(setSourceNote([{ sourceId: 'shimmer-cn-checklist' }])).toContain('stand-in backs');
+    expect(setSourceNote([{ sourceId: 'shimmer-tcg-promo' }])).toContain('fronts, backs');
+    expect(setSourceNote([{ sourceId: 'shimmer-tcg-promo' }])).not.toContain('stand-in');
     expect(setSourceNote([community])).toBeNull();
     expect(setSourceNote([])).toBeNull();
   });

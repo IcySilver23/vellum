@@ -2,7 +2,7 @@
  * Web artwork is served from the root `public` directory, not bundled.
  *
  * Metro turns every `require()` of a photo into a module, so the native
- * registry in `artwork.ts` would put all 3,770 thumbnails into each web
+ * registry in `artwork.ts` would put every bundled photo into each web
  * route's bundle and into the server render, where every menu re-walked them.
  * Expo serves `public/` at the root URL in development and copies it into
  * `dist` on export, so this module only names the files already on disk.
@@ -16,6 +16,7 @@ import rawManifest from '../../public/artwork/manifest.json';
 const manifest = rawManifest as {
   cards: Record<string, string>;
   backs: Record<string, string>;
+  standInBacks: string[];
   sets: Record<string, string>;
 };
 
@@ -23,6 +24,7 @@ const manifest = rawManifest as {
 // when a photo has loaded, so a new object on every render would keep the
 // skeleton up forever.
 const sources = new Map<string, ImageSourcePropType>();
+const standInBacks = new Set(manifest.standInBacks);
 
 function sourceFor(file: string | undefined): ImageSourcePropType | undefined {
   if (!file) return undefined;
@@ -40,6 +42,10 @@ export function cardArtSource(printingId: string): ImageSourcePropType | undefin
 
 export function cardBackArtSource(printingId: string): ImageSourcePropType | undefined {
   return sourceFor(manifest.backs[printingId]);
+}
+
+export function isStandInBack(printingId: string): boolean {
+  return standInBacks.has(printingId);
 }
 
 export function setArtSource(setId: string): ImageSourcePropType | undefined {

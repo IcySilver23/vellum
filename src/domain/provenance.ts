@@ -36,10 +36,12 @@ export function isReferenceSource(sourceId: string): boolean {
 export function printingSourceNote(sourceId: string): string | null {
   const checklist = checklistLabel(sourceId);
   if (checklist) {
-    return `Transcribed from ${checklist}, not the community database. Its front comes from that checklist at thumbnail size; no printed back or price is bundled for it.`;
+    const frontAndBack =
+      sourceId === CN_CHECKLIST_SOURCE_ID ? 'front and a stand-in back' : 'front and back';
+    return `Transcribed from ${checklist}, not the community database. Its ${frontAndBack} come from that checklist at thumbnail size; no price is bundled for it.`;
   }
   return isReferenceSource(sourceId)
-    ? `Added from a collector's reference, not the community checklist. Its front comes from Shimmer's promo checklist; no printed back, price or pull rate is bundled.`
+    ? `Added from a collector's reference, not the community checklist. Its front comes from Shimmer's promo checklist and its back is a stand-in from Shimmer's checklists; no price or pull rate is bundled.`
     : null;
 }
 
@@ -56,9 +58,12 @@ export function setSourceNote(printings: { sourceId: string }[]): string | null 
   if (checklists.size > 0) {
     const label = [...checklists.keys()].join(' and ');
     const rows = [...checklists.values()].reduce((sum, count) => sum + count, 0);
+    const backs = printings.some((printing) => printing.sourceId === CN_CHECKLIST_SOURCE_ID)
+      ? 'stand-in backs'
+      : 'backs';
     return rows === printings.length
-      ? `Every printing in this set was transcribed from ${label}, not the community database. Its fronts and the set's box photo come from that checklist at thumbnail size; no release month, printed back or price is bundled for them.`
-      : `${rows} of ${printings.length} printings in this set were transcribed from ${label}, not the community database, and their fronts come from that checklist at thumbnail size; no release month, printed back or price is bundled for them.`;
+      ? `Every printing in this set was transcribed from ${label}, not the community database. Its fronts, ${backs} and the set's box photo come from that checklist at thumbnail size; no release month or price is bundled for them.`
+      : `${rows} of ${printings.length} printings in this set were transcribed from ${label}, not the community database; their fronts and ${backs} come from that checklist at thumbnail size; no release month or price is bundled for them.`;
   }
 
   const reference = printings.filter((printing) => isReferenceSource(printing.sourceId)).length;

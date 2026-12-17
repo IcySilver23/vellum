@@ -35,7 +35,7 @@ This is a **prototype**, not a verified card catalog.
   from each edition's chase tier — the rarest tier that edition declares — the same card all day
   and a new draw at midnight, seeded by the local date (`src/hooks/useLocalDay.ts` re-reads it
   when the app returns to the foreground) so nothing is stored. The draw stays on the rows whose
-  front is bundled, so a Chinese row without artwork never fills the home card. Then **Browse by series** lists
+  front and back are both bundled, so the home card can always turn over. Then **Browse by series** lists
   the series the catalog holds with its set count and overall
   progress — My Little Pony today — and a footer points to The Card API for recent eBay sold
   prices on a card page and to the dataset source for release-date precision.
@@ -116,7 +116,7 @@ This is a **prototype**, not a verified card catalog.
   answers out of view — gives each bundled printing one copy,
   keeps the counts and conditions already recorded, and leaves card types the dataset has no printing
   for unowned; its toast offers Undo, which takes back only the copies that mark added, so a mistaken
-  master-set tap is one tap to reverse instead of one per card. A tile with a bundled printed back also turns over in place: a web pointer drag or a
+  master-set tap is one tap to reverse instead of one per card. A tile with a bundled back also turns over in place: a web pointer drag or a
   tap flips it, while its name and code still open the card page.
 - **Card detail**: `/card/:id` with the bundled large front artwork, print metadata, per-printing
   condition
@@ -136,7 +136,7 @@ This is a **prototype**, not a verified card catalog.
   Related printings are a dropdown that starts closed: a common card has nearly
   200 of them, and drawing them all would push everything below about twenty screens down, so the
   rows appear only when the header is opened.
-- **Artwork viewer**: `/inspect/:id` full-screen front or printed back artwork; each photo is drawn
+- **Artwork viewer**: `/inspect/:id` full-screen front or back artwork; each photo is drawn
   whole, so a landscape back is never cropped. A printing with a back tilts and lifts under the
   pointer (web/desktop), and dragging or tapping the card turns it over — as does the Front/Back
   control, which is the keyboard and screen-reader path.
@@ -351,7 +351,8 @@ This is a **prototype**, not a verified card catalog.
   marked `synthetic`, carry no release month, print run or price, and their rows record
   `shimmer-promo` and `shimmer-tcg-promo` as their source. Their 31 fronts come from those
   checklists, matched to the rows by printed code, rather than from the community database the
-  other sets use. That difference is visible in the app, not just in the dataset:
+  other sets use, and so do the 19 Order and Event Promos backs; the 12 Promo Cards rows take a stand-in back from
+  Shimmer's Chinese promo checklist. That difference is visible in the app, not just in the dataset:
   the promo set page carries a “collector's reference, not the community checklist” note under its
   description, and each promo card page swaps the “Unverified printing” tag for “Collector's
   reference” and states what that row does and does not carry. The demo dataset (`kayou-demo`, 7 cards, 2 sets) stays bundled
@@ -361,18 +362,31 @@ This is a **prototype**, not a verified card catalog.
   Rainbow, Star, Funfair Party, Good Fortune, Twilight Edition, Promo Cards, Book of Magic, Wishing
   Star and Soul Beat) add 42 sets and 4,504 rows read from Shimmer's public Chinese My Little Pony
   checklist on 2026-12-04: each set's stated card count, printed code, card name and tier name come
-  from that page, and so do each card's front photo and each set's box render. No release month,
-  printed back, price or pull rate is bundled for them, so their sets close the release calendar
+  from that page, and so do each card's front photo, each card's stand-in back and each set's box render. No release month,
+  price or pull rate is bundled for them, so their sets close the release calendar
   under “No release month published”, and their card and set pages say where the rows came from
   instead of borrowing the community database's wording. The checklist grants no reuse licence, so these rows are
   unverified community data as well, and `source.licenseNotes` records that with the date.
 - **Card artwork ships with the app for every row.** Every one of the 7,444 printings has its
-  front image, each of the 66 sets has a box render and 2,774 printings have their printed back:
-  7,444 + 66 + 826 files at 240 px wide (about 200 MB), re-encoded from the MLP Merch Kayou
-  database's 400 px photos, the Chinese checklist's 520 px photos, or for the 31 promo fronts from
+  front image and a back, and each of the 66 sets has a box render:
+  7,444 + 66 + 884 files at 240 px wide (about 200 MB), re-encoded from the MLP Merch Kayou
+  database's 400 px photos, Shimmer's 520 px photos, or for the 31 promo fronts from
   Shimmer's two promo checklists, at thumbnail size for personal non-commercial use only. Each printing is matched to its own card by
   printed number and checked against the card name on the source page, fronts and backs alike; the
   promo fronts are matched by the printed code in the Shimmer file name and the name in its list.
+  The 2,774 backs the database publishes stay as they were. The other 4,670 come from Shimmer:
+  4,342 are backs Shimmer lists for the card — 4,266 Chinese rows carry Shimmer's own stand-in
+  backs (every one flagged `backStandIn`), 15 Rainbow Edition Series 2 `R` rows match by Shimmer's
+  recorded former code (`MLPME02-R-016` to `-030` are `MLPME03-R-001` to `-015`), 19 Order and
+  Event Promos rows carry Shimmer's own back, and 42 other English rows fill the gaps (Moon 1
+  Secret Rare, Fun Moments 1 and Rainbow 1 `R` rows, and single rows in Moon 3, Moon 4, Star 1
+  and Nightmare Night). The remaining 328 printings show no back in either source — the 12 Promo
+  Cards rows, 38 Rainbow Edition Series 1 `TR`/`TGR`/`MTR` rows, 40 Rainbow Edition Series 2
+  `ST`/`TR`/`TGR` rows and 238 Chinese rows (Rainbow 1–5, Star 3, Good Fortune 2 and one Moon 1
+  `SGR` card) — so each shares a stand-in back taken from another card in the same set, or
+  Shimmer's Chinese promo back for the 12 promo rows. The 4,594 stand-in printing ids are listed
+  in `standInBacks` in `public/artwork/manifest.json`, and the card and viewer captions label
+  those backs as stand-ins instead of passing them off as the printing's own.
 - Character gallery and card list (web, Chromium, 390 px and 320 px, light and dark, 2× text): the
   gallery's rows are now measured rather than placed by a computed pitch, because at 2× the real
   rows measured 344.5 px against the 304.6 px pitch, which put the last rows outside the list's
@@ -402,12 +416,12 @@ This is a **prototype**, not a verified card catalog.
   One printing (FME02-SSR-006L3) whose MLP Merch photo link is dead uses KAYOU's official render
   instead. A back is bundled once and shared the way
   the source shows it, so a rarity-tier back or a reprinted card covers every printing that carries
-  it (826 distinct photos). The other 135 printings have no back bundled: 132 have no back photo
-  on the source page and three show the neighbouring card's back. Both promo sets' thumbnails are
-  one of their own fronts (MLPE-PR-002 and PR01), and none of their 31 printings has a printed
-  back — Shimmer's checklists publish fronts only — so a promo card shows its front alone. On web
+  it (884 distinct photos: the 826 database backs and 58 from Shimmer). Both promo sets' thumbnails
+  are one of their own fronts (MLPE-PR-002 and PR01); the 19 TCG promo rows carry Shimmer's own back
+  and the 12 Promo Cards rows share a stand-in. On web
   the photos sit in the root `public` directory and are served from `/artwork/…`, so no web bundle
   carries a photo module; native builds bundle them through `require` in `src/domain/artwork.ts`.
+
 - **No invented prices.** Where PriceCharting lists no value, the market row and the “Finish this
   set” estimate stay empty with the reason, never a guess; where no shop lists a sealed box, its
   row says so instead of pricing it; in local development and native builds nothing is fetched to
@@ -420,7 +434,6 @@ This is a **prototype**, not a verified card catalog.
   searches have no account and no sync; they persist in the local store only. Social accounts
   and content (profiles, posts, likes, comments, follows, messages, blocks and reports) live in
   the Convex deployment, not in the local store.
-- **Scan is a manual-lookup shell.** No camera permission, OCR or recognition; nothing is auto-added.
 - **Social runs on a local prototype backend, and the public site build turns it off.** The
   static site has no cloud Convex deployment, so it hides the Social tab and redirects its
   routes to the app home. Local development and native builds keep Social on, with the default
@@ -635,7 +648,7 @@ promos from Shimmer's two promo checklists (marked `synthetic`, with no release 
 taken from this app's English line and their fronts bundled at thumbnail size), and
 `source.licenseNotes` says where those rows came from. Eleven Chinese
 editions add 42 sets and 4,504 rows transcribed from Shimmer's public Chinese checklist, with no
-release month or printed back, and each of those sets' rows match the count it states. `src/domain/provenance.ts`
+release month, and each of those sets' rows match the count it states. `src/domain/provenance.ts`
 turns that row source into the copy the screens show: `printingSourceNote` and `setSourceNote` are
 null for community checklist rows and name the reference otherwise, so the promo pages cannot be read
 as community-sourced rows. The Chinese rows carry their own source id, so their card and set pages
@@ -1079,7 +1092,7 @@ Not checked, and therefore not claimed:
    Chinese rows are transcribed from Shimmer's checklist with no reuse licence; verification and
    permission for the card-level compilation remain open.
 2. **Artwork rights** — front and back artwork is bundled at thumbnail size from the MLP Merch
-   Kayou database and Shimmer's Chinese and promo checklists for personal non-commercial use only;
+   Kayou database and Shimmer's checklists for personal non-commercial use only;
    commercial use and full-size scans would need permission from KAYOU / Hasbro.
 3. **Pricing** — partial. PriceCharting publishes current card values and a console page for five
    of the 66 sets (Moon Edition Series 1, 2, 3 and 4, and Rainbow Edition Series 1), so those five

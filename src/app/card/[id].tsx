@@ -28,8 +28,8 @@ import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Panel } from '@/components/ui/Panel';
 import { Tag } from '@/components/ui/Tag';
-import { cardArtSource, cardBackArtSource } from '@/domain/artwork';
-import { frontArtCredit } from '@/domain/artworkCredits';
+import { cardArtSource, cardBackArtSource, isStandInBack } from '@/domain/artwork';
+import { backArtCredit, frontArtCredit } from '@/domain/artworkCredits';
 import { CONDITION_LABELS, CONDITIONS } from '@/domain/collection';
 import { ebayListingsUrl, ebaySoldSearchUrl } from '@/domain/marketLinks';
 import {
@@ -217,7 +217,7 @@ export default function CardScreen() {
           </View>
           <Text style={[typography.meta, styles.artCaption, { color: colors.textMuted }]}>
             {side === 'back'
-              ? 'Back artwork · MLP Merch Kayou database, bundled for personal use'
+              ? `Back artwork · ${backArtCredit(printing.sourceId, isStandInBack(printing.id))}`
               : cardArtSource(printing.id)
                 ? `Front artwork · ${frontArtCredit(printing.sourceId)}`
                 : 'No card art is published · the face above is the app’s own design'}
@@ -536,7 +536,7 @@ export default function CardScreen() {
 
       <Text style={[typography.meta, styles.footer, { color: colors.textMuted }]}>
         Card artwork is bundled at thumbnail size for personal use: fronts and backs from the
-        community MLP Merch Kayou database, and the promo fronts from the Shimmer promo checklist.
+        community MLP Merch Kayou database and Shimmer&apos;s checklists, with stand-in backs labeled.
         Rights stay with KAYOU and Hasbro. This printing comes from the active catalog, not a
         verified Kayou card list.
       </Text>

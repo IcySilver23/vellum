@@ -1,4 +1,4 @@
-import { cardArtSource } from '@/domain/artwork';
+import { cardBackArtSource, cardArtSource } from '@/domain/artwork';
 import type { Printing, Rarity } from '@/domain/types';
 
 /**
@@ -56,10 +56,14 @@ export function dailySpotlight(
   const high = highRarityIds(rarities);
   const candidates = printings.filter((printing) => high.has(printing.rarityId));
   if (candidates.length === 0) return null;
-  // A row with no bundled front would draw an empty card on the home page, so
-  // the draw stays on the cards it can show; a catalog with no bundled art at
-  // all still draws one of its own rows.
+  // The home card turns over in place, so the draw stays on rows with both a
+  // bundled front and a bundled back. A row with no front would draw an
+  // empty card; a catalog with no backs at all falls back to rows with a front,
+  // then to its own rows.
+  const flippable = candidates.filter(
+    (printing) => cardArtSource(printing.id) && cardBackArtSource(printing.id),
+  );
   const illustrated = candidates.filter((printing) => cardArtSource(printing.id));
-  const pool = illustrated.length > 0 ? illustrated : candidates;
+  const pool = flippable.length > 0 ? flippable : illustrated.length > 0 ? illustrated : candidates;
   return pool[hashDay(day) % pool.length] ?? null;
 }

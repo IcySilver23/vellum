@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 import dataset from '@/datasets/kayou-mlp.v1.json';
+import { isStandInBack } from '@/domain/artwork';
 
 const root = process.cwd();
 const manifest = JSON.parse(
@@ -11,19 +12,21 @@ const manifest = JSON.parse(
   rights: string;
   cards: Record<string, string>;
   backs: Record<string, string>;
+  standInBacks: string[];
   sets: Record<string, string>;
 };
 
 // The Chinese rows and the Order and Event Promos set were transcribed from
-// Shimmer's checklists, which publish fronts and set renders but no card backs.
+// Shimmer's checklists. Chinese rows carry Shimmer's stand-in backs, the TCG
+// promo rows carry Shimmer's own backs, and the twelve promo rows share a
+// stand-in; every printing has a back.
 const printings = dataset.records.printings;
 const sets = dataset.records.sets;
-const englishPrintings = printings.filter((printing) => printing.language === 'en');
+const chinesePrintings = printings.filter((printing) => printing.language === 'zh');
 // The promo set was added from a collector's reference; its twelve fronts come
-// from Shimmer's promo checklist, which publishes no backs. Its set thumbnail
-// is one of its own fronts.
-const PROMO_SET_ID = 'mlp-promo-1';
-const promoPrintings = printings.filter((printing) => printing.setId === PROMO_SET_ID);
+// from Shimmer's promo checklist and its back is a stand-in from Shimmer. Its
+// set thumbnail is one of its own fronts.
+const promoPrintings = printings.filter((printing) => printing.setId === 'mlp-promo-1');
 
 describe('bundled artwork', () => {
   it('covers every printing and set that has bundled artwork', () => {
@@ -48,11 +51,23 @@ describe('bundled artwork', () => {
   });
 
   it('files every back photo under a printing that carries it', () => {
-    // 132 printings have no back photo on the source page and three show the
-    // neighbouring card's back, and the promo rows have no photo, so a
-    // small tail has no back bundled.
-    const backed = Object.keys(manifest.backs);
-    expect(englishPrintings.length - backed.length).toBeLessThan(200);
+    // Every printing has a back: the database's own photos, Shimmer's backs for
+    // the rows it covers, and a stand-in for the rows neither source backs.
+    for (const printing of printings) expect(manifest.backs[printing.id]).toBeDefined();
+
+    // Chinese rows carry Shimmer's stand-in backs, and the twelve promo rows a
+    // stand-in from Shimmer's Chinese promo checklist; TCG promo backs are real.
+    const standIns = new Set(manifest.standInBacks);
+    for (const id of manifest.standInBacks) expect(manifest.backs[id]).toBeDefined();
+    // The web manifest and the native registry agree on every printing.
+    expect(
+      printings.filter((printing) => isStandInBack(printing.id) !== standIns.has(printing.id)),
+    ).toEqual([]);
+    expect(chinesePrintings.every((printing) => standIns.has(printing.id))).toBe(true);
+    expect(promoPrintings.every((printing) => standIns.has(printing.id))).toBe(true);
+    for (const printing of printings.filter((row) => row.setId === 'mlp-tcg-promos')) {
+      expect(standIns.has(printing.id)).toBe(false);
+    }
 
     for (const [id, file] of Object.entries(manifest.backs)) {
       expect(manifest.cards[id]).toBeDefined();
@@ -88,7 +103,7 @@ describe('bundled artwork', () => {
 
     expect(cardRequires).toHaveLength(printings.length);
     expect(setRequires).toHaveLength(sets.length);
-    expect(backRequires).toHaveLength(Object.keys(manifest.backs).length);
+    expect(backRequires).toHaveLength(printings.length);
     // Sharing a back photo means repeating its require, not shipping it twice.
     expect(new Set(backRequires).size).toBe(new Set(Object.values(manifest.backs)).size);
   });
@@ -100,6 +115,7 @@ describe('bundled artwork', () => {
 
     expect(webSource).not.toContain("require('../../public/artwork");
     expect(webSource).toContain('/artwork/');
+    expect(webSource).toContain('export function isStandInBack');
   });
 
   it('records where the artwork came from', () => {

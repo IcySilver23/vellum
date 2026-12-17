@@ -323,7 +323,7 @@ export default function SettingsScreen() {
               staticRelease()
                 ? 'PriceCharting values come from the snapshot taken when this site was built. Sold-price lookups are not available on this static site.'
                 : 'PriceCharting values load when you open a set, and eBay sold rows from The Card API load only when you tap to check a card.'
-            } Card fronts and printed backs are bundled at thumbnail size from the MLP Merch Kayou database, and the promo fronts from the Shimmer promo checklist, for personal use.`}
+            } Card fronts and backs are bundled at thumbnail size from the MLP Merch Kayou database and Shimmer's checklists, for personal use. Stand-in backs are labeled.`}
           </Text>
         </Panel>
       </View>

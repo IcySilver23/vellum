@@ -6,8 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlipSurface, type FlipSide } from '@/components/catalog/FlipSurface';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { cardArtSource, cardBackArtSource } from '@/domain/artwork';
-import { frontArtCredit } from '@/domain/artworkCredits';
+import { cardArtSource, cardBackArtSource, isStandInBack } from '@/domain/artwork';
+import { backArtCredit, frontArtCredit } from '@/domain/artworkCredits';
 import { useTheme } from '@/theme/ThemeProvider';
 import { findPrinting } from '@/repositories/catalogRepository';
 import { layout, minTarget, radius, spacing, typography } from '@/theme/tokens';
@@ -18,16 +18,21 @@ const sides: { value: FlipSide; label: string }[] = [
 ];
 
 /** Credit line for the photo on screen, naming the missing back when there is none. */
-function artworkCaption(side: FlipSide, hasBack: boolean, sourceId: string): string {
-  if (side === 'back') return 'Back artwork · MLP Merch Kayou database, bundled for personal use.';
+function artworkCaption(
+  side: FlipSide,
+  hasBack: boolean,
+  sourceId: string,
+  standInBack: boolean,
+): string {
+  if (side === 'back') return `Back artwork · ${backArtCredit(sourceId, standInBack)}.`;
   const credit = `${frontArtCredit(sourceId)}.`;
   return hasBack
     ? `Front artwork · ${credit}`
-    : `Front artwork · ${credit} No printed back is bundled for this printing.`;
+    : `Front artwork · ${credit} No back is bundled for this printing.`;
 }
 
 /**
- * Full-screen artwork view for the bundled front and printed back. Each photo is
+ * Full-screen artwork view for the bundled front and back. Each photo is
  * drawn whole inside the stage, so a landscape back is never cropped. The
  * shared flip surface does the turning: a printing with a back leans with the
  * pointer, and dragging or tapping the card turns it over; the Front/Back
@@ -145,7 +150,7 @@ export default function InspectScreen() {
 
         <Text style={[typography.meta, styles.note, { color: colors.onScrimMuted }]}>
           {printing && front
-            ? artworkCaption(side, Boolean(back), printing.sourceId)
+            ? artworkCaption(side, Boolean(back), printing.sourceId, isStandInBack(printing.id))
             : 'No card art is published for this printing.'}
         </Text>
       </View>
