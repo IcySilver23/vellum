@@ -70,7 +70,15 @@ This is a **prototype**, not a verified card catalog.
   name in a virtualized two-column gallery. The gallery resolves card identity titles into individual
   characters first: a multi-character title such as `Applejack&Rarity` resolves to both characters,
   and an identity whose title names no recognized character — a scene, place or story-only title —
-  is omitted instead of becoming its own tile. The shipping catalog produces 160 characters. The
+  is omitted instead of becoming its own tile. Matches use the longest name first so `Inky Rose`
+  does not also claim Rose, and printed aliases fold into one page each (`Mrs. Cup Cake` →
+  Mrs. Cake, `Lotus Bloom` → Lotus Blossom, `Coloratura` → Countess Coloratura, `A. K. Yearling`
+  → Daring Do). One override list maps titles that are places, gifts or different art, and adds
+  the characters shown on checked location and story cards (for example `Pinkie Surprise` shows
+  Rainbow Dash, `Star Swirl the Bearded Wing` shows Twilight Sparkle and Spike, `Golden Oak
+  Library` shows five of the Mane Six and Spike, and `Carousel Boutique` shows Rarity, Spike, the
+  Cutie Mark Crusaders and Sweetie Belle; each story card lists only the named characters its art
+  shows). The shipping catalog produces 214 characters. The
   name carries the row because much of the card art shows similar pony portraits, and a card that
   names several characters is the cover for each of them. There is no search, ownership filter,
   sort rail or progress text on this surface; tapping a tile opens that character. Explore keeps three labelled sections — **Sets | Characters | Cards** — with a
@@ -88,9 +96,12 @@ This is a **prototype**, not a verified card catalog.
   the wishlist panel. The price estimate and sealed-products panels
   are set-only because the sources publish no per-character price or product. Story cards whose titles name a character
   stay in that character's list, such as `Fluttershy and the Discord Dinner` under both
-  Fluttershy and Discord; a title that matches no character name is not shown. The catalog still
-  has no separate art-subject index, so this is name-based grouping, not an inferred background
-  appearance. `src/tests/charactersRoute.test.tsx` covers the picture index and
+  Fluttershy and Discord. A title that matches no character name is not shown, unless it is one of
+  the checked location or story cards (for example `Wonderbolts` and `The Ticket Master -- Wish
+  Granted`). Overrides also drop location, gift and item cards whose title names a character but
+  whose art does not show one.
+  The catalog still has no separate art-subject index, so this is name-based grouping with a
+  curated list of known mismatches, not an inferred background appearance. `src/tests/charactersRoute.test.tsx` covers the picture index and
   `src/tests/characterRoute.test.tsx` covers the card list.
 - **Checklist interactions**: quantity steppers on tiles and card pages, immediate save, undo toast on
   removal, owned/missing/wishlist/duplicates in the counts bar, rarity in the tier pills, language and

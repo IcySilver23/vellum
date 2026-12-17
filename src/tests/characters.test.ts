@@ -5,6 +5,7 @@ import {
   sortCharacterPages,
   type CharacterPageSource,
 } from '@/domain/characters';
+import { charactersInIdentity } from '@/domain/characterRoster';
 import type { InventoryEntry, Printing } from '@/domain/types';
 import {
   allCharacterPages,
@@ -91,8 +92,8 @@ describe('character pages', () => {
     const printings = allPrintings();
     const pages = allCharacterPages();
 
-    expect(pages).toHaveLength(160);
-    expect(new Set(pages.map((page) => page.id)).size).toBe(160);
+    expect(pages).toHaveLength(214);
+    expect(new Set(pages.map((page) => page.id)).size).toBe(214);
 
     const linkedIds = new Set(pages.flatMap((page) => page.printingIds));
     expect(linkedIds.size).toBeGreaterThan(0);
@@ -109,6 +110,138 @@ describe('character pages', () => {
     expect(pages.some((page) => page.name === 'Unknown character')).toBe(false);
     expect(pages.some((page) => page.name === 'A Brand New Dau')).toBe(false);
     expect(pages.some((page) => page.name === 'The Ticket Master')).toBe(false);
+  });
+
+  it('maps overlapping names, aliases and mislabeled titles accurately', () => {
+    const names = (title: string) =>
+      charactersInIdentity(title).map((match) => match.name);
+
+    expect(names('Inky Rose')).toEqual(['Inky Rose']);
+    expect(names('Angel Wings')).toEqual(['Angel Wings']);
+    expect(names('Coloratura')).toEqual(['Countess Coloratura']);
+    expect(names('Mrs. Cup Cake')).toEqual(['Mrs. Cake']);
+    expect(names('Lotus Blossom & Aloe')).toEqual(['Lotus Blossom', 'Aloe']);
+    expect(names('A. K. Yearling')).toEqual(['Daring Do']);
+    expect(names('Twilight\'s Royal Trickery-Familiar Foes')).toEqual([
+      'Princess Twilight Sparkle',
+    ]);
+    expect(names('Pinkie Surprise')).toEqual(['Rainbow Dash']);
+    expect(names('Phantom Flitter')).toEqual(['Nurse Redheart']);
+    expect(names('Star Swirl the Bearded Wing')).toEqual([
+      'Princess Twilight Sparkle',
+      'Spike',
+    ]);
+    expect(names('Quell the Angel')).toEqual([]);
+    expect(names('Fluttershy\'s Cottage')).toEqual([]);
+    expect(names('Twilight Sparkle\'s Present')).toEqual([]);
+    expect(names('Twilight Sparkle\'s Classroom')).toEqual([]);
+    expect(names('Daring Do\'s Adventure')).toEqual([]);
+    expect(names('Star Gazer')).toEqual(['Fluttershy', 'Rarity']);
+    expect(names('Mane Six')).toHaveLength(6);
+    expect(names('Carousel Boutique')).toEqual([
+      'Apple Bloom',
+      'Rarity',
+      'Scootaloo',
+      'Spike',
+      'Sweetie Belle',
+    ]);
+    expect(names('Golden Oak Library')).toEqual([
+      'Applejack',
+      'Fluttershy',
+      'Pinkie Pie',
+      'Rainbow Dash',
+      'Rarity',
+      'Spike',
+    ]);
+    expect(names('Sugarcube Corner')).toEqual(['Apple Bloom', 'Pinkie Pie']);
+    expect(names('Wonderbolts')).toEqual([
+      'Fleetfoot',
+      'Rainbow Dash',
+      "Soarin'",
+      'Spitfire',
+    ]);
+    expect(names("Rarity's Carousel Boo-tique -Special Effects")).toEqual([
+      'Applejack',
+      'Opal',
+      'Rarity',
+      'Spike',
+    ]);
+    expect(names("Rarity's Carousel Boo-tique -Spooktacular Glam")).toEqual([]);
+    expect(names('Style with Heart-Sweater Weather')).toEqual([
+      'Hondo Flanks',
+      'Pinkie Pie',
+      'Rarity',
+      'Sweetie Belle',
+    ]);
+    expect(
+      names('Twilight Sparkle’s New Tradition-The Heart Shines Brighter'),
+    ).toContain('Twilight Velvet');
+    expect(names('Hurricane Fluttershy - Sick Day')).toEqual(['Fluttershy', 'Rainbow Dash']);
+    expect(names('Hurricane Fluttershy - No. 1 Flyer')).toEqual([
+      'Blossomforth',
+      'Fluttershy',
+      'Thunderlane',
+    ]);
+    expect(names('Dragonshy -- Over the Gorge')).toEqual([
+      'Fluttershy',
+      'Pinkie Pie',
+      'Rainbow Dash',
+    ]);
+    expect(names('A Dog and Pony Show -- Outwitting the Hounds')).toEqual(['Rarity']);
+    expect(names('Over a Barrel——Tit for Tat')).toEqual(['Applejack', 'Little Strongheart']);
+    expect(names('Rainbow Dash and the Snowfall Showdown-Hailstorm Heroes')).toEqual([
+      'Rainbow Dash',
+    ]);
+    expect(names('The Ticket Master -- Wish Granted')).toHaveLength(6);
+    expect(names('The Ticket Master -- Friends Frenzy')).toEqual([
+      'Applejack',
+      'Fluttershy',
+      'Pinkie Pie',
+      'Princess Twilight Sparkle',
+      'Rainbow Dash',
+      'Rarity',
+    ]);
+    expect(names('May the Best Pet Win! - Tank\'s Tenocity')).toContain('Tank');
+    expect(names('May the Best Pet Win! - Tank\'s Tenocity')).not.toContain('Owlowiscious');
+    expect(names("Pinkie Pie's Haunted Kitchen-Twin Pony Ghosties")).toEqual([
+      'Pinkie Pie',
+      'Pound Cake',
+      'Pumpkin Cake',
+    ]);
+    expect(names('Fluttershy and the Discord Dinner-Discord at the Dinner Party')).toEqual([
+      'Discord',
+      'Fluttershy',
+      'Mr. Shy',
+      'Mrs. Shy',
+    ]);
+    expect(names('Fluttershy and the Discord Dinner-A Sprinkle of Kindness')).toEqual([
+      'Angel',
+      'Discord',
+      'Fluttershy',
+      'Mr. Shy',
+      'Mrs. Shy',
+    ]);
+    expect(names('Fluttershy and the Discord Dinner-The Snowflake Mistake')).toEqual([
+      'Angel',
+      'Discord',
+      'Fluttershy',
+      'Mr. Shy',
+      'Mrs. Shy',
+    ]);
+    expect(names("Twilight Sparkle's New Tradition-Shining Shimmering Welcome")).toEqual([
+      'Night Light',
+      'Princess Cadance',
+      'Princess Twilight Sparkle',
+      'Shining Armor',
+      'Twilight Velvet',
+    ]);
+    expect(names('Constructor')).toEqual([]);
+
+    const pages = allCharacterPages();
+    expect(pages.some((page) => page.name === 'Mrs. Cup Cake')).toBe(false);
+    expect(pages.some((page) => page.name === 'Lotus Bloom')).toBe(false);
+    expect(pages.some((page) => page.name === 'Rainshine')).toBe(false);
+    expect(pages.some((page) => page.name === 'Mayor')).toBe(false);
   });
 
   it('uses the same page membership as characterProfile', () => {
